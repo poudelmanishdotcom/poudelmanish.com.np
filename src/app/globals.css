@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+
+  /* Royal navy — main brand colour */
+  --color-brand-50: #f2f5fc;
+  --color-brand-100: #e3e9f7;
+  --color-brand-200: #c5d1ee;
+  --color-brand-300: #98acdd;
+  --color-brand-400: #5f7cc4;
+  --color-brand-500: #3557ad;
+  --color-brand-600: #22419a;
+  --color-brand-700: #1a337d;
+  --color-brand-800: #142862;
+  --color-brand-900: #0d1b45;
+  --color-brand-950: #08112d;
+
+  /* Warm gold — premium accent, used sparingly */
+  --color-gold-50: #fcf8ee;
+  --color-gold-100: #f7edd2;
+  --color-gold-200: #eed8a1;
+  --color-gold-300: #e2bf6d;
+  --color-gold-400: #d6a947;
+  --color-gold-500: #c18f2c;
+  --color-gold-600: #a37322;
+  --color-gold-700: #82591e;
+
+  --color-surface: #f8f9fc;
+  --shadow-card: 0 1px 2px rgb(13 27 69 / 0.04), 0 8px 24px -12px rgb(13 27 69 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(13 27 69 / 0.05), 0 18px 40px -16px rgb(13 27 69 / 0.22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-slate-700 antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display text-brand-900;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    @apply bg-gold-200 text-brand-950;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-500;
+  }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+}
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-gold-600 uppercase;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition
+    disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-brand-800 text-white shadow-sm hover:bg-brand-700 active:bg-brand-900;
+}
+@utility btn-gold {
+  @apply btn bg-gold-500 text-brand-950 shadow-sm hover:bg-gold-400;
+}
+@utility btn-outline {
+  @apply btn border border-brand-200 bg-white text-brand-800 hover:border-brand-300 hover:bg-brand-50;
+}
+@utility btn-ghost {
+  @apply btn text-brand-700 hover:bg-brand-50;
+}
+@utility btn-danger {
+  @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+}
+@utility card {
+  @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+}
+@utility chip {
+  @apply inline-flex items-center rounded-full border border-brand-100 bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-700;
+}
+@utility chip-gold {
+  @apply inline-flex items-center rounded-full border border-gold-200 bg-gold-50 px-2.5 py-0.5 text-xs font-medium text-gold-700;
+}
+@utility input {
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs
+    placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus:outline-none;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-slate-800;
+}
+@utility hint {
+  @apply mt-1 text-xs text-slate-500;
+}
+@utility section {
+  @apply py-16 sm:py-20;
+}
+@utility section-title {
+  @apply text-3xl font-semibold sm:text-4xl;
+}
+
+/* Long-form reading (notes, blog) */
+@utility prose-physics {
+  @apply prose prose-slate max-w-none prose-headings:font-display prose-headings:text-brand-900
+    prose-h2:mt-12 prose-h2:border-b prose-h2:border-slate-200 prose-h2:pb-2 prose-h2:text-2xl
+    prose-h3:text-xl prose-a:text-brand-600 prose-a:underline-offset-2 prose-strong:text-brand-900
+    prose-blockquote:not-italic prose-blockquote:rounded-r-xl prose-blockquote:border-l-4
+    prose-blockquote:border-gold-400 prose-blockquote:bg-gold-50 prose-blockquote:py-1 prose-blockquote:text-slate-800
+    prose-code:rounded prose-code:bg-brand-50 prose-code:px-1 prose-code:py-0.5 prose-code:text-brand-800
+    prose-code:before:content-none prose-code:after:content-none prose-th:text-brand-900 prose-li:marker:text-gold-500;
+}
+.prose-physics .katex-display {
+  @apply my-5 overflow-x-auto overflow-y-hidden rounded-xl border border-brand-100 bg-brand-50/50 px-4 py-4;
+}
+.katex {
+  font-size: 1.08em;
+}
+.katex-display > .katex {
+  white-space: nowrap;
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  .prose-physics .katex-display { border: 0; background: none; }
+}
+
+.prose-physics blockquote p::before,
+.prose-physics blockquote p::after {
+  content: none;
+}

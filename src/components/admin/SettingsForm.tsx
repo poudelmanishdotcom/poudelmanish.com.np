@@ -1,0 +1,66 @@
+'use client';
+
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
+import { CheckCircle2, Loader2, Save } from 'lucide-react';
+import { saveSettings, type FormState } from '@/lib/actions/admin';
+import type { SiteSettings } from '@/lib/types';
+
+const GROUPS: { title: string; fields: { key: keyof SiteSettings; label: string; hint?: string; area?: boolean }[] }[] = [
+  { title: 'Home page', fields: [
+    { key: 'site_name', label: 'Website name' },
+    { key: 'tagline', label: 'Tagline (under the logo)' },
+    { key: 'hero_title', label: 'Big headline' },
+    { key: 'hero_subtitle', label: 'Text under the headline', area: true },
+    { key: 'announcement', label: 'Announcement bar (optional)', hint: 'e.g. “New batch starts Baisakh 15 — call to join”. Leave empty to hide.' },
+  ] },
+  { title: 'About page', fields: [
+    { key: 'about_title', label: 'About title' },
+    { key: 'about_body', label: 'About text', area: true, hint: 'Leave an empty line between paragraphs.' },
+  ] },
+  { title: 'Contact', fields: [
+    { key: 'phone', label: 'Phone' },
+    { key: 'whatsapp', label: 'WhatsApp number', hint: 'With country code, e.g. 9779812345678. Shows a green chat button on every page. Leave empty to hide.' },
+    { key: 'email', label: 'Email' },
+    { key: 'location', label: 'Location' },
+    { key: 'facebook', label: 'Facebook page link' },
+    { key: 'youtube', label: 'YouTube channel link' },
+  ] },
+];
+
+function Submit() {
+  const { pending } = useFormStatus();
+  return <button type="submit" disabled={pending} className="btn-primary">{pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}Save settings</button>;
+}
+
+export default function SettingsForm({ s }: { s: SiteSettings }) {
+  const [state, action] = useActionState<FormState, FormData>(saveSettings, null);
+  return (
+    <form action={action} className="space-y-6">
+      {GROUPS.map((g) => (
+        <section key={g.title} className="card space-y-4 p-5 sm:p-6">
+          <h2 className="font-sans text-base font-semibold text-brand-900">{g.title}</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {g.fields.map((f) => (
+              <div key={f.key} className={f.area ? 'md:col-span-2' : ''}>
+                <label htmlFor={f.key} className="label">{f.label}</label>
+                {f.area
+                  ? <textarea id={f.key} name={f.key} rows={f.key === 'about_body' ? 7 : 3} className="input" defaultValue={s[f.key]} />
+                  : <input id={f.key} name={f.key} className="input" defaultValue={s[f.key]} />}
+                {f.hint && <p className="hint">{f.hint}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+      <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center justify-end gap-4 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8">
+        {state && (
+          <p role="status" className={`flex items-center gap-1.5 text-sm font-medium ${state.ok ? 'text-emerald-700' : 'text-red-700'}`}>
+            {state.ok && <CheckCircle2 className="h-4 w-4" />}{state.message}
+          </p>
+        )}
+        <Submit />
+      </div>
+    </form>
+  );
+}

@@ -1,0 +1,455 @@
+{
+  "notes": [
+    {
+      "slug": "electrons-and-photons",
+      "title": "Electrons and Photons: Millikan & Photoelectric Effect",
+      "nepali_title": "इलेक्ट्रोन र फोटोन: मिलिकन तथा प्रकाश-विद्युतीय असर",
+      "grade": 12,
+      "unit": "Modern Physics",
+      "summary": "Comprehensive notes covering Millikan's oil drop experiment (determination of electronic charge), and Einstein's photoelectric equation with experimental verification.",
+      "body": "## Key points\n\n- Millikan's experiment proves charge quantization: q = ne, where e = 1.602 × 10⁻¹⁹ C\n- Work function (φ) is the minimum energy required to eject an electron from a metal surface\n- Stopping potential (V₀) depends strictly on frequency of incident radiation, NOT intensity\n- Einstein's Photoelectric Equation: hν = φ + ½mv_max² = hν₀ + eV₀\n- Threshold frequency (ν₀) is the minimum frequency below which no photoemission occurs\n\n## Derivation: Millikan's Oil Drop Experiment: Determination of Electronic Charge (q)\n\n**Step 1: Motion of Oil Drop Under Gravity Alone (Downward)**\n\n$$\nF_g - F_u = F_v \\implies \\frac{4}{3}\\pi r^3(\\rho - \\sigma)g = 6\\pi\\eta r v_1\n$$\n\nWhen no electric field is applied, the oil drop falls under gravity and reaches terminal velocity v₁. Weight minus buoyant force equals viscous drag according to Stokes' Law.\n\n**Step 2: Expression for Radius of the Drop**\n\n$$\nr = \\sqrt{\\frac{9\\eta v_1}{2(\\rho - \\sigma)g}}\n$$\n\nSolving for r gives the droplet radius purely in terms of measurable terminal speed v₁ and known fluid constants.\n\n**Step 3: Motion Under Opposing Electric Field (Upward)**\n\n$$\nF_e - (F_g - F_u) = 6\\pi\\eta r v_2 \\implies qE - 6\\pi\\eta r v_1 = 6\\pi\\eta r v_2\n$$\n\nFor a negatively charged droplet, a downward electric field of magnitude E = V/d produces an upward force of magnitude |q|E, so the droplet rises with terminal velocity v₂. Upward electrical force balances effective weight and downward viscous drag.\n\n**Step 4: Final Charge Formula & Quantization**\n\n$$\nq = \\frac{6\\pi\\eta r(v_1 + v_2)d}{V} = n e\n$$\n\nSubstituting r yields the charge q. Repeating for hundreds of drops demonstrated that q is always an integral multiple of fundamental charge e = 1.6 × 10⁻¹⁹ C.\n\n## Derivation: Einstein's Photoelectric Equation and Stopping Potential\n\n**Step 1: Photon Energy Absorption**\n\n$$\nE = h\\nu\n$$\n\nAccording to Planck's quantum theory, light interacts as discrete packets called photons, each carrying energy hν.\n\n**Step 2: Conservation of Energy at Surface**\n\n$$\nh\\nu = \\phi + K_{max}\n$$\n\nA single photon gives all its energy to one conduction electron. Part of it overcomes the surface potential barrier (work function φ), and the remainder appears as kinetic energy.\n\n**Step 3: Threshold Condition & Stopping Potential**\n\n$$\nh\\nu = h\\nu_0 + eV_0 \\implies V_0 = \\left(\\frac{h}{e}\\right)\\nu - \\left(\\frac{\\phi}{e}\\right)\n$$\n\nStopping potential V₀ is the retarding voltage that reduces photocurrent to zero. The graph of V₀ versus ν is a straight line with slope (h/e) and intercept -(φ/e).\n\n## Practice these exam-style questions\n\n- **[8 marks]** Describe Millikan’s oil drop experiment to determine the charge of an electron with necessary theoretical deductions.\n- **[4 marks]** State Einstein’s photoelectric equation. Explain the characteristics of photoelectric effect on its basis.\n- **[4 marks]** Show that stopping potential depends on the frequency of incident radiation but is independent of intensity.\n\n> **Teacher's tip:** Always draw the free-body diagram showing viscous force (6πηrv), buoyant force, and weight in Millikan’s derivation. State the assumptions for Stokes’ law and terminal motion.",
+      "formulas": [
+        {
+          "name": "Einstein's Photoelectric Equation",
+          "latex": "E = h\\nu = \\phi + K_{max} = h\\nu_0 + eV_0",
+          "explanation": "Energy of incident photon equals work function plus maximum kinetic energy of ejected electron."
+        },
+        {
+          "name": "Millikan's Droplet Radius (Under Gravity)",
+          "latex": "r = \\sqrt{\\frac{9\\eta v_1}{2(\\rho - \\sigma)g}}",
+          "explanation": "Radius of oil drop where η is air viscosity, v₁ is terminal velocity under gravity, ρ is oil density, and σ is air density."
+        },
+        {
+          "name": "Charge on Oil Drop",
+          "latex": "q = \\frac{6\\pi\\eta r(v_1 + v_2)}{E} = \\frac{6\\pi\\eta r(v_1 + v_2)d}{V}",
+          "explanation": "Magnitude |q| of the droplet charge, using downward terminal speed v₁ and upward terminal speed v₂."
+        },
+        {
+          "name": "De Broglie Wavelength of Electron",
+          "latex": "\\lambda = \\frac{h}{p} = \\frac{h}{\\sqrt{2m_e eV}} = \\frac{1.227}{\\sqrt{V}}\\text{ nm}",
+          "explanation": "Matter wavelength for an electron accelerated through potential difference V."
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 1,
+      "updated_at": "2026-11-23T00:00:00.000Z"
+    },
+    {
+      "slug": "bohr-atom-and-spectral-series",
+      "title": "Quantization of Energy: Bohr Atom & Spectral Series",
+      "nepali_title": "उर्जाको क्वान्टाइजेसन: बोहरको आणविक नमुना र हाइड्रोजन स्पेक्ट्रम",
+      "grade": 12,
+      "unit": "Modern Physics",
+      "summary": "Detailed theoretical breakdown of Bohr's postulates for hydrogen atom, mathematical derivation of radius of n-th stationary orbit, total energy, Rydberg constant, and hydrogen spectral series.",
+      "body": "## Key points\n\n- Bohr's 1st Postulate: Electrons occupy stationary orbits without continuously radiating energy; Coulomb attraction supplies centripetal force\n- Bohr's 2nd Postulate: Angular momentum is quantized: L = mvr = nh / (2π)\n- Bohr's 3rd Postulate: Photon energy in a transition: hν = |E_i - E_f|; emission for E_i > E_f and absorption for E_f > E_i\n- Radius of n-th orbit: r_n ∝ n² (for n=1, r₁ = 0.529 Å, Bohr radius)\n- Total energy: E_n = -13.6 / n² eV (negative sign indicates bound state)\n- Spectral lines: Lyman (UV), Balmer (visible lines and a near-UV series limit), Paschen, Brackett, Pfund (Infrared)\n\n## Derivation: Derivation of Radius and Total Energy of Electron in Hydrogen Atom\n\n**Step 1: Centripetal & Coulomb Force Equilibrium**\n\n$$\n\\frac{m v^2}{r} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{e^2}{r^2} \\implies m v^2 r = \\frac{e^2}{4\\pi\\varepsilon_0}\n$$\n\nThe electrostatic Coulomb force between the positively charged nucleus (+e) and the electron (-e) supplies the necessary centripetal force.\n\n**Step 2: Quantization of Angular Momentum**\n\n$$\nL = m v r = \\frac{n h}{2\\pi} \\implies v = \\frac{n h}{2\\pi m r}\n$$\n\nAccording to Bohr's second postulate, an electron can only revolve in non-radiating orbits where orbital angular momentum is an integral multiple of h/(2π).\n\n**Step 3: Solving for Radius r_n**\n\n$$\nm \\left(\\frac{n h}{2\\pi m r}\\right)^2 r = \\frac{e^2}{4\\pi\\varepsilon_0} \\implies r_n = \\frac{\\varepsilon_0 n^2 h^2}{\\pi m e^2}\n$$\n\nEliminating velocity v yields the orbit radius formula. For n = 1, r₁ = 0.529 × 10⁻¹⁰ m.\n\n**Step 4: Kinetic, Potential, and Total Energy**\n\n$$\nE = K + U = \\frac{1}{2}m v^2 - \\frac{e^2}{4\\pi\\varepsilon_0 r} = -\\frac{1}{2} \\frac{e^2}{4\\pi\\varepsilon_0 r} = -\\frac{m e^4}{8\\varepsilon_0^2 n^2 h^2}\n$$\n\nPotential energy is negative twice the kinetic energy. Total energy is negative, proving the electron is electrostatically bound to the nucleus.\n\n## Practice these exam-style questions\n\n- **[8 marks]** State Bohr’s postulates for hydrogen atom. Deduce an expression for the radius of the n-th stationary orbit.\n- **[4 marks]** Derive the Rydberg formula for hydrogen spectrum. In which region of electromagnetic spectrum does the Balmer series lie?\n- **[4 marks]** Calculate the shortest and longest wavelengths of Lyman series of hydrogen atom (R = 1.097 × 10⁷ m⁻¹).\n\n> **Teacher's tip:** Balmer transitions end at n = 2. Its familiar first lines are visible, but the series converges in the near ultraviolet. Lyman is ultraviolet; Paschen, Brackett and Pfund are infrared.",
+      "formulas": [
+        {
+          "name": "Radius of n-th Stationary Orbit",
+          "latex": "r_n = \\frac{\\varepsilon_0 n^2 h^2}{\\pi m e^2} = (0.529\\text{ \\AA}) \\cdot n^2",
+          "explanation": "Radius of electron orbit in hydrogen atom as a function of principal quantum number n."
+        },
+        {
+          "name": "Orbital Speed of Electron",
+          "latex": "v_n = \\frac{e^2}{2\\varepsilon_0 n h} = \\frac{c}{137 n}",
+          "explanation": "Speed of electron in n-th orbit inversely proportional to n."
+        },
+        {
+          "name": "Total Energy of Electron in n-th Orbit",
+          "latex": "E_n = -\\frac{m e^4}{8\\varepsilon_0^2 n^2 h^2} = -\\frac{13.6}{n^2}\\text{ eV}",
+          "explanation": "Sum of kinetic energy (+13.6/n²) and potential energy (-27.2/n²)."
+        },
+        {
+          "name": "Rydberg Formula for Wave Number",
+          "latex": "\\bar{\\nu} = \\frac{1}{\\lambda} = R_H \\left( \\frac{1}{n_1^2} - \\frac{1}{n_2^2} \\right)",
+          "explanation": "Rydberg constant R_H = 1.097 × 10⁷ m⁻¹."
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 2,
+      "updated_at": "2026-11-23T00:00:00.000Z"
+    },
+    {
+      "slug": "x-rays-and-braggs-law",
+      "title": "X-Rays: Production, Spectra & Bragg’s Law",
+      "nepali_title": "एक्स-रे: उत्पादन, स्पेक्ट्रम र ब्रागको नियम",
+      "grade": 12,
+      "unit": "Modern Physics",
+      "summary": "Coolidge tube production of X-rays, continuous X-ray spectrum (Bremsstrahlung) and Duane-Hunt law, characteristic X-ray lines (Kα, Kβ), Moseley's law, and Bragg's law of crystal diffraction.",
+      "body": "## Key points\n\n- X-rays are high-energy electromagnetic waves (λ ≈ 0.01 nm to 10 nm)\n- Produced when high-speed cathode electrons strike a heavy target with high melting point (Tungsten/Molybdenum)\n- Continuous X-rays result from deceleration (Bremsstrahlung) of incident electrons\n- Cutoff wavelength λ_min = hc / (eV) = 12400 / V Å\n- Characteristic X-rays result from electronic transitions filling inner-shell vacancies (K, L, M)\n- Bragg's Law: 2d sin θ = nλ (condition for constructive diffraction interference)\n\n## Derivation: Derivation of Bragg's Law of X-Ray Diffraction\n\n**Step 1: Incident Wave Geometry on Parallel Lattice Planes**\n\n$$\n\\text{Glancing angle } \\theta \\text{ between incident beam and lattice plane}\n$$\n\nConsider monochromatic X-rays of wavelength λ incident at glancing angle θ on parallel atomic planes separated by interplanar distance d.\n\n**Step 2: Path Difference Determination**\n\n$$\n\\Delta x = AB + BC = d \\sin\\theta + d \\sin\\theta = 2d \\sin\\theta\n$$\n\nDrawing perpendiculars from the incident and scattered ray fronts onto the second plane reveals the lower ray travels an extra distance equal to 2d sin θ.\n\n**Step 3: Constructive Interference Condition**\n\n$$\n2d \\sin\\theta = n\\lambda \\quad (n = 1, 2, 3, \\dots)\n$$\n\nFor constructive interference (maximum intensity of diffracted beam), the path difference must be an integral multiple of the wavelength.\n\n## Practice these exam-style questions\n\n- **[4 marks]** Derive Bragg’s law of X-ray diffraction. Why are ordinary optical gratings unsuitable for X-ray diffraction?\n- **[4 marks]** Differentiate between continuous and characteristic X-rays. What is the effect of increasing tube voltage on λ_min?\n\n> **Teacher's tip:** Crucial distinction: The angle θ in Bragg’s law is the GLANCING angle with the crystal surface, NOT the angle with the normal as in Snell’s law.",
+      "formulas": [
+        {
+          "name": "Duane-Hunt Cutoff Wavelength",
+          "latex": "\\lambda_{min} = \\frac{hc}{eV} = \\frac{12400}{V}\\text{ \\AA}",
+          "explanation": "Shortest wavelength possible when an electron converts 100% of kinetic energy into a single photon."
+        },
+        {
+          "name": "Bragg's Diffraction Law",
+          "latex": "2d \\sin\\theta = n\\lambda",
+          "explanation": "Path difference between reflected X-ray waves from adjacent crystal planes separated by distance d."
+        },
+        {
+          "name": "Moseley's Law",
+          "latex": "\\sqrt{\\nu} = a(Z - b)",
+          "explanation": "Linear relation between square root of frequency of characteristic line and atomic number Z."
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 3,
+      "updated_at": "2026-11-23T00:00:00.000Z"
+    },
+    {
+      "slug": "nuclear-physics-and-radioactivity",
+      "title": "Nuclear Physics: Radioactivity & Mass Defect",
+      "nepali_title": "पारमाणविक भौतिकी: रेडियोधर्मीयता र पिण्ड क्षय",
+      "grade": 12,
+      "unit": "Modern Physics",
+      "summary": "Nucleus composition, nuclear density, mass defect and binding energy per nucleon curve, Rutherford-Soddy Radioactive Decay Law, half-life, mean life, and decay constant derivation.",
+      "body": "## Key points\n\n- Nuclear density is independent of mass number A (ρ_nucleus ≈ 2.3 × 10¹⁷ kg/m³)\n- Mass defect: Δm = [Z·m_p + (A - Z)·m_n] - M_nucleus\n- Binding Energy: BE = Δm · c² = Δm (in amu) × 931.5 MeV\n- The BE/A curve peaks in the iron–nickel region (about 8.8 MeV per nucleon); nickel-62 has the highest binding energy per nucleon\n- Radioactive Decay Law: N(t) = N₀ e^(-λt)\n- Half-life relation: T_½ = ln(2) / λ = 0.693 / λ\n- Mean life relation: τ = 1 / λ = 1.44 T_½\n\n## Derivation: Derivation of Radioactive Decay Law (N = N₀ e^(-λt))\n\n**Step 1: Rate of Disintegration Law**\n\n$$\n-\\frac{dN}{dt} \\propto N \\implies \\frac{dN}{dt} = -\\lambda N\n$$\n\nThe rate of decay of radioactive nuclei at any instant is directly proportional to the number of radioactive nuclei present at that instant. The negative sign denotes that N decreases as time increases.\n\n**Step 2: Separation of Variables and Integration**\n\n$$\n\\frac{dN}{N} = -\\lambda dt \\implies \\int_{N_0}^{N} \\frac{dN}{N} = -\\lambda \\int_{0}^{t} dt\n$$\n\nIntegrate from initial time t = 0 (where N = N₀) to time t (where N nuclei remain undecayed).\n\n**Step 3: Evaluating Definite Integrals**\n\n$$\n[\\ln N]_{N_0}^N = -\\lambda t \\implies \\ln\\left(\\frac{N}{N_0}\\right) = -\\lambda t\n$$\n\nTaking natural logarithm on left side.\n\n**Step 4: Exponential Form & Half-Life**\n\n$$\nN = N_0 e^{-\\lambda t}; \\quad \\text{When } t = T_{1/2}, \\frac{N_0}{2} = N_0 e^{-\\lambda T_{1/2}} \\implies T_{1/2} = \\frac{0.693}{\\lambda}\n$$\n\nYields the celebrated exponential decay law and connects half-life directly with the decay constant.\n\n## Practice these exam-style questions\n\n- **[8 marks]** State the laws of radioactive decay and deduce the relation N = N₀ e^(-λt). Hence show that half-life T_½ = 0.693/λ.\n- **[8 marks]** Define mass defect and binding energy per nucleon. Draw the binding energy curve and explain fission and fusion based on it.\n\n> **Teacher's tip:** State -dN/dt = λN, define λ, show the integration limits and then substitute N = N₀/2 for the half-life. Marks depend on the question and its official scheme.",
+      "formulas": [
+        {
+          "name": "Mass Defect & Binding Energy",
+          "latex": "BE = \\Delta m \\cdot 931.5\\text{ MeV} = [Z m_p + (A-Z)m_n - M_N] \\cdot 931.5\\text{ MeV}",
+          "explanation": "For the 931.5 MeV conversion, every mass in the difference must be expressed in atomic mass units (u); equivalently BE = Δm c². Use nuclear masses with proton/neutron masses."
+        },
+        {
+          "name": "Radioactive Decay Law",
+          "latex": "N(t) = N_0 e^{-\\lambda t} \\quad \\text{and} \\quad A(t) = -\\frac{dN}{dt} = \\lambda N",
+          "explanation": "Exponential decay of undecayed parent nuclei over time."
+        },
+        {
+          "name": "Half-Life Relation",
+          "latex": "T_{1/2} = \\frac{\\ln 2}{\\lambda} = \\frac{0.693}{\\lambda}",
+          "explanation": "Time required for half of radioactive nuclei in a sample to disintegrate."
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 4,
+      "updated_at": "2026-11-23T00:00:00.000Z"
+    },
+    {
+      "slug": "semiconductors-and-rectifiers",
+      "title": "Solid State & Semiconductors: p-n Junction & Rectifiers",
+      "nepali_title": "अर्धचालक भौतिकी: p-n जङ्क्सन र रेक्टिफायर",
+      "grade": 12,
+      "unit": "Modern Physics",
+      "summary": "Energy bands in solids (valence, conduction, band gap), intrinsic vs extrinsic semiconductors, p-n junction diode forward and reverse biasing, half-wave and full-wave center-tapped / bridge rectifiers.",
+      "body": "## Key points\n\n- Insulators typically have a large band gap; Si ≈ 1.1 eV and Ge ≈ 0.7 eV are common semiconductors. Conductors have partially filled or overlapping bands. There is no universal 3 eV boundary.\n- n-type: Doped with pentavalent impurities (P, As, Sb), majority carriers are electrons\n- p-type: Doped with trivalent impurities (B, Al, Ga, In), majority carriers are holes\n- Depletion region is formed by diffusion of majority carriers across junction creating immobile ions\n- Forward Bias: p connected to +ve, n to -ve -> Depletion layer narrows, large current conducts\n- Reverse Bias: p connected to -ve, n to +ve -> Depletion layer widens, negligible leakage current\n- Full-wave rectifier efficiency: η_max = 81.1% (twice that of half-wave 40.5%)\n\n## Derivation: Full-Wave Rectifier Circuit Operation and Efficiency\n\n**Step 1: Center-Tapped Transformer & Diode Arrangement**\n\n$$\n\\text{AC voltage } v_i = V_0 \\sin(\\omega t)\n$$\n\nThe secondary coil of transformer is center-tapped (ground/zero potential). Two diodes D₁ and D₂ are connected such that during positive half-cycle, terminal A is positive with respect to center tap, making D₁ forward biased and D₂ reverse biased.\n\n**Step 2: Negative Half-Cycle Conduction**\n\n$$\n\\text{Current through } R_L \\text{ flows in the SAME direction in both cycles}\n$$\n\nDuring negative half-cycle, terminal B is positive with respect to center tap. Diode D₂ becomes forward biased and D₁ reverse biased. Current still flows through load resistor R_L from top to bottom.\n\n**Step 3: Mathematical Efficiency Deduction**\n\n$$\n\\eta = \\frac{P_{dc}}{P_{ac}} = \\frac{(2I_0/\\pi)^2 R_L}{(I_0/\\sqrt{2})^2 (r_f + R_L)} = \\frac{8}{\\pi^2} \\approx 81.1\\% \\quad (\\text{when } r_f \\ll R_L)\n$$\n\nEfficiency of full-wave rectifier is approximately 81.1% in the ideal model (8/π²), about twice the half-wave value (4/π² ≈ 40.5%). Real diode and transformer losses reduce it.\n\n## Practice these exam-style questions\n\n- **[8 marks]** Explain the working of a full-wave center-tapped rectifier with circuit diagram and input-output waveforms.\n- **[4 marks]** Explain the formation of depletion region and potential barrier in an unbiased p-n junction diode.\n\n> **Teacher's tip:** Make sure to draw neat input and output waveforms showing all peaks aligned. Follow the mark allocation in the actual question; waveform marks are not fixed across all papers.",
+      "formulas": [
+        {
+          "name": "Rectifier Efficiency Formula",
+          "latex": "\\eta = \\frac{P_{dc}}{P_{ac}} = \\frac{I_{dc}^2 R_L}{I_{rms}^2 (r_f + R_L)}",
+          "explanation": "Ratio of DC output power across load to AC input power supplied."
+        },
+        {
+          "name": "Full-Wave DC Current & Voltage",
+          "latex": "I_{dc} = \\frac{2 I_0}{\\pi} \\approx 0.637 I_0, \\quad V_{dc} = \\frac{2 V_0}{\\pi}",
+          "explanation": "Average output current across load resistor in full wave rectification."
+        },
+        {
+          "name": "Ripple Factor",
+          "latex": "r = \\sqrt{\\left(\\frac{I_{rms}}{I_{dc}}\\right)^2 - 1} = 0.482 \\text{ (Full Wave)}, \\quad 1.21 \\text{ (Half Wave)}",
+          "explanation": "Measure of unwanted AC component remaining in rectified output."
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 5,
+      "updated_at": "2026-11-23T00:00:00.000Z"
+    },
+    {
+      "slug": "wave-optics-interference",
+      "title": "Wave Optics: Interference & Young’s Double Slit",
+      "nepali_title": "तरङ्ग प्रकाशिकी: व्यतिकरण र योङको डबल स्लिट",
+      "grade": 12,
+      "unit": "Wave & Optics",
+      "summary": "Huygens' wave principle, Young's double slit experiment, fringe width derivation (β = λD/d), and conditions for sustained interference.",
+      "body": "## Key points\n\n- Huygens’ principle: Every point on a wavefront acts as a secondary spherical wavelet source\n- Coherent sources have constant phase difference and identical frequency\n- Path difference for bright fringe (maxima): Δx = nλ\n- Path difference for dark fringe (minima): Δx = (2n - 1)λ / 2\n- Fringe width is uniform: β = λD / d\n\n## Derivation: Derivation of Fringe Width (β = λD/d) in Young's Double Slit Experiment\n\n**Step 1: Geometry of Two Coherent Slits S₁ and S₂**\n\n$$\nS_1S_2 = d, \\quad \\text{Distance to screen } = D\n$$\n\nLet two narrow slits S₁ and S₂ be illuminated by monochromatic light of wavelength λ. P is a point on screen at distance y from central axis O.\n\n**Step 2: Path Difference Calculation**\n\n$$\n(S_2P)^2 - (S_1P)^2 = \\left[D^2 + \\left(y + \\frac{d}{2}\\right)^2\\right] - \\left[D^2 + \\left(y - \\frac{d}{2}\\right)^2\\right] = 2yd\n$$\n\nUsing Pythagoras theorem on triangles S₂P N₂ and S₁P N₁.\n\n**Step 3: Approximation for D >> d**\n\n$$\nS_2P - S_1P = \\frac{2yd}{S_2P + S_1P} \\approx \\frac{2yd}{2D} = \\frac{yd}{D}\n$$\n\nFor D much greater than d and small observation angles (|y| much less than D), S₂P + S₁P ≈ 2D.\n\n**Step 4: Fringe Width Deduction**\n\n$$\ny_n = \\frac{n\\lambda D}{d} \\implies \\beta = y_{n+1} - y_n = \\frac{\\lambda D}{d}\n$$\n\nThe separation between any two consecutive bright (or dark) fringes is constant.\n\n## Practice these exam-style questions\n\n- **[8 marks]** Describe Young’s double slit experiment and derive an expression for fringe width β = λD/d.\n\n> **Teacher's tip:** Ensure students write: \"All bright and dark fringes in YDSE have equal width β = λD/d, unlike single slit diffraction where the central maximum is double the width.\"",
+      "formulas": [
+        {
+          "name": "Fringe Width in YDSE",
+          "latex": "\\beta = \\frac{\\lambda D}{d}",
+          "explanation": "Distance between any two successive bright or dark fringes. D is screen distance, d is slit separation."
+        },
+        {
+          "name": "Fringe Shift in Thin Film",
+          "latex": "\\Delta y = \\frac{D}{d} (\\mu - 1) t",
+          "explanation": "Lateral displacement of fringe pattern when a thin transparent sheet of thickness t and refractive index μ is placed in one path."
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 6,
+      "updated_at": "2026-11-23T00:00:00.000Z"
+    },
+    {
+      "slug": "thermodynamics-carnot-engine",
+      "title": "Heat & Thermodynamics: Carnot Engine",
+      "nepali_title": "ताप र थर्मोडायनामिक्स: कार्नो इन्जिन",
+      "grade": 12,
+      "unit": "Heat & Thermodynamics",
+      "summary": "First-law and adiabatic-process formulas, the four reversible strokes of the Carnot cycle, and its efficiency derivation (η = 1 - T₂/T₁).",
+      "body": "## Key points\n\n- First Law: dQ = dU + dW (Conservation of energy)\n- Adiabatic process equation: PV^γ = constant, where γ = Cp / Cv\n- Carnot cycle is ideal reversible cycle consisting of 2 isothermal and 2 adiabatic operations\n- Carnot efficiency depends ONLY on temperatures of source and sink: η = 1 - T₂/T₁\n- No real heat engine can have 100% efficiency because sink temperature T₂ cannot be 0 K\n\n## Derivation: Derivation of Efficiency of Carnot Reversible Heat Engine\n\n**Step 1: Stroke 1: Isothermal Expansion at Temperature T₁**\n\n$$\nW_1 = Q_1 = n R T_1 \\ln\\left(\\frac{V_2}{V_1}\\right)\n$$\n\nWorking substance absorbs heat Q₁ reversibly from source at constant temperature T₁ while expanding from V₁ to V₂.\n\n**Step 2: Stroke 2: Adiabatic Expansion from T₁ to T₂**\n\n$$\nW_2 = \\frac{n R (T_1 - T_2)}{\\gamma - 1}\n$$\n\nCylinder placed on non-conducting stand. Gas expands adiabatically until temperature falls to sink temperature T₂.\n\n**Step 3: Stroke 3: Isothermal Compression at Temperature T₂**\n\n$$\nW_3 = -Q_2 = -n R T_2 \\ln\\left(\\frac{V_3}{V_4}\\right)\n$$\n\nGas compressed while on sink at T₂, rejecting heat Q₂.\n\n**Step 4: Stroke 4: Adiabatic Compression from T₂ back to T₁**\n\n$$\nW_4 = -\\frac{n R (T_1 - T_2)}{\\gamma - 1} = -W_2\n$$\n\nGas compressed adiabatically back to initial state (P₁, V₁, T₁). Net work W = W₁ + W₂ + W₃ + W₄ = W₁ - |W₃|.\n\n**Step 5: Adiabatic Relations and Final Efficiency**\n\n$$\n\\frac{V_2}{V_1} = \\frac{V_3}{V_4} \\implies \\eta = \\frac{W}{Q_1} = 1 - \\frac{T_2}{T_1}\n$$\n\nCombining strokes yields the classic Carnot efficiency formula.\n\n## Practice these exam-style questions\n\n- **[8 marks]** Describe Carnot cycle. Derive an expression for its efficiency and state Carnot theorem.\n\n> **Teacher's tip:** Study reminder: Temperatures T₁ and T₂ must always be converted to absolute scale (Kelvin). Students losing marks by using degrees Celsius is the #1 mistake.",
+      "formulas": [
+        {
+          "name": "Carnot Engine Efficiency",
+          "latex": "\\eta = 1 - \\frac{Q_2}{Q_1} = 1 - \\frac{T_2}{T_1} = \\frac{T_1 - T_2}{T_1}",
+          "explanation": "T₁ is source absolute temperature and T₂ is sink absolute temperature in Kelvin."
+        },
+        {
+          "name": "Work Done in Adiabatic Expansion",
+          "latex": "W = \\frac{nR(T_1 - T_2)}{\\gamma - 1} = \\frac{P_1 V_1 - P_2 V_2}{\\gamma - 1}",
+          "explanation": "Work done purely at the expense of internal energy."
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 7,
+      "updated_at": "2026-11-23T00:00:00.000Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "note_slug": "electrons-and-photons",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "Work Function & Kinetic Energy",
+      "question": "When ultraviolet light of wavelength 300 nm is incident on a metal surface, photoelectrons are emitted. If the frequency of incident radiation is doubled, the maximum kinetic energy of the emitted photoelectrons will:",
+      "options": [
+        "Remain unchanged",
+        "Be doubled",
+        "Become more than double",
+        "Become less than double"
+      ],
+      "correct_index": 2,
+      "solution": "According to Einstein's equation, K_max = hν - φ. When frequency is doubled: K'_max = h(2ν) - φ = 2(hν - φ) + φ = 2 K_max + φ. Since work function φ > 0, the new maximum kinetic energy is strictly GREATER than twice the initial kinetic energy.",
+      "status": "published",
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "note_slug": "bohr-atom-and-spectral-series",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "Bohr Radius Ratio in Hydrogen",
+      "question": "According to Bohr's atomic theory, the ratio of the radius of the first orbit to that of the second orbit in a hydrogen atom is:",
+      "options": [
+        "1 : 2",
+        "1 : 4",
+        "2 : 1",
+        "4 : 1"
+      ],
+      "correct_index": 1,
+      "solution": "From Bohr's formula, radius r_n ∝ n². Therefore, r₁ / r₂ = 1² / 2² = 1 / 4. The ratio is 1:4.",
+      "status": "published",
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "note_slug": "x-rays-and-braggs-law",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "Cutoff Wavelength of X-Rays",
+      "question": "The minimum cutoff wavelength (λ_min) of continuous X-rays produced in a Coolidge tube depends primarily on:",
+      "options": [
+        "Atomic number of target material",
+        "Accelerating potential applied across tube (V)",
+        "Filament heating current",
+        "Nature of gas inside tube"
+      ],
+      "correct_index": 1,
+      "solution": "From Duane-Hunt law: λ_min = hc / (eV). The shortest cutoff wavelength depends exclusively on the accelerating potential difference V between cathode and target anode, independent of the target material.",
+      "status": "published",
+      "sort_order": 3
+    },
+    {
+      "id": 4,
+      "note_slug": "nuclear-physics-and-radioactivity",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "Radioactive Sample Remaining Fraction",
+      "question": "A radioactive element has a half-life of 20 days. The fraction of the original sample remaining undecayed after 60 days is:",
+      "options": [
+        "1/2",
+        "1/4",
+        "1/8",
+        "1/16"
+      ],
+      "correct_index": 2,
+      "solution": "Number of half-lives n = t / T_½ = 60 / 20 = 3. Remaining fraction N / N₀ = (1/2)ⁿ = (1/2)³ = 1/8.",
+      "status": "published",
+      "sort_order": 4
+    },
+    {
+      "id": 5,
+      "note_slug": "semiconductors-and-rectifiers",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "Semiconductor Depletion Layer",
+      "question": "When a p-n junction diode is reverse-biased, the width of the depletion layer:",
+      "options": [
+        "Increases",
+        "Decreases",
+        "Remains unaffected",
+        "Becomes zero"
+      ],
+      "correct_index": 0,
+      "solution": "Under reverse bias, the external battery pulls majority carriers (holes in p-region, electrons in n-region) away from the junction, thereby broadening the immobile ion space-charge region (depletion layer).",
+      "status": "published",
+      "sort_order": 5
+    },
+    {
+      "id": 6,
+      "note_slug": "thermodynamics-carnot-engine",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "Carnot Engine Efficiency",
+      "question": "A Carnot engine operates between temperatures of 227°C and 27°C. Its theoretical thermal efficiency is:",
+      "options": [
+        "20%",
+        "40%",
+        "50%",
+        "88%"
+      ],
+      "correct_index": 1,
+      "solution": "Convert to absolute Kelvin: T₁ = 227 + 273 = 500 K, T₂ = 27 + 273 = 300 K. Efficiency η = 1 - (T₂ / T₁) = 1 - (300 / 500) = 1 - 0.6 = 0.40 = 40%.",
+      "status": "published",
+      "sort_order": 6
+    },
+    {
+      "id": 7,
+      "note_slug": "electrons-and-photons",
+      "type": "Short",
+      "marks": 4,
+      "title": "Explain Photoelectric Characteristics via Einstein’s Equation",
+      "question": "State Einstein’s photoelectric equation. Explain on its basis: (i) why there is a threshold frequency, and (ii) why photoelectric emission is instantaneous.",
+      "options": [],
+      "correct_index": null,
+      "solution": "**Model answer**\n\n- Einstein's Photoelectric Equation: hν = φ + ½mv_max², where hν is energy of incident photon, φ is work function of target metal, and ½mv_max² is maximum kinetic energy of emitted photoelectrons.\n- (i) Existence of Threshold Frequency: Since kinetic energy cannot be negative, photoemission requires hν ≥ φ, which means ν ≥ φ/h. The minimum frequency ν₀ = φ/h is the threshold frequency. Radiation with frequency ν < ν₀ cannot overcome the surface binding energy, regardless of light intensity.\n- (ii) Instantaneous Emission: In quantum theory, light interacts as discrete localized packets (photons). An electron absorbs a photon in a single interaction; the photon is absorbed, so this is not an elastic collision. Unlike classical wave theory, there is no progressive energy accumulation time required.\n\n**Marking scheme**\n\n| Point | Marks |\n|---|---|\n| Statement of Einstein equation hν = φ + K_max with terms defined | 1 |\n| Explanation of threshold frequency (ν < ν₀ => K_max < 0, unphysical) | 1.5 |\n| Explanation of instantaneous emission (single photon-electron collision) | 1.5 |",
+      "status": "published",
+      "sort_order": 7
+    },
+    {
+      "id": 8,
+      "note_slug": "x-rays-and-braggs-law",
+      "type": "Short",
+      "marks": 4,
+      "title": "Bragg’s Law Formulation & Why Light Gratings Fail for X-Rays",
+      "question": "State Bragg’s law of X-ray diffraction and derive the formula 2d sin θ = nλ. Explain why ordinary optical diffraction gratings are unsuitable for resolving X-ray diffraction in this experiment.",
+      "options": [],
+      "correct_index": null,
+      "solution": "**Model answer**\n\n- Bragg's Law states that when a monochromatic X-ray beam strikes parallel crystal planes at glancing angle θ, constructive interference occurs when the path difference between waves reflected from adjacent planes is an integral multiple of the wavelength: 2d sin θ = nλ.\n- Derivation: For two parallel planes separated by distance d, the lower ray travels an extra path before reflection (d sin θ) and after reflection (d sin θ). Total path difference Δx = 2d sin θ. For constructive interference, Δx = nλ, yielding 2d sin θ = nλ.\n- Why Ordinary Optical Gratings Are Unsuitable: Noticeable diffraction requires the obstacle/slit spacing (d) to be comparable in size to the wavelength (λ). Optical diffraction gratings have ruling separation of order 10⁻⁶ m (microns), whereas X-rays have tiny wavelengths of order 10⁻¹⁰ m (0.1 nm). Therefore, λ/d ≈ 10⁻⁴, producing negligible diffraction angles. Crystal lattice spacings (roughly 0.1–0.3 nm) give useful diffraction angles. Specially designed X-ray gratings also exist.\n\n**Marking scheme**\n\n| Point | Marks |\n|---|---|\n| Derivation of 2d sin θ = nλ with ray path diagram | 2.5 |\n| Explanation of grating spacing comparison (d vs λ) | 1.5 |",
+      "status": "published",
+      "sort_order": 8
+    },
+    {
+      "id": 9,
+      "note_slug": "nuclear-physics-and-radioactivity",
+      "type": "Short",
+      "marks": 4,
+      "title": "Nuclear Binding Energy Curve & Stability",
+      "question": "Sketch the curve showing binding energy per nucleon (BE/A) as a function of mass number A. Using this curve, explain why both nuclear fission and nuclear fusion release energy.",
+      "options": [],
+      "correct_index": null,
+      "solution": "**Model answer**\n\n- The Binding Energy per nucleon curve rises sharply from light nuclei (²H ≈ 1.1 MeV) up to a broad plateau between A = 30 and 170 with a maximum in the iron–nickel region (about 8.8 MeV/nucleon; the highest value is at ⁶²Ni), and then gently decreases to ~7.6 MeV/nucleon for heavy nuclei like ²³⁸U.\n- Explanation of Nuclear Fission: When a heavy, less stable nucleus (like ²³⁵U with BE/A ≈ 7.6 MeV) splits into two intermediate nuclei (like Ba and Kr with BE/A ≈ 8.5 MeV), the binding energy per nucleon increases. The daughter nuclei are more tightly bound, and the mass difference is released as massive kinetic energy and radiation.\n- Explanation of Nuclear Fusion: When two light nuclei (like ²H and ³H with low BE/A ≈ 1.1–2.8 MeV) fuse to form a helium nucleus ⁴He (BE/A ≈ 7.1 MeV), there is an enormous leap in binding energy per nucleon, liberating huge amounts of thermonuclear energy.\n\n**Marking scheme**\n\n| Point | Marks |\n|---|---|\n| Neat graph of BE/A versus mass number A with key landmarks | 1.5 |\n| Explanation of nuclear fission of heavy nuclei | 1.25 |\n| Explanation of nuclear fusion of lighter nuclei | 1.25 |",
+      "status": "published",
+      "sort_order": 9
+    },
+    {
+      "id": 10,
+      "note_slug": "electrons-and-photons",
+      "type": "Long",
+      "marks": 8,
+      "title": "Millikan’s Oil Drop Experiment (Full Theory & Derivation)",
+      "question": "Describe Millikan’s oil drop experiment to determine the charge of an electron. Deduce necessary mathematical expressions for (a) the radius of the oil drop, and (b) the charge carried by the drop.",
+      "options": [],
+      "correct_index": null,
+      "solution": "**Model answer**\n\n- Apparatus: Two parallel metallic plates separated by distance d in an enclosed chamber with glass windows. Highly insulating oil is sprayed via an atomizer into the upper chamber; droplets pick up frictional charge and enter through a pinhole. An X-ray beam ionizes surrounding air to add charges to drops. A traveling microscope with micrometer eyepiece observes the droplets.\n- Part A: Motion Under Gravity Alone (Downward Terminal Velocity v₁): When electric field is OFF, the droplet of radius r, density ρ falls in air of density σ and viscosity η. Forces acting: Weight W = 4/3 π r³ ρ g (downward), Upthrust U = 4/3 π r³ σ g (upward), Viscous force F_v = 6 π η r v₁ (upward). At terminal speed: W - U = F_v => 4/3 π r³ (ρ - σ) g = 6 π η r v₁. Solving for radius: r = √[ 9η v₁ / (2(ρ - σ)g) ].\n- Part B: Motion Under Electric Field (Upward Terminal Velocity v₂): A potential difference V is applied so the top plate is positive and electric field E = V/d directs downward, exerting upward electrical force of magnitude F_e = |q|E on negatively charged drop. Upward electrical force balances effective weight and downward viscous drag: qE - (W - U) = 6 π η r v₂. But (W - U) = 6 π η r v₁. Thus, qE = 6 π η r (v₁ + v₂). Substituting E = V/d: q = [ 6 π η r (v₁ + v₂) d ] / V.\n- Part C: Quantization Conclusion: By repeating measurements for thousands of droplets of varying sizes, Millikan discovered that the magnitude |q| of the charge on each drop was an integer multiple of a fundamental unit: q = n·e, where e = 1.602 × 10⁻¹⁹ C.\n\n**Marking scheme**\n\n| Point | Marks |\n|---|---|\n| Experimental apparatus description and neat labeled diagram | 2 |\n| Motion under gravity alone & Stokes’ law deduction of drop radius r | 2 |\n| Motion under electric field & complete charge deduction q | 2.5 |\n| Conclusion on charge quantization (q = ne) | 1.5 |",
+      "status": "published",
+      "sort_order": 10
+    },
+    {
+      "id": 11,
+      "note_slug": "bohr-atom-and-spectral-series",
+      "type": "Long",
+      "marks": 8,
+      "title": "Bohr’s Postulates & Hydrogen Energy Levels Derivation",
+      "question": "State Bohr’s postulates for the hydrogen atom. Deduce an expression for the radius of the n-th stationary orbit and show that the total energy of an electron in the n-th orbit is inversely proportional to n².",
+      "options": [],
+      "correct_index": null,
+      "solution": "**Model answer**\n\n- Bohr’s Postulates: (1) An electron revolves around the nucleus only in certain stable, non-radiating orbits where centripetal force is supplied by Coulomb electrostatic attraction. (2) Only those orbits are permitted in which orbital angular momentum is an integral multiple of h/(2π): L = mvr = nh/(2π). (3) Radiation is emitted or absorbed only when an electron jumps from one stationary state (E_i) to another (E_f): hν = |E_i - E_f|; emission requires E_i > E_f, and absorption requires E_f > E_i.\n- Radius Derivation: Balancing Coulomb force with centripetal force: m v² / r = (1 / 4πε₀) (e² / r²) => m v² r = e² / (4πε₀). From second postulate: v = n h / (2π m r). Substituting v: m (n² h² / (4π² m² r²)) r = e² / (4πε₀) => r_n = (ε₀ n² h²) / (π m e²). For ground state n = 1 in hydrogen, r₁ = 0.529 × 10⁻¹⁰ m = 0.529 Å.\n- Total Energy Derivation: Kinetic Energy K = ½ m v² = e² / (8πε₀ r). Potential Energy U = -(1 / 4πε₀) (e² / r). Total Energy E = K + U = -e² / (8πε₀ r). Substituting r_n: E_n = - [ m e⁴ ] / [ 8 ε₀² n² h² ]. Substituting fundamental constants yields: E_n = -13.6 / n² eV.\n- Significance of Negative Sign: The negative sign indicates that the electron is bound to the nucleus by attractive electrostatic forces. Work must be done from outside to detach the electron and take it to infinity (E_∞ = 0).\n\n**Marking scheme**\n\n| Point | Marks |\n|---|---|\n| Three Bohr postulates clearly stated | 2 |\n| Derivation of orbital radius r_n = ε₀ n² h² / (π m e²) | 2 |\n| Derivation of total energy E_n = -13.6 / n² eV | 2 |\n| Explanation of negative sign and energy level diagram | 2 |",
+      "status": "published",
+      "sort_order": 11
+    },
+    {
+      "id": 12,
+      "note_slug": "electrons-and-photons",
+      "type": "Numerical",
+      "marks": 4,
+      "title": "Photoelectric Stopping Potential & Work Function",
+      "question": "Light of wavelength 2000 Å falls on an aluminum surface. In aluminum, 4.2 eV energy is required to remove an electron. Calculate: (a) the maximum kinetic energy of the photoelectrons, (b) the stopping potential, and (c) the threshold wavelength. (Given: h = 6.63 × 10⁻³⁴ J·s, c = 3 × 10⁸ m/s, 1 eV = 1.6 × 10⁻¹⁹ J).",
+      "options": [],
+      "correct_index": null,
+      "solution": "**Given**\n\n- Incident wavelength (λ): 2000 Å = 2000 × 10⁻¹⁰ m = 2 × 10⁻⁷ m\n- Work function (φ): 4.2 eV\n- Planck constant (h): 6.63 × 10⁻³⁴ J·s\n- Speed of light (c): 3 × 10⁸ m/s\n- Charge of electron (e): 1.6 × 10⁻¹⁹ C\n\n**Formula used:** E = hc / λ; K_max = E - φ; V₀ = K_max / e; λ₀ = hc / φ\n\n**Solution**\n\n- Calculate incident photon energy: E = (6.63 × 10⁻³⁴ × 3 × 10⁸) / (2 × 10⁻⁷) = 9.945 × 10⁻¹⁹ J = (9.945 × 10⁻¹⁹) / (1.6 × 10⁻¹⁹) = 6.216 eV\n- Calculate maximum kinetic energy: K_max = E - φ = 6.216 eV - 4.2 eV = 2.016 eV (or 3.226 × 10⁻¹⁹ J)\n- Calculate stopping potential: Since K_max = eV₀, V₀ = 2.016 V\n- Calculate threshold wavelength: λ₀ = hc / φ = (6.63 × 10⁻³⁴ × 3 × 10⁸) / (4.2 × 1.6 × 10⁻¹⁹) = 2.96 × 10⁻⁷ m = 2960 Å\n\n**Answer:** K_max = 2.02 eV; Stopping Potential V₀ = 2.02 V; Threshold wavelength λ₀ = 2960 Å",
+      "status": "published",
+      "sort_order": 12
+    },
+    {
+      "id": 13,
+      "note_slug": "bohr-atom-and-spectral-series",
+      "type": "Numerical",
+      "marks": 4,
+      "title": "Hydrogen Balmer Series Wavelength & Frequency",
+      "question": "Calculate the wavelength and frequency of the H_α line (the first line) of the Balmer series in the hydrogen spectrum. (Given: Rydberg constant R_H = 1.097 × 10⁷ m⁻¹).",
+      "options": [],
+      "correct_index": null,
+      "solution": "**Given**\n\n- Lower state (n₁): 2 (Balmer series condition)\n- Upper state (n₂): 3 (First line H_α transition)\n- Rydberg constant (R_H): 1.097 × 10⁷ m⁻¹\n- Speed of light (c): 3 × 10⁸ m/s\n\n**Formula used:** 1 / λ = R_H [ 1 / n₁² - 1 / n₂² ] and ν = c / λ\n\n**Solution**\n\n- Substitute n₁ = 2 and n₂ = 3 into Rydberg formula: 1 / λ = 1.097 × 10⁷ [ 1/4 - 1/9 ]\n- Simplify fraction: (9 - 4) / 36 = 5 / 36\n- 1 / λ = 1.097 × 10⁷ × (5 / 36) = 1.5236 × 10⁶ m⁻¹\n- Wavelength λ = 1 / (1.5236 × 10⁶) = 6.563 × 10⁻⁷ m = 656.3 nm = 6563 Å (Red color in visible spectrum)\n- Frequency ν = c / λ = (3 × 10⁸) / (6.563 × 10⁻⁷) = 4.57 × 10¹⁴ Hz\n\n**Answer:** Wavelength λ = 656.3 nm (6563 Å); Frequency ν = 4.57 × 10¹⁴ Hz",
+      "status": "published",
+      "sort_order": 13
+    },
+    {
+      "id": 14,
+      "note_slug": "nuclear-physics-and-radioactivity",
+      "type": "Numerical",
+      "marks": 4,
+      "title": "Radioactive Decay Constant & Disintegration Rate",
+      "question": "The half-life of Radon is 3.8 days. Find: (a) the decay constant per second, and (b) the time taken for 75% of a given radon sample to decay.",
+      "options": [],
+      "correct_index": null,
+      "solution": "**Given**\n\n- Half-life T_½: 3.8 days = 3.8 × 24 × 3600 s = 328,320 s\n- Decayed percentage: 75% (Remaining undecayed N = 25% of N₀ = N₀ / 4)\n\n**Formula used:** λ = 0.693 / T_½ and N / N₀ = (1/2)ⁿ where t = n · T_½\n\n**Solution**\n\n- Decay constant λ = 0.693 / 328,320 s = 2.11 × 10⁻⁶ s⁻¹\n- Fraction remaining undecayed: N / N₀ = 100% - 75% = 25% = 1/4\n- Since (1/2)ⁿ = 1/4 = (1/2)², the number of elapsed half-lives n = 2\n- Total time required t = n × T_½ = 2 × 3.8 days = 7.6 days\n\n**Answer:** Decay constant λ = 2.11 × 10⁻⁶ s⁻¹; Time taken = 7.6 days",
+      "status": "published",
+      "sort_order": 14
+    }
+  ],
+  "posts": [
+    {
+      "slug": "how-to-study-modern-physics-for-neb",
+      "title": "How to study Modern Physics for the NEB Class 12 exam",
+      "excerpt": "A simple weekly plan: read the derivation, close the book, rewrite it, then solve two numericals.",
+      "body": "Modern Physics carries a big share of marks in the NEB Class 12 paper, and most of it is predictable: a few standard derivations and a handful of numerical types.\n\n## A simple weekly routine\n\n1. **Read one derivation** from the notes and understand every step.\n2. **Close the book and rewrite it** from memory. Check where you got stuck.\n3. **Solve two numericals** on the same topic from the practice bank.\n4. **Take the quick quiz** for that chapter.\n\n## Formulas to know by heart\n\n- Photoelectric equation: $h\\nu = \\phi + eV_0$\n- Bohr energy levels: $E_n = -\\dfrac{13.6}{n^2}\\ \\text{eV}$\n- Decay law: $N = N_0 e^{-\\lambda t}$, with $T_{1/2} = \\dfrac{0.693}{\\lambda}$\n\n> Write units at every step. Many marks are lost on units, not on physics.\n\nUse the formula sheet for last-minute revision and the Physics Lab to *see* what each equation means.",
+      "cover_url": null,
+      "status": "published",
+      "published_at": "2026-11-23T00:00:00.000Z"
+    }
+  ],
+  "resources": [],
+  "settings": {
+    "site_name": "Manish Poudel Physics",
+    "tagline": "Class 12 NEB Physics, made clear",
+    "hero_title": "Understand NEB Physics. Score with confidence.",
+    "hero_subtitle": "Clear Class 12 notes, step-by-step derivations, solved numericals and interactive simulations by Manish Poudel, physics teacher in Kathmandu.",
+    "about_title": "About Manish Poudel",
+    "about_body": "I teach physics to Class 12 students in Kathmandu. This site collects my notes, worked derivations and practice questions so you can revise at your own pace.\n\nStart with a chapter, work through each derivation step by step, then test yourself in the practice section. Use the lab to see how the equations behave.\n\nThese are selected study resources: always follow your prescribed textbook and the current NEB syllabus for complete coverage.",
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "location": "Kathmandu, Nepal",
+    "facebook": "",
+    "youtube": "",
+    "announcement": ""
+  }
+}
