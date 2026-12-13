@@ -26,7 +26,11 @@ Demo mode has no logins, so accounts, bookings and saved results only work after
 ## 2. Connect the database (one time, ~15 minutes)
 
 1. **Create a project** at [supabase.com](https://supabase.com) → New project (region: Mumbai or Singapore).
-2. **Create the tables**: Supabase → **SQL Editor** → New query → paste all of `supabase/schema.sql`.
+2. **Create the tables and content in one go**: Supabase → **SQL Editor** → New query → paste all of
+   `supabase/setup-all.sql` → **Run** (if Supabase warns about a “destructive operation”, confirm: it only replaces
+   security rules). That is the same as running `schema.sql` and then `seed.sql`.
+
+   Or step by step: paste all of `supabase/schema.sql`.
    Your admin email (`poudelmanish062@gmail.com`) is already set on the `insert into public.admins` line. Click **Run**.
    (The file is safe to run again later, e.g. after an update.)
 3. **Load the starting content**: new query → paste `supabase/seed.sql` → **Run**.

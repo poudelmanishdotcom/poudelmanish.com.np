@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "seed:sql": "node scripts/make-seed-sql.mjs"
+    "seed:sql": "node scripts/make-seed-sql.mjs && node -e \"const f=require('fs');f.writeFileSync('supabase/setup-all.sql','-- ONE-STEP SETUP: tables + security rules + starting content. Safe to run more than once.\\n\\n'+f.readFileSync('supabase/schema.sql','utf8')+'\\n-- ===================== STARTING CONTENT =====================\\n'+f.readFileSync('supabase/seed.sql','utf8'))\""
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",
