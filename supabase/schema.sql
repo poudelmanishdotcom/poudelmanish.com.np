@@ -9,8 +9,8 @@ create table if not exists public.admins (
   email text primary key
 );
 
--- 👉 CHANGE THIS to the email you will log in with:
-insert into public.admins (email) values ('your-email@example.com')
+-- Admin login email (add more lines like this for extra admins):
+insert into public.admins (email) values ('poudelmanish062@gmail.com')
 on conflict do nothing;
 
 create or replace function public.is_admin()

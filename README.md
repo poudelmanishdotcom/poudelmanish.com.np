@@ -27,12 +27,12 @@ Demo mode has no logins, so accounts, bookings and saved results only work after
 
 1. **Create a project** at [supabase.com](https://supabase.com) → New project (region: Mumbai or Singapore).
 2. **Create the tables**: Supabase → **SQL Editor** → New query → paste all of `supabase/schema.sql`.
-   On the line `insert into public.admins (email) values ('your-email@example.com')` put **your email**. Click **Run**.
+   Your admin email (`poudelmanish062@gmail.com`) is already set on the `insert into public.admins` line. Click **Run**.
    (The file is safe to run again later, e.g. after an update.)
 3. **Load the starting content**: new query → paste `supabase/seed.sql` → **Run**.
    This adds the notes, questions, a sample mock test and three sample classes. **The class prices are
    placeholders**: change them in the admin panel under **Classes & prices**.
-4. **Create your admin login**: **Authentication → Users → Add user → Create new user**. Use the same email,
+4. **Create your admin login**: **Authentication → Users → Add user → Create new user**. Use `poudelmanish062@gmail.com`,
    a strong password, and tick **Auto Confirm User**.
 5. **Student sign-up settings** (Authentication):
    - **Sign In / Providers → Email**: keep **Allow new users to sign up** ON. The admin panel stays safe because

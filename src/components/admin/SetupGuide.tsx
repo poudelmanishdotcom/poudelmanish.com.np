@@ -4,7 +4,7 @@ import { LogoMark } from '../Logo';
 export default function SetupGuide() {
   const steps = [
     ['Create a free Supabase project', 'Go to supabase.com → New project. Pick the Mumbai/Singapore region (closest to Nepal).'],
-    ['Create the database', 'In Supabase open SQL Editor → New query. Paste the file supabase/schema.sql. Change your-email@example.com to your email. Click Run. Then do the same with supabase/seed.sql to load your existing notes.'],
+    ['Create the database', 'In Supabase open SQL Editor → New query. Paste the file supabase/schema.sql (your admin email is already in it). Click Run. Then do the same with supabase/seed.sql to load your existing notes.'],
     ['Create your admin login', 'Authentication → Users → Add user → Create new user. Use the SAME email and a strong password. Tick “Auto confirm user”.'],
     ['Set up student sign-up', 'Authentication → URL Configuration: Site URL = https://poudelmanish.com.np and add https://poudelmanish.com.np/auth/callback to Redirect URLs. Keep sign-ups ON so students can register; only emails in the admins table can open this panel.'],
     ['Add 2 keys to Vercel', 'Supabase → Project Settings → API. Copy Project URL and anon public key into Vercel → Settings → Environment Variables as NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY. Redeploy.'],
