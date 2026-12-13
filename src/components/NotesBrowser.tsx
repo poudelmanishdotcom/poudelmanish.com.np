@@ -8,10 +8,12 @@ import type { Note } from '@/lib/types';
 export default function NotesBrowser({ notes }: { notes: Note[] }) {
   const [unit, setUnit] = useState('All');
   const [query, setQuery] = useState('');
+  const [grade, setGrade] = useState<number | 0>(0);
   const units = useMemo(() => ['All', ...Array.from(new Set(notes.map((n) => n.unit)))], [notes]);
 
   const shown = notes.filter((n) => {
     if (unit !== 'All' && n.unit !== unit) return false;
+    if (grade && n.grade !== grade) return false;
     const q = query.trim().toLowerCase();
     if (!q) return true;
     return [n.title, n.summary, n.unit, n.nepali_title ?? '', n.formulas.map((f) => f.name).join(' ')].join(' ').toLowerCase().includes(q);
@@ -19,6 +21,14 @@ export default function NotesBrowser({ notes }: { notes: Note[] }) {
 
   return (
     <div>
+      <div className="mb-5 inline-flex rounded-full border border-slate-200 bg-white p-1" role="group" aria-label="Class">
+        {[[0, 'All classes'], [11, 'Class 11'], [12, 'Class 12']].map(([g, label]) => (
+          <button key={g} type="button" aria-pressed={grade === g} onClick={() => setGrade(g as number)}
+            className={`rounded-full px-5 py-2 text-sm font-semibold transition ${grade === g ? 'bg-accent-500 text-white' : 'text-slate-600 hover:text-brand-700'}`}>
+            {label} <span className="font-normal opacity-75">({g ? notes.filter((n) => n.grade === g).length : notes.length})</span>
+          </button>
+        ))}
+      </div>
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by unit">
           {units.map((u) => (
@@ -28,7 +38,7 @@ export default function NotesBrowser({ notes }: { notes: Note[] }) {
               onClick={() => setUnit(u)}
               aria-pressed={unit === u}
               className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
-                unit === u ? 'border-brand-800 bg-brand-800 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-brand-200 hover:text-brand-800'
+                unit === u ? 'border-brand-800 bg-brand-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-brand-200 hover:text-brand-800'
               }`}
             >
               {u}

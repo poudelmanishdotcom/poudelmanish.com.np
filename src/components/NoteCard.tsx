@@ -12,7 +12,7 @@ export default function NoteCard({ note, index }: { note: Note; index?: number }
       <div className="flex items-center justify-between gap-3">
         <span className="chip">{note.unit}</span>
         {typeof index === 'number' && (
-          <span className="font-display text-sm font-semibold text-gold-500">{String(index + 1).padStart(2, '0')}</span>
+          <span className="font-display text-sm font-semibold text-accent-500">{String(index + 1).padStart(2, '0')}</span>
         )}
       </div>
       <h3 className="mt-4 text-xl leading-snug font-semibold group-hover:text-brand-700">{note.title}</h3>
@@ -20,8 +20,8 @@ export default function NoteCard({ note, index }: { note: Note; index?: number }
       <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600">{note.summary}</p>
       <div className="mt-auto flex items-center justify-between pt-6 text-xs text-slate-500">
         <span className="flex items-center gap-4">
-          <span className="flex items-center gap-1.5"><Sigma className="h-3.5 w-3.5 text-gold-600" />{note.formulas.length} formulas</span>
-          <span className="flex items-center gap-1.5"><FileText className="h-3.5 w-3.5 text-gold-600" />{readingMinutes(note.body)} min read</span>
+          <span className="flex items-center gap-1.5"><Sigma className="h-3.5 w-3.5 text-accent-600" />{note.formulas.length} formulas</span>
+          <span className="flex items-center gap-1.5"><FileText className="h-3.5 w-3.5 text-accent-600" />{readingMinutes(note.body)} min read</span>
         </span>
         <ArrowUpRight className="h-4 w-4 text-brand-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-700" />
       </div>

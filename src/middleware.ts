@@ -1,11 +1,16 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
+import { safeNext } from '@/lib/format';
 
-/** Keeps the admin login session fresh and sends logged-out visitors to /admin/login. */
+/*
+ * Keeps login sessions fresh and protects private pages:
+ *  - /admin/*   → admin login
+ *  - /account/*, /book/*, /mock-tests/<slug>/take → student login
+ */
 export async function middleware(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return NextResponse.next(); // demo mode: /admin shows the setup guide
+  if (!url || !key) return NextResponse.next(); // demo mode: pages show a setup notice
 
   let response = NextResponse.next({ request });
   const supabase = createServerClient(url, key, {
@@ -20,20 +25,28 @@ export async function middleware(request: NextRequest) {
   });
 
   const { data: { user } } = await supabase.auth.getUser();
-  const isLogin = request.nextUrl.pathname.startsWith('/admin/login');
-  if (!user && !isLogin) {
-    const to = request.nextUrl.clone();
-    to.pathname = '/admin/login';
-    to.search = '';
+  const { pathname, searchParams } = request.nextUrl;
+  const go = (path: string, next?: string) => {
+    const to = new URL(path, request.url);
+    if (next) to.searchParams.set('next', next);
     return NextResponse.redirect(to);
+  };
+
+  if (pathname.startsWith('/admin')) {
+    const isLogin = pathname.startsWith('/admin/login');
+    if (!user && !isLogin) return go('/admin/login');
+    if (user && isLogin && !searchParams.has('error')) return go('/admin');
+    return response;
   }
-  if (user && isLogin && !request.nextUrl.searchParams.has('error')) {
-    const to = request.nextUrl.clone();
-    to.pathname = '/admin';
-    to.search = '';
-    return NextResponse.redirect(to);
+
+  const needsStudent = pathname.startsWith('/account') || pathname.startsWith('/book') || /^\/mock-tests\/[^/]+\/(take|result)/.test(pathname);
+  if (needsStudent && !user) return go('/login', pathname + request.nextUrl.search);
+  if (user && (pathname === '/login' || pathname === '/signup')) {
+    return NextResponse.redirect(new URL(safeNext(searchParams.get('next')), request.url));
   }
   return response;
 }
 
-export const config = { matcher: ['/admin/:path*'] };
+export const config = {
+  matcher: ['/admin/:path*', '/account/:path*', '/book/:path*', '/mock-tests/:slug/take', '/mock-tests/:slug/result/:path*', '/login', '/signup'],
+};

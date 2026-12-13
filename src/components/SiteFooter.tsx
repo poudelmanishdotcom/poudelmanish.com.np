@@ -14,7 +14,7 @@ export default function SiteFooter({ s }: { s: SiteSettings }) {
             <span className="font-display text-lg font-semibold text-brand-900">{s.site_name}</span>
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-600">
-            Free Class 12 NEB physics notes, derivations, practice questions and simulations.
+            NEB Class 11 & 12 physics: notes, videos, practice, mock tests, online classes and one-to-one sessions.
           </p>
         </div>
 
@@ -22,7 +22,9 @@ export default function SiteFooter({ s }: { s: SiteSettings }) {
           <h2 className="font-sans text-sm font-semibold text-brand-900">Study</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link className="text-slate-600 hover:text-brand-700" href="/notes">Chapter notes</Link></li>
+            <li><Link className="text-slate-600 hover:text-brand-700" href="/videos">Video lessons</Link></li>
             <li><Link className="text-slate-600 hover:text-brand-700" href="/practice">Practice questions</Link></li>
+            <li><Link className="text-slate-600 hover:text-brand-700" href="/mock-tests">Mock tests</Link></li>
             <li><Link className="text-slate-600 hover:text-brand-700" href="/formulas">Formula sheet</Link></li>
             <li><Link className="text-slate-600 hover:text-brand-700" href="/lab">Physics lab</Link></li>
           </ul>
@@ -31,10 +33,11 @@ export default function SiteFooter({ s }: { s: SiteSettings }) {
         <div>
           <h2 className="font-sans text-sm font-semibold text-brand-900">More</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
+            <li><Link className="text-slate-600 hover:text-brand-700" href="/classes">Online classes & 1:1 sessions</Link></li>
             <li><Link className="text-slate-600 hover:text-brand-700" href="/downloads">PDF downloads</Link></li>
             <li><Link className="text-slate-600 hover:text-brand-700" href="/blog">Blog & study tips</Link></li>
             <li><Link className="text-slate-600 hover:text-brand-700" href="/about">About</Link></li>
-            <li><Link className="text-slate-600 hover:text-brand-700" href="/about#ask">Ask a question</Link></li>
+            <li><Link className="text-slate-600 hover:text-brand-700" href="/account">My dashboard</Link></li>
           </ul>
         </div>
 
@@ -42,13 +45,13 @@ export default function SiteFooter({ s }: { s: SiteSettings }) {
           <h2 className="font-sans text-sm font-semibold text-brand-900">Contact</h2>
           <ul className="mt-4 space-y-3 text-sm text-slate-600">
             {s.location && (
-              <li className="flex gap-2.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />{s.location}</li>
+              <li className="flex gap-2.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-600" />{s.location}</li>
             )}
             {s.phone && (
-              <li className="flex gap-2.5"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" /><a href={`tel:${s.phone}`} className="hover:text-brand-700">{s.phone}</a></li>
+              <li className="flex gap-2.5"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent-600" /><a href={`tel:${s.phone}`} className="hover:text-brand-700">{s.phone}</a></li>
             )}
             {s.email && (
-              <li className="flex gap-2.5"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" /><a href={`mailto:${s.email}`} className="break-all hover:text-brand-700">{s.email}</a></li>
+              <li className="flex gap-2.5"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent-600" /><a href={`mailto:${s.email}`} className="break-all hover:text-brand-700">{s.email}</a></li>
             )}
             {(s.facebook || s.youtube) && (
               <li className="flex gap-4 pt-1">
@@ -61,7 +64,7 @@ export default function SiteFooter({ s }: { s: SiteSettings }) {
       </div>
       <div className="border-t border-slate-200">
         <div className="container-x flex flex-col gap-2 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {s.site_name}. Study resources for NEB Class 12 Physics.</p>
+          <p>© {year} {s.site_name}. NEB Class 11 & 12 Physics.</p>
           <p>Always follow your prescribed textbook and the current NEB syllabus.</p>
         </div>
       </div>

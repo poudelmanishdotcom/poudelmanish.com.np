@@ -29,7 +29,7 @@ export default async function BlogPage() {
                 <img src={p.cover_url} alt="" className="aspect-[16/9] w-full object-cover" loading="lazy" />
               ) : (
                 <div className="flex aspect-[16/9] items-center justify-center bg-gradient-to-br from-brand-900 to-brand-700">
-                  <span className="font-display text-5xl text-gold-300">Φ</span>
+                  <span className="font-display text-5xl text-accent-300">Φ</span>
                 </div>
               )}
               <div className="flex flex-1 flex-col p-6">

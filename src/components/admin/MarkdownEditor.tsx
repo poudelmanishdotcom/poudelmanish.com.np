@@ -65,7 +65,7 @@ export default function MarkdownEditor({
         <span className="label mb-0">{label}</span>
         <div className="flex rounded-lg border border-slate-200 p-0.5 text-xs font-medium lg:hidden">
           {(['write', 'preview'] as const).map((t) => (
-            <button key={t} type="button" onClick={() => setTab(t)} className={`rounded-md px-3 py-1 capitalize ${tab === t ? 'bg-brand-800 text-white' : 'text-slate-600'}`}>{t}</button>
+            <button key={t} type="button" onClick={() => setTab(t)} className={`rounded-md px-3 py-1 capitalize ${tab === t ? 'bg-brand-600 text-white' : 'text-slate-600'}`}>{t}</button>
           ))}
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import seed from '@/data/seed.json';
 import { publicClient } from './supabase/public';
-import type { Note, Post, Question, Resource, SiteSettings } from './types';
+import type { MockTest, Note, Plan, Post, Question, Resource, SiteSettings, Video } from './types';
 
 /*
  * One place that the public website reads content from.
@@ -15,6 +15,9 @@ const demo = seed as unknown as {
   posts: Post[];
   resources: Resource[];
   settings: SiteSettings;
+  plans: Omit<Plan, 'id' | 'status'>[];
+  mock_tests: (Omit<MockTest, 'id' | 'question_count'> & { question_types: string[] })[];
+  videos: Video[];
 };
 
 const DEFAULT_SETTINGS: SiteSettings = demo.settings;
@@ -89,6 +92,43 @@ export const getResources = cache(async (): Promise<Resource[]> => {
     .order('created_at', { ascending: false });
   if (error) warn('resources', error);
   return (data as Resource[]) ?? [];
+});
+
+export const getPlans = cache(async (): Promise<Plan[]> => {
+  const db = publicClient();
+  if (!db) return demo.plans.map((p, i) => ({ ...p, id: i + 1, status: 'published' as const }));
+  const { data, error } = await db.from('plans').select('*').eq('status', 'published').order('sort_order').order('id');
+  if (error) warn('plans', error);
+  return (data as Plan[]) ?? [];
+});
+
+export const getMockTests = cache(async (): Promise<MockTest[]> => {
+  const db = publicClient();
+  if (!db) {
+    const mcqs = demo.questions.filter((q) => q.type === 'MCQ').length;
+    return demo.mock_tests.map((t, i) => ({ ...t, id: i + 1, question_count: mcqs }));
+  }
+  const { data, error } = await db.from('mock_test_summary').select('*').order('sort_order').order('id');
+  if (error) warn('mock tests', error);
+  return ((data as MockTest[]) ?? []).map((t) => ({ ...t, negative_mark: Number(t.negative_mark) }));
+});
+
+export const getMockTest = cache(async (slug: string) => (await getMockTests()).find((t) => t.slug === slug) ?? null);
+
+export async function getLeaderboard(testId: number) {
+  const db = publicClient();
+  if (!db) return [];
+  const { data } = await db.rpc('mock_leaderboard', { p_test: testId });
+  return (data as { name: string; score: number; total_marks: number; minutes: number }[]) ?? [];
+}
+
+/** Public video list (premium links hidden). */
+export const getVideosPublic = cache(async (): Promise<Video[]> => {
+  const db = publicClient();
+  if (!db) return demo.videos;
+  const { data, error } = await db.rpc('list_videos');
+  if (error) warn('videos', error);
+  return (data as Video[]) ?? [];
 });
 
 export { readingMinutes } from './format';

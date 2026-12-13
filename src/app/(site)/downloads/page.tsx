@@ -25,7 +25,7 @@ export default async function DownloadsPage() {
       <section className="container-x py-10">
         {items.length === 0 ? (
           <div className="card mx-auto max-w-xl p-10 text-center">
-            <FileText className="mx-auto h-10 w-10 text-gold-500" />
+            <FileText className="mx-auto h-10 w-10 text-accent-500" />
             <h2 className="mt-4 text-xl font-semibold">PDFs are on their way</h2>
             <p className="mt-2 text-slate-600">
               Meanwhile, every chapter note can be printed or saved as PDF from its page. Open a <Link href="/notes" className="font-semibold text-brand-700 underline">chapter</Link> and tap “Print / save as PDF”.
@@ -35,7 +35,7 @@ export default async function DownloadsPage() {
           <ul className="grid gap-4 md:grid-cols-2">
             {items.map((it) => (
               <li key={it.key} className="card flex gap-4 p-5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-50 text-gold-600"><FileText className="h-6 w-6" /></span>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-50 text-accent-600"><FileText className="h-6 w-6" /></span>
                 <div className="min-w-0 flex-1">
                   {it.unit && <span className="chip">{it.unit}</span>}
                   <h2 className="mt-2 font-sans text-base font-semibold text-brand-900">{it.title}</h2>

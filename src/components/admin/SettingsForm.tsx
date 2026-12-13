@@ -5,14 +5,18 @@ import { useFormStatus } from 'react-dom';
 import { CheckCircle2, Loader2, Save } from 'lucide-react';
 import { saveSettings, type FormState } from '@/lib/actions/admin';
 import type { SiteSettings } from '@/lib/types';
+import FileUpload from './FileUpload';
 
-const GROUPS: { title: string; fields: { key: keyof SiteSettings; label: string; hint?: string; area?: boolean }[] }[] = [
+const GROUPS: { title: string; fields: { key: keyof SiteSettings; label: string; hint?: string; area?: boolean; image?: boolean }[] }[] = [
   { title: 'Home page', fields: [
     { key: 'site_name', label: 'Website name' },
     { key: 'tagline', label: 'Tagline (under the logo)' },
     { key: 'hero_title', label: 'Big headline' },
     { key: 'hero_subtitle', label: 'Text under the headline', area: true },
     { key: 'announcement', label: 'Announcement bar (optional)', hint: 'e.g. “New batch starts Baisakh 15 — call to join”. Leave empty to hide.' },
+    { key: 'teacher_name', label: 'Your name' },
+    { key: 'teacher_photo_url', label: 'Your photo (home page)', image: true, hint: 'A clear, well-lit photo. Portrait (taller than wide) looks best.' },
+    { key: 'teacher_credentials', label: 'Line under your photo', hint: 'e.g. “M.Sc. Physics · 8 years teaching”' },
   ] },
   { title: 'About page', fields: [
     { key: 'about_title', label: 'About title' },
@@ -25,6 +29,13 @@ const GROUPS: { title: string; fields: { key: keyof SiteSettings; label: string;
     { key: 'location', label: 'Location' },
     { key: 'facebook', label: 'Facebook page link' },
     { key: 'youtube', label: 'YouTube channel link' },
+  ] },
+  { title: 'Payment details (shown when students book a class)', fields: [
+    { key: 'payment_qr_url', label: 'Payment QR code image', image: true, hint: 'Your eSewa / Khalti / bank QR code.' },
+    { key: 'esewa_id', label: 'eSewa ID / number' },
+    { key: 'khalti_id', label: 'Khalti ID / number' },
+    { key: 'bank_details', label: 'Bank details', area: true, hint: 'Bank name, account name, account number, branch.' },
+    { key: 'payment_note', label: 'Instructions for students', area: true },
   ] },
 ];
 
@@ -42,12 +53,16 @@ export default function SettingsForm({ s }: { s: SiteSettings }) {
           <h2 className="font-sans text-base font-semibold text-brand-900">{g.title}</h2>
           <div className="grid gap-4 md:grid-cols-2">
             {g.fields.map((f) => (
-              <div key={f.key} className={f.area ? 'md:col-span-2' : ''}>
+              <div key={f.key} className={f.area || f.image ? 'md:col-span-2' : ''}>
+                {f.image ? (
+                  <FileUpload name={f.key} label={f.label} accept="image/*" folder="site" image defaultValue={s[f.key]} hint={f.hint} />
+                ) : (<>
                 <label htmlFor={f.key} className="label">{f.label}</label>
                 {f.area
                   ? <textarea id={f.key} name={f.key} rows={f.key === 'about_body' ? 7 : 3} className="input" defaultValue={s[f.key]} />
                   : <input id={f.key} name={f.key} className="input" defaultValue={s[f.key]} />}
                 {f.hint && <p className="hint">{f.hint}</p>}
+                </>)}
               </div>
             ))}
           </div>

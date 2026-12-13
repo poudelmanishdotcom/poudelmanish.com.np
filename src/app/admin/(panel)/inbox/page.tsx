@@ -29,10 +29,10 @@ export default async function Inbox() {
       <AdminTitle title="Student questions" text="Sent from the “Ask a question” form on the website." />
       <ul className="space-y-4">
         {msgs.map((m) => (
-          <li key={m.id} className={`card p-5 ${m.is_read ? '' : 'border-gold-300 ring-1 ring-gold-200'}`}>
+          <li key={m.id} className={`card p-5 ${m.is_read ? '' : 'border-accent-300 ring-1 ring-accent-200'}`}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="flex items-center gap-2 font-semibold text-brand-900">{!m.is_read && <span className="chip-gold">New</span>}{m.name}</p>
+                <p className="flex items-center gap-2 font-semibold text-brand-900">{!m.is_read && <span className="chip-accent">New</span>}{m.name}</p>
                 <p className="mt-0.5 text-xs text-slate-500">{[m.grade, m.unit, m.school].filter(Boolean).join(' · ')} · {formatDate(m.created_at)}</p>
               </div>
               <div className="flex items-center gap-1">

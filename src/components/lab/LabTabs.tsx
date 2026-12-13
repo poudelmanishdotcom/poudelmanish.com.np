@@ -21,7 +21,7 @@ export default function LabTabs() {
           <button key={t.id} role="tab" type="button" id={`tab-${t.id}`} aria-selected={active === t.id} aria-controls={`panel-${t.id}`}
             onClick={() => setActive(t.id)}
             className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-semibold transition ${
-              active === t.id ? 'border-brand-800 bg-brand-800 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-brand-200'
+              active === t.id ? 'border-brand-800 bg-brand-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-brand-200'
             }`}>
             {t.label}
           </button>

@@ -28,18 +28,18 @@ export default function BohrSim() {
           <svg viewBox="0 0 520 260" className="h-auto w-full" role="img" aria-label={`Electron jumps from n=${upper} to n=${lower} and emits light of ${lambda.toFixed(0)} nanometres`}>
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <g key={n}>
-                <line x1="60" x2="330" y1={y(n)} y2={y(n)} stroke={n === upper || n === lower ? '#142862' : '#c5d1ee'} strokeWidth={n === upper || n === lower ? 2.5 : 1.5} />
-                <text x="50" y={y(n) + 4} textAnchor="end" fontSize="12" fill="#142862" fontWeight="600">n={n}</text>
+                <line x1="60" x2="330" y1={y(n)} y2={y(n)} stroke={n === upper || n === lower ? '#1e40af' : '#bfdbfe'} strokeWidth={n === upper || n === lower ? 2.5 : 1.5} />
+                <text x="50" y={y(n) + 4} textAnchor="end" fontSize="12" fill="#1e40af" fontWeight="600">n={n}</text>
                 <text x="340" y={y(n) + 4} fontSize="11" fill="#64748b">{energy(n).toFixed(2)} eV</text>
               </g>
             ))}
             <defs>
               <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#c18f2c" />
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316" />
               </marker>
             </defs>
-            <line x1="200" x2="200" y1={y(upper)} y2={y(lower) - 4} stroke="#c18f2c" strokeWidth="3" markerEnd="url(#arrow)" />
-            <circle cx="200" cy={y(upper)} r="6" fill="#0d1b45">
+            <line x1="200" x2="200" y1={y(upper)} y2={y(lower) - 4} stroke="#f97316" strokeWidth="3" markerEnd="url(#arrow)" />
+            <circle cx="200" cy={y(upper)} r="6" fill="#1e3a8a">
               <animate attributeName="cy" values={`${y(upper)};${y(lower)};${y(lower)}`} keyTimes="0;0.5;1" dur="2.4s" repeatCount="indefinite" />
             </circle>
             <path d={`M 215 ${(y(upper) + y(lower)) / 2} q 10 -10 20 0 t 20 0 t 20 0 t 20 0 t 20 0`} fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" />
@@ -62,7 +62,7 @@ export default function BohrSim() {
           <div className="flex flex-wrap gap-2">
             {[2, 3, 4, 5, 6].map((n) => (
               <button key={n} type="button" aria-pressed={upper === n} onClick={() => pickUpper(n)}
-                className={`h-11 w-11 rounded-xl border text-sm font-semibold ${upper === n ? 'border-brand-800 bg-brand-800 text-white' : 'border-slate-200 hover:border-brand-300'}`}>
+                className={`h-11 w-11 rounded-xl border text-sm font-semibold ${upper === n ? 'border-brand-800 bg-brand-600 text-white' : 'border-slate-200 hover:border-brand-300'}`}>
                 {n}
               </button>
             ))}
@@ -73,7 +73,7 @@ export default function BohrSim() {
           <div className="flex flex-wrap gap-2">
             {[1, 2, 3, 4, 5].map((n) => (
               <button key={n} type="button" disabled={n >= upper} aria-pressed={lower === n} onClick={() => setLower(n)}
-                className={`h-11 w-11 rounded-xl border text-sm font-semibold disabled:opacity-30 ${lower === n ? 'border-gold-500 bg-gold-500 text-brand-950' : 'border-slate-200 hover:border-gold-300'}`}>
+                className={`h-11 w-11 rounded-xl border text-sm font-semibold disabled:opacity-30 ${lower === n ? 'border-accent-500 bg-accent-500 text-white' : 'border-slate-200 hover:border-accent-300'}`}>
                 {n}
               </button>
             ))}

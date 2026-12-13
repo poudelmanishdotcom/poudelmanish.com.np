@@ -383,19 +383,19 @@ Combining strokes yields the classic Carnot efficiency formula.
 on conflict (slug) do nothing;
 
 do $seed$ begin if (select count(*) from public.questions) = 0 then
-insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order)
-values ('electrons-and-photons','MCQ',1,'Work Function & Kinetic Energy','When ultraviolet light of wavelength 300 nm is incident on a metal surface, photoelectrons are emitted. If the frequency of incident radiation is doubled, the maximum kinetic energy of the emitted photoelectrons will:','["Remain unchanged","Be doubled","Become more than double","Become less than double"]'::jsonb,2,'According to Einstein''s equation, K_max = hν - φ. When frequency is doubled: K''_max = h(2ν) - φ = 2(hν - φ) + φ = 2 K_max + φ. Since work function φ > 0, the new maximum kinetic energy is strictly GREATER than twice the initial kinetic energy.','published',1);
-insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order)
-values ('bohr-atom-and-spectral-series','MCQ',1,'Bohr Radius Ratio in Hydrogen','According to Bohr''s atomic theory, the ratio of the radius of the first orbit to that of the second orbit in a hydrogen atom is:','["1 : 2","1 : 4","2 : 1","4 : 1"]'::jsonb,1,'From Bohr''s formula, radius r_n ∝ n². Therefore, r₁ / r₂ = 1² / 2² = 1 / 4. The ratio is 1:4.','published',2);
-insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order)
-values ('x-rays-and-braggs-law','MCQ',1,'Cutoff Wavelength of X-Rays','The minimum cutoff wavelength (λ_min) of continuous X-rays produced in a Coolidge tube depends primarily on:','["Atomic number of target material","Accelerating potential applied across tube (V)","Filament heating current","Nature of gas inside tube"]'::jsonb,1,'From Duane-Hunt law: λ_min = hc / (eV). The shortest cutoff wavelength depends exclusively on the accelerating potential difference V between cathode and target anode, independent of the target material.','published',3);
-insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order)
-values ('nuclear-physics-and-radioactivity','MCQ',1,'Radioactive Sample Remaining Fraction','A radioactive element has a half-life of 20 days. The fraction of the original sample remaining undecayed after 60 days is:','["1/2","1/4","1/8","1/16"]'::jsonb,2,'Number of half-lives n = t / T_½ = 60 / 20 = 3. Remaining fraction N / N₀ = (1/2)ⁿ = (1/2)³ = 1/8.','published',4);
-insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order)
-values ('semiconductors-and-rectifiers','MCQ',1,'Semiconductor Depletion Layer','When a p-n junction diode is reverse-biased, the width of the depletion layer:','["Increases","Decreases","Remains unaffected","Becomes zero"]'::jsonb,0,'Under reverse bias, the external battery pulls majority carriers (holes in p-region, electrons in n-region) away from the junction, thereby broadening the immobile ion space-charge region (depletion layer).','published',5);
-insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order)
-values ('thermodynamics-carnot-engine','MCQ',1,'Carnot Engine Efficiency','A Carnot engine operates between temperatures of 227°C and 27°C. Its theoretical thermal efficiency is:','["20%","40%","50%","88%"]'::jsonb,1,'Convert to absolute Kelvin: T₁ = 227 + 273 = 500 K, T₂ = 27 + 273 = 300 K. Efficiency η = 1 - (T₂ / T₁) = 1 - (300 / 500) = 1 - 0.6 = 0.40 = 40%.','published',6);
-insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order)
+insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order,grade,in_practice)
+values ('electrons-and-photons','MCQ',1,'Work Function & Kinetic Energy','When ultraviolet light of wavelength 300 nm is incident on a metal surface, photoelectrons are emitted. If the frequency of incident radiation is doubled, the maximum kinetic energy of the emitted photoelectrons will:','["Remain unchanged","Be doubled","Become more than double","Become less than double"]'::jsonb,2,'According to Einstein''s equation, K_max = hν - φ. When frequency is doubled: K''_max = h(2ν) - φ = 2(hν - φ) + φ = 2 K_max + φ. Since work function φ > 0, the new maximum kinetic energy is strictly GREATER than twice the initial kinetic energy.','published',1,12,true);
+insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order,grade,in_practice)
+values ('bohr-atom-and-spectral-series','MCQ',1,'Bohr Radius Ratio in Hydrogen','According to Bohr''s atomic theory, the ratio of the radius of the first orbit to that of the second orbit in a hydrogen atom is:','["1 : 2","1 : 4","2 : 1","4 : 1"]'::jsonb,1,'From Bohr''s formula, radius r_n ∝ n². Therefore, r₁ / r₂ = 1² / 2² = 1 / 4. The ratio is 1:4.','published',2,12,true);
+insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order,grade,in_practice)
+values ('x-rays-and-braggs-law','MCQ',1,'Cutoff Wavelength of X-Rays','The minimum cutoff wavelength (λ_min) of continuous X-rays produced in a Coolidge tube depends primarily on:','["Atomic number of target material","Accelerating potential applied across tube (V)","Filament heating current","Nature of gas inside tube"]'::jsonb,1,'From Duane-Hunt law: λ_min = hc / (eV). The shortest cutoff wavelength depends exclusively on the accelerating potential difference V between cathode and target anode, independent of the target material.','published',3,12,true);
+insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order,grade,in_practice)
+values ('nuclear-physics-and-radioactivity','MCQ',1,'Radioactive Sample Remaining Fraction','A radioactive element has a half-life of 20 days. The fraction of the original sample remaining undecayed after 60 days is:','["1/2","1/4","1/8","1/16"]'::jsonb,2,'Number of half-lives n = t / T_½ = 60 / 20 = 3. Remaining fraction N / N₀ = (1/2)ⁿ = (1/2)³ = 1/8.','published',4,12,true);
+insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order,grade,in_practice)
+values ('semiconductors-and-rectifiers','MCQ',1,'Semiconductor Depletion Layer','When a p-n junction diode is reverse-biased, the width of the depletion layer:','["Increases","Decreases","Remains unaffected","Becomes zero"]'::jsonb,0,'Under reverse bias, the external battery pulls majority carriers (holes in p-region, electrons in n-region) away from the junction, thereby broadening the immobile ion space-charge region (depletion layer).','published',5,12,true);
+insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order,grade,in_practice)
+values ('thermodynamics-carnot-engine','MCQ',1,'Carnot Engine Efficiency','A Carnot engine operates between temperatures of 227°C and 27°C. Its theoretical thermal efficiency is:','["20%","40%","50%","88%"]'::jsonb,1,'Convert to absolute Kelvin: T₁ = 227 + 273 = 500 K, T₂ = 27 + 273 = 300 K. Efficiency η = 1 - (T₂ / T₁) = 1 - (300 / 500) = 1 - 0.6 = 0.40 = 40%.','published',6,12,true);
+insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order,grade,in_practice)
 values ('electrons-and-photons','Short',4,'Explain Photoelectric Characteristics via Einstein’s Equation','State Einstein’s photoelectric equation. Explain on its basis: (i) why there is a threshold frequency, and (ii) why photoelectric emission is instantaneous.','[]'::jsonb,null,'**Model answer**
 
 - Einstein''s Photoelectric Equation: hν = φ + ½mv_max², where hν is energy of incident photon, φ is work function of target metal, and ½mv_max² is maximum kinetic energy of emitted photoelectrons.
@@ -408,8 +408,8 @@ values ('electrons-and-photons','Short',4,'Explain Photoelectric Characteristics
 |---|---|
 | Statement of Einstein equation hν = φ + K_max with terms defined | 1 |
 | Explanation of threshold frequency (ν < ν₀ => K_max < 0, unphysical) | 1.5 |
-| Explanation of instantaneous emission (single photon-electron collision) | 1.5 |','published',7);
-insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order)
+| Explanation of instantaneous emission (single photon-electron collision) | 1.5 |','published',7,12,true);
+insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order,grade,in_practice)
 values ('x-rays-and-braggs-law','Short',4,'Bragg’s Law Formulation & Why Light Gratings Fail for X-Rays','State Bragg’s law of X-ray diffraction and derive the formula 2d sin θ = nλ. Explain why ordinary optical diffraction gratings are unsuitable for resolving X-ray diffraction in this experiment.','[]'::jsonb,null,'**Model answer**
 
 - Bragg''s Law states that when a monochromatic X-ray beam strikes parallel crystal planes at glancing angle θ, constructive interference occurs when the path difference between waves reflected from adjacent planes is an integral multiple of the wavelength: 2d sin θ = nλ.
@@ -421,8 +421,8 @@ values ('x-rays-and-braggs-law','Short',4,'Bragg’s Law Formulation & Why Light
 | Point | Marks |
 |---|---|
 | Derivation of 2d sin θ = nλ with ray path diagram | 2.5 |
-| Explanation of grating spacing comparison (d vs λ) | 1.5 |','published',8);
-insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order)
+| Explanation of grating spacing comparison (d vs λ) | 1.5 |','published',8,12,true);
+insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order,grade,in_practice)
 values ('nuclear-physics-and-radioactivity','Short',4,'Nuclear Binding Energy Curve & Stability','Sketch the curve showing binding energy per nucleon (BE/A) as a function of mass number A. Using this curve, explain why both nuclear fission and nuclear fusion release energy.','[]'::jsonb,null,'**Model answer**
 
 - The Binding Energy per nucleon curve rises sharply from light nuclei (²H ≈ 1.1 MeV) up to a broad plateau between A = 30 and 170 with a maximum in the iron–nickel region (about 8.8 MeV/nucleon; the highest value is at ⁶²Ni), and then gently decreases to ~7.6 MeV/nucleon for heavy nuclei like ²³⁸U.
@@ -435,8 +435,8 @@ values ('nuclear-physics-and-radioactivity','Short',4,'Nuclear Binding Energy Cu
 |---|---|
 | Neat graph of BE/A versus mass number A with key landmarks | 1.5 |
 | Explanation of nuclear fission of heavy nuclei | 1.25 |
-| Explanation of nuclear fusion of lighter nuclei | 1.25 |','published',9);
-insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order)
+| Explanation of nuclear fusion of lighter nuclei | 1.25 |','published',9,12,true);
+insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order,grade,in_practice)
 values ('electrons-and-photons','Long',8,'Millikan’s Oil Drop Experiment (Full Theory & Derivation)','Describe Millikan’s oil drop experiment to determine the charge of an electron. Deduce necessary mathematical expressions for (a) the radius of the oil drop, and (b) the charge carried by the drop.','[]'::jsonb,null,'**Model answer**
 
 - Apparatus: Two parallel metallic plates separated by distance d in an enclosed chamber with glass windows. Highly insulating oil is sprayed via an atomizer into the upper chamber; droplets pick up frictional charge and enter through a pinhole. An X-ray beam ionizes surrounding air to add charges to drops. A traveling microscope with micrometer eyepiece observes the droplets.
@@ -451,8 +451,8 @@ values ('electrons-and-photons','Long',8,'Millikan’s Oil Drop Experiment (Full
 | Experimental apparatus description and neat labeled diagram | 2 |
 | Motion under gravity alone & Stokes’ law deduction of drop radius r | 2 |
 | Motion under electric field & complete charge deduction q | 2.5 |
-| Conclusion on charge quantization (q = ne) | 1.5 |','published',10);
-insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order)
+| Conclusion on charge quantization (q = ne) | 1.5 |','published',10,12,true);
+insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order,grade,in_practice)
 values ('bohr-atom-and-spectral-series','Long',8,'Bohr’s Postulates & Hydrogen Energy Levels Derivation','State Bohr’s postulates for the hydrogen atom. Deduce an expression for the radius of the n-th stationary orbit and show that the total energy of an electron in the n-th orbit is inversely proportional to n².','[]'::jsonb,null,'**Model answer**
 
 - Bohr’s Postulates: (1) An electron revolves around the nucleus only in certain stable, non-radiating orbits where centripetal force is supplied by Coulomb electrostatic attraction. (2) Only those orbits are permitted in which orbital angular momentum is an integral multiple of h/(2π): L = mvr = nh/(2π). (3) Radiation is emitted or absorbed only when an electron jumps from one stationary state (E_i) to another (E_f): hν = |E_i - E_f|; emission requires E_i > E_f, and absorption requires E_f > E_i.
@@ -467,8 +467,8 @@ values ('bohr-atom-and-spectral-series','Long',8,'Bohr’s Postulates & Hydrogen
 | Three Bohr postulates clearly stated | 2 |
 | Derivation of orbital radius r_n = ε₀ n² h² / (π m e²) | 2 |
 | Derivation of total energy E_n = -13.6 / n² eV | 2 |
-| Explanation of negative sign and energy level diagram | 2 |','published',11);
-insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order)
+| Explanation of negative sign and energy level diagram | 2 |','published',11,12,true);
+insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order,grade,in_practice)
 values ('electrons-and-photons','Numerical',4,'Photoelectric Stopping Potential & Work Function','Light of wavelength 2000 Å falls on an aluminum surface. In aluminum, 4.2 eV energy is required to remove an electron. Calculate: (a) the maximum kinetic energy of the photoelectrons, (b) the stopping potential, and (c) the threshold wavelength. (Given: h = 6.63 × 10⁻³⁴ J·s, c = 3 × 10⁸ m/s, 1 eV = 1.6 × 10⁻¹⁹ J).','[]'::jsonb,null,'**Given**
 
 - Incident wavelength (λ): 2000 Å = 2000 × 10⁻¹⁰ m = 2 × 10⁻⁷ m
@@ -486,8 +486,8 @@ values ('electrons-and-photons','Numerical',4,'Photoelectric Stopping Potential 
 - Calculate stopping potential: Since K_max = eV₀, V₀ = 2.016 V
 - Calculate threshold wavelength: λ₀ = hc / φ = (6.63 × 10⁻³⁴ × 3 × 10⁸) / (4.2 × 1.6 × 10⁻¹⁹) = 2.96 × 10⁻⁷ m = 2960 Å
 
-**Answer:** K_max = 2.02 eV; Stopping Potential V₀ = 2.02 V; Threshold wavelength λ₀ = 2960 Å','published',12);
-insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order)
+**Answer:** K_max = 2.02 eV; Stopping Potential V₀ = 2.02 V; Threshold wavelength λ₀ = 2960 Å','published',12,12,true);
+insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order,grade,in_practice)
 values ('bohr-atom-and-spectral-series','Numerical',4,'Hydrogen Balmer Series Wavelength & Frequency','Calculate the wavelength and frequency of the H_α line (the first line) of the Balmer series in the hydrogen spectrum. (Given: Rydberg constant R_H = 1.097 × 10⁷ m⁻¹).','[]'::jsonb,null,'**Given**
 
 - Lower state (n₁): 2 (Balmer series condition)
@@ -505,8 +505,8 @@ values ('bohr-atom-and-spectral-series','Numerical',4,'Hydrogen Balmer Series Wa
 - Wavelength λ = 1 / (1.5236 × 10⁶) = 6.563 × 10⁻⁷ m = 656.3 nm = 6563 Å (Red color in visible spectrum)
 - Frequency ν = c / λ = (3 × 10⁸) / (6.563 × 10⁻⁷) = 4.57 × 10¹⁴ Hz
 
-**Answer:** Wavelength λ = 656.3 nm (6563 Å); Frequency ν = 4.57 × 10¹⁴ Hz','published',13);
-insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order)
+**Answer:** Wavelength λ = 656.3 nm (6563 Å); Frequency ν = 4.57 × 10¹⁴ Hz','published',13,12,true);
+insert into public.questions (note_slug,type,marks,title,question,options,correct_index,solution,status,sort_order,grade,in_practice)
 values ('nuclear-physics-and-radioactivity','Numerical',4,'Radioactive Decay Constant & Disintegration Rate','The half-life of Radon is 3.8 days. Find: (a) the decay constant per second, and (b) the time taken for 75% of a given radon sample to decay.','[]'::jsonb,null,'**Given**
 
 - Half-life T_½: 3.8 days = 3.8 × 24 × 3600 s = 328,320 s
@@ -521,7 +521,7 @@ values ('nuclear-physics-and-radioactivity','Numerical',4,'Radioactive Decay Con
 - Since (1/2)ⁿ = 1/4 = (1/2)², the number of elapsed half-lives n = 2
 - Total time required t = n × T_½ = 2 × 3.8 days = 7.6 days
 
-**Answer:** Decay constant λ = 2.11 × 10⁻⁶ s⁻¹; Time taken = 7.6 days','published',14);
+**Answer:** Decay constant λ = 2.11 × 10⁻⁶ s⁻¹; Time taken = 7.6 days','published',14,12,true);
 end if; end $seed$;
 
 insert into public.posts (slug,title,excerpt,body,cover_url,status,published_at)
@@ -545,4 +545,21 @@ values ('how-to-study-modern-physics-for-neb','How to study Modern Physics for t
 Use the formula sheet for last-minute revision and the Physics Lab to *see* what each equation means.',null,'published','2026-11-23T00:00:00.000Z')
 on conflict (slug) do nothing;
 
-insert into public.settings (id, value) values (1, '{"site_name":"Manish Poudel Physics","tagline":"Class 12 NEB Physics, made clear","hero_title":"Understand NEB Physics. Score with confidence.","hero_subtitle":"Clear Class 12 notes, step-by-step derivations, solved numericals and interactive simulations by Manish Poudel, physics teacher in Kathmandu.","about_title":"About Manish Poudel","about_body":"I teach physics to Class 12 students in Kathmandu. This site collects my notes, worked derivations and practice questions so you can revise at your own pace.\n\nStart with a chapter, work through each derivation step by step, then test yourself in the practice section. Use the lab to see how the equations behave.\n\nThese are selected study resources: always follow your prescribed textbook and the current NEB syllabus for complete coverage.","phone":"","whatsapp":"","email":"","location":"Kathmandu, Nepal","facebook":"","youtube":"","announcement":""}'::jsonb) on conflict (id) do nothing;
+do $plans$ begin if (select count(*) from public.plans) = 0 then
+insert into public.plans (kind,title,description,price_npr,price_label,features,premium_days,highlight,status,sort_order)
+values ('one_to_one','One-to-one session','A private online session on any physics topic or doubt you choose.',1000,'per hour','["Any Class 11 or 12 topic","Solve your own doubts and questions","Google Meet or Zoom","Pick a time that suits you"]'::jsonb,0,false,'published',1);
+insert into public.plans (kind,title,description,price_npr,price_label,features,premium_days,highlight,status,sort_order)
+values ('online_class','Online class — monthly','Live group classes covering the NEB syllabus chapter by chapter.',2500,'per month','["Live classes every week","All premium videos and mock tests","Doubt-clearing sessions","Notes and practice sets"]'::jsonb,30,true,'published',2);
+insert into public.plans (kind,title,description,price_npr,price_label,features,premium_days,highlight,status,sort_order)
+values ('premium','Premium self-study','Unlock every premium video lesson and mock test for one month.',500,'per month','["All premium video lessons","All premium mock tests with ranking","Study at your own pace"]'::jsonb,30,false,'published',3);
+end if; end $plans$;
+
+insert into public.mock_tests (slug,title,description,grade,duration_minutes,negative_mark,is_free,status,sort_order)
+values ('modern-physics-quick-test','Modern Physics — quick test','Six MCQs from Electrons & Photons, Bohr atom, X-rays, Radioactivity, Semiconductors and Thermodynamics.',12,10,0,true,'published',1)
+on conflict (slug) do nothing;
+insert into public.mock_test_questions (test_id, question_id, position)
+select t.id, x.id, x.sort_order from public.mock_tests t, public.questions x
+where t.slug = 'modern-physics-quick-test' and x.type = 'MCQ'
+on conflict do nothing;
+
+insert into public.settings (id, value) values (1, '{"site_name":"Manish Poudel Physics","tagline":"NEB Class 11 & 12 Physics, made clear","hero_title":"Understand Physics. Score with confidence.","hero_subtitle":"Clear Class 11 & 12 notes, video lessons, mock tests and one-to-one guidance from Manish Poudel, physics teacher in Kathmandu.","about_title":"About Manish Poudel","about_body":"I teach physics to Class 12 students in Kathmandu. This site collects my notes, worked derivations and practice questions so you can revise at your own pace.\n\nStart with a chapter, work through each derivation step by step, then test yourself in the practice section. Use the lab to see how the equations behave.\n\nThese are selected study resources: always follow your prescribed textbook and the current NEB syllabus for complete coverage.","phone":"","whatsapp":"","email":"","location":"Kathmandu, Nepal","facebook":"","youtube":"","announcement":"","teacher_photo_url":"","teacher_credentials":"Physics teacher · Kathmandu","esewa_id":"","khalti_id":"","bank_details":"","payment_qr_url":"","payment_note":"After paying, upload a screenshot of the payment. Your booking is confirmed once the payment is checked (usually within a few hours).","teacher_name":"Manish Poudel"}'::jsonb) on conflict (id) do nothing;

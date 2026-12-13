@@ -18,7 +18,7 @@ export function Slider({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-2 w-full accent-brand-800"
+        className="mt-2 w-full accent-brand-600"
       />
       {hint ? <span className="hint block">{hint}</span> : null}
     </label>
@@ -27,7 +27,7 @@ export function Slider({
 
 export function Readout({ label, value, highlight = false }: { label: string; value: string; highlight?: boolean }) {
   return (
-    <div className={`rounded-xl border px-3 py-3 ${highlight ? 'border-gold-300 bg-gold-50' : 'border-slate-200 bg-white'}`}>
+    <div className={`rounded-xl border px-3 py-3 ${highlight ? 'border-accent-300 bg-accent-50' : 'border-slate-200 bg-white'}`}>
       <p className="text-[0.68rem] font-semibold tracking-wider text-slate-500 uppercase">{label}</p>
       <p className="mt-1 font-mono text-base font-semibold text-brand-900">{value}</p>
     </div>

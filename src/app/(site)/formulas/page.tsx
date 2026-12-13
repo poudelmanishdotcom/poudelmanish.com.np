@@ -37,7 +37,7 @@ export default async function FormulasPage() {
             {notes.map((n) => (
               <a key={n.slug} href={`#${n.slug}`} className="chip hover:bg-brand-100">{n.title.split(':')[0]}</a>
             ))}
-            <a href="#constants" className="chip-gold">Constants</a>
+            <a href="#constants" className="chip-accent">Constants</a>
           </nav>
           <div className="w-full sm:w-auto"><PrintButton /></div>
         </div>

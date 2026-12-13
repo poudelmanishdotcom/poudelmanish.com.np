@@ -60,12 +60,12 @@ export default function DecaySim() {
         <div className="rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-brand-50/60 p-5">
           <div className="grid grid-cols-20 gap-1.5" style={{ gridTemplateColumns: 'repeat(20, minmax(0, 1fr))' }} role="img" aria-label={`${n} of ${N0} nuclei remain undecayed`}>
             {atoms.map((alive, i) => (
-              <span key={i} className={`aspect-square rounded-full transition-colors duration-300 ${alive ? 'bg-brand-800' : 'bg-gold-200'}`} />
+              <span key={i} className={`aspect-square rounded-full transition-colors duration-300 ${alive ? 'bg-brand-800' : 'bg-accent-200'}`} />
             ))}
           </div>
           <p className="mt-3 flex gap-5 text-xs text-slate-600">
             <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-brand-800" />Undecayed</span>
-            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-gold-200" />Decayed</span>
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-accent-200" />Decayed</span>
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -96,11 +96,11 @@ export default function DecaySim() {
                 <text x={gx(k * halfLife)} y="154" textAnchor="middle" fontSize="9" fill="#64748b">{k}T½</text>
               </g>
             ))}
-            <polyline points={theory} fill="none" stroke="#98acdd" strokeWidth="2" strokeDasharray="5 4" />
-            <polyline points={actual} fill="none" stroke="#c18f2c" strokeWidth="2.5" />
+            <polyline points={theory} fill="none" stroke="#93c5fd" strokeWidth="2" strokeDasharray="5 4" />
+            <polyline points={actual} fill="none" stroke="#f97316" strokeWidth="2.5" />
             <text x="30" y="18" textAnchor="end" fontSize="9" fill="#64748b">N₀</text>
           </svg>
-          <p className="mt-1 text-xs text-slate-500"><span className="font-semibold text-gold-600">Gold</span>: this run (random). <span className="font-semibold text-brand-400">Dashed</span>: theory.</p>
+          <p className="mt-1 text-xs text-slate-500"><span className="font-semibold text-accent-600">Gold</span>: this run (random). <span className="font-semibold text-brand-400">Dashed</span>: theory.</p>
         </div>
         <div className="rounded-2xl bg-brand-900 p-4 text-white">
           <Tex>{'N = N_0 e^{-\\lambda t},\\quad T_{1/2} = \\frac{0.693}{\\lambda}'}</Tex>

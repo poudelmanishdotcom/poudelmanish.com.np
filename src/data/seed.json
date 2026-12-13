@@ -228,7 +228,9 @@
       "correct_index": 2,
       "solution": "According to Einstein's equation, K_max = hν - φ. When frequency is doubled: K'_max = h(2ν) - φ = 2(hν - φ) + φ = 2 K_max + φ. Since work function φ > 0, the new maximum kinetic energy is strictly GREATER than twice the initial kinetic energy.",
       "status": "published",
-      "sort_order": 1
+      "sort_order": 1,
+      "grade": 12,
+      "in_practice": true
     },
     {
       "id": 2,
@@ -246,7 +248,9 @@
       "correct_index": 1,
       "solution": "From Bohr's formula, radius r_n ∝ n². Therefore, r₁ / r₂ = 1² / 2² = 1 / 4. The ratio is 1:4.",
       "status": "published",
-      "sort_order": 2
+      "sort_order": 2,
+      "grade": 12,
+      "in_practice": true
     },
     {
       "id": 3,
@@ -264,7 +268,9 @@
       "correct_index": 1,
       "solution": "From Duane-Hunt law: λ_min = hc / (eV). The shortest cutoff wavelength depends exclusively on the accelerating potential difference V between cathode and target anode, independent of the target material.",
       "status": "published",
-      "sort_order": 3
+      "sort_order": 3,
+      "grade": 12,
+      "in_practice": true
     },
     {
       "id": 4,
@@ -282,7 +288,9 @@
       "correct_index": 2,
       "solution": "Number of half-lives n = t / T_½ = 60 / 20 = 3. Remaining fraction N / N₀ = (1/2)ⁿ = (1/2)³ = 1/8.",
       "status": "published",
-      "sort_order": 4
+      "sort_order": 4,
+      "grade": 12,
+      "in_practice": true
     },
     {
       "id": 5,
@@ -300,7 +308,9 @@
       "correct_index": 0,
       "solution": "Under reverse bias, the external battery pulls majority carriers (holes in p-region, electrons in n-region) away from the junction, thereby broadening the immobile ion space-charge region (depletion layer).",
       "status": "published",
-      "sort_order": 5
+      "sort_order": 5,
+      "grade": 12,
+      "in_practice": true
     },
     {
       "id": 6,
@@ -318,7 +328,9 @@
       "correct_index": 1,
       "solution": "Convert to absolute Kelvin: T₁ = 227 + 273 = 500 K, T₂ = 27 + 273 = 300 K. Efficiency η = 1 - (T₂ / T₁) = 1 - (300 / 500) = 1 - 0.6 = 0.40 = 40%.",
       "status": "published",
-      "sort_order": 6
+      "sort_order": 6,
+      "grade": 12,
+      "in_practice": true
     },
     {
       "id": 7,
@@ -331,7 +343,9 @@
       "correct_index": null,
       "solution": "**Model answer**\n\n- Einstein's Photoelectric Equation: hν = φ + ½mv_max², where hν is energy of incident photon, φ is work function of target metal, and ½mv_max² is maximum kinetic energy of emitted photoelectrons.\n- (i) Existence of Threshold Frequency: Since kinetic energy cannot be negative, photoemission requires hν ≥ φ, which means ν ≥ φ/h. The minimum frequency ν₀ = φ/h is the threshold frequency. Radiation with frequency ν < ν₀ cannot overcome the surface binding energy, regardless of light intensity.\n- (ii) Instantaneous Emission: In quantum theory, light interacts as discrete localized packets (photons). An electron absorbs a photon in a single interaction; the photon is absorbed, so this is not an elastic collision. Unlike classical wave theory, there is no progressive energy accumulation time required.\n\n**Marking scheme**\n\n| Point | Marks |\n|---|---|\n| Statement of Einstein equation hν = φ + K_max with terms defined | 1 |\n| Explanation of threshold frequency (ν < ν₀ => K_max < 0, unphysical) | 1.5 |\n| Explanation of instantaneous emission (single photon-electron collision) | 1.5 |",
       "status": "published",
-      "sort_order": 7
+      "sort_order": 7,
+      "grade": 12,
+      "in_practice": true
     },
     {
       "id": 8,
@@ -344,7 +358,9 @@
       "correct_index": null,
       "solution": "**Model answer**\n\n- Bragg's Law states that when a monochromatic X-ray beam strikes parallel crystal planes at glancing angle θ, constructive interference occurs when the path difference between waves reflected from adjacent planes is an integral multiple of the wavelength: 2d sin θ = nλ.\n- Derivation: For two parallel planes separated by distance d, the lower ray travels an extra path before reflection (d sin θ) and after reflection (d sin θ). Total path difference Δx = 2d sin θ. For constructive interference, Δx = nλ, yielding 2d sin θ = nλ.\n- Why Ordinary Optical Gratings Are Unsuitable: Noticeable diffraction requires the obstacle/slit spacing (d) to be comparable in size to the wavelength (λ). Optical diffraction gratings have ruling separation of order 10⁻⁶ m (microns), whereas X-rays have tiny wavelengths of order 10⁻¹⁰ m (0.1 nm). Therefore, λ/d ≈ 10⁻⁴, producing negligible diffraction angles. Crystal lattice spacings (roughly 0.1–0.3 nm) give useful diffraction angles. Specially designed X-ray gratings also exist.\n\n**Marking scheme**\n\n| Point | Marks |\n|---|---|\n| Derivation of 2d sin θ = nλ with ray path diagram | 2.5 |\n| Explanation of grating spacing comparison (d vs λ) | 1.5 |",
       "status": "published",
-      "sort_order": 8
+      "sort_order": 8,
+      "grade": 12,
+      "in_practice": true
     },
     {
       "id": 9,
@@ -357,7 +373,9 @@
       "correct_index": null,
       "solution": "**Model answer**\n\n- The Binding Energy per nucleon curve rises sharply from light nuclei (²H ≈ 1.1 MeV) up to a broad plateau between A = 30 and 170 with a maximum in the iron–nickel region (about 8.8 MeV/nucleon; the highest value is at ⁶²Ni), and then gently decreases to ~7.6 MeV/nucleon for heavy nuclei like ²³⁸U.\n- Explanation of Nuclear Fission: When a heavy, less stable nucleus (like ²³⁵U with BE/A ≈ 7.6 MeV) splits into two intermediate nuclei (like Ba and Kr with BE/A ≈ 8.5 MeV), the binding energy per nucleon increases. The daughter nuclei are more tightly bound, and the mass difference is released as massive kinetic energy and radiation.\n- Explanation of Nuclear Fusion: When two light nuclei (like ²H and ³H with low BE/A ≈ 1.1–2.8 MeV) fuse to form a helium nucleus ⁴He (BE/A ≈ 7.1 MeV), there is an enormous leap in binding energy per nucleon, liberating huge amounts of thermonuclear energy.\n\n**Marking scheme**\n\n| Point | Marks |\n|---|---|\n| Neat graph of BE/A versus mass number A with key landmarks | 1.5 |\n| Explanation of nuclear fission of heavy nuclei | 1.25 |\n| Explanation of nuclear fusion of lighter nuclei | 1.25 |",
       "status": "published",
-      "sort_order": 9
+      "sort_order": 9,
+      "grade": 12,
+      "in_practice": true
     },
     {
       "id": 10,
@@ -370,7 +388,9 @@
       "correct_index": null,
       "solution": "**Model answer**\n\n- Apparatus: Two parallel metallic plates separated by distance d in an enclosed chamber with glass windows. Highly insulating oil is sprayed via an atomizer into the upper chamber; droplets pick up frictional charge and enter through a pinhole. An X-ray beam ionizes surrounding air to add charges to drops. A traveling microscope with micrometer eyepiece observes the droplets.\n- Part A: Motion Under Gravity Alone (Downward Terminal Velocity v₁): When electric field is OFF, the droplet of radius r, density ρ falls in air of density σ and viscosity η. Forces acting: Weight W = 4/3 π r³ ρ g (downward), Upthrust U = 4/3 π r³ σ g (upward), Viscous force F_v = 6 π η r v₁ (upward). At terminal speed: W - U = F_v => 4/3 π r³ (ρ - σ) g = 6 π η r v₁. Solving for radius: r = √[ 9η v₁ / (2(ρ - σ)g) ].\n- Part B: Motion Under Electric Field (Upward Terminal Velocity v₂): A potential difference V is applied so the top plate is positive and electric field E = V/d directs downward, exerting upward electrical force of magnitude F_e = |q|E on negatively charged drop. Upward electrical force balances effective weight and downward viscous drag: qE - (W - U) = 6 π η r v₂. But (W - U) = 6 π η r v₁. Thus, qE = 6 π η r (v₁ + v₂). Substituting E = V/d: q = [ 6 π η r (v₁ + v₂) d ] / V.\n- Part C: Quantization Conclusion: By repeating measurements for thousands of droplets of varying sizes, Millikan discovered that the magnitude |q| of the charge on each drop was an integer multiple of a fundamental unit: q = n·e, where e = 1.602 × 10⁻¹⁹ C.\n\n**Marking scheme**\n\n| Point | Marks |\n|---|---|\n| Experimental apparatus description and neat labeled diagram | 2 |\n| Motion under gravity alone & Stokes’ law deduction of drop radius r | 2 |\n| Motion under electric field & complete charge deduction q | 2.5 |\n| Conclusion on charge quantization (q = ne) | 1.5 |",
       "status": "published",
-      "sort_order": 10
+      "sort_order": 10,
+      "grade": 12,
+      "in_practice": true
     },
     {
       "id": 11,
@@ -383,7 +403,9 @@
       "correct_index": null,
       "solution": "**Model answer**\n\n- Bohr’s Postulates: (1) An electron revolves around the nucleus only in certain stable, non-radiating orbits where centripetal force is supplied by Coulomb electrostatic attraction. (2) Only those orbits are permitted in which orbital angular momentum is an integral multiple of h/(2π): L = mvr = nh/(2π). (3) Radiation is emitted or absorbed only when an electron jumps from one stationary state (E_i) to another (E_f): hν = |E_i - E_f|; emission requires E_i > E_f, and absorption requires E_f > E_i.\n- Radius Derivation: Balancing Coulomb force with centripetal force: m v² / r = (1 / 4πε₀) (e² / r²) => m v² r = e² / (4πε₀). From second postulate: v = n h / (2π m r). Substituting v: m (n² h² / (4π² m² r²)) r = e² / (4πε₀) => r_n = (ε₀ n² h²) / (π m e²). For ground state n = 1 in hydrogen, r₁ = 0.529 × 10⁻¹⁰ m = 0.529 Å.\n- Total Energy Derivation: Kinetic Energy K = ½ m v² = e² / (8πε₀ r). Potential Energy U = -(1 / 4πε₀) (e² / r). Total Energy E = K + U = -e² / (8πε₀ r). Substituting r_n: E_n = - [ m e⁴ ] / [ 8 ε₀² n² h² ]. Substituting fundamental constants yields: E_n = -13.6 / n² eV.\n- Significance of Negative Sign: The negative sign indicates that the electron is bound to the nucleus by attractive electrostatic forces. Work must be done from outside to detach the electron and take it to infinity (E_∞ = 0).\n\n**Marking scheme**\n\n| Point | Marks |\n|---|---|\n| Three Bohr postulates clearly stated | 2 |\n| Derivation of orbital radius r_n = ε₀ n² h² / (π m e²) | 2 |\n| Derivation of total energy E_n = -13.6 / n² eV | 2 |\n| Explanation of negative sign and energy level diagram | 2 |",
       "status": "published",
-      "sort_order": 11
+      "sort_order": 11,
+      "grade": 12,
+      "in_practice": true
     },
     {
       "id": 12,
@@ -396,7 +418,9 @@
       "correct_index": null,
       "solution": "**Given**\n\n- Incident wavelength (λ): 2000 Å = 2000 × 10⁻¹⁰ m = 2 × 10⁻⁷ m\n- Work function (φ): 4.2 eV\n- Planck constant (h): 6.63 × 10⁻³⁴ J·s\n- Speed of light (c): 3 × 10⁸ m/s\n- Charge of electron (e): 1.6 × 10⁻¹⁹ C\n\n**Formula used:** E = hc / λ; K_max = E - φ; V₀ = K_max / e; λ₀ = hc / φ\n\n**Solution**\n\n- Calculate incident photon energy: E = (6.63 × 10⁻³⁴ × 3 × 10⁸) / (2 × 10⁻⁷) = 9.945 × 10⁻¹⁹ J = (9.945 × 10⁻¹⁹) / (1.6 × 10⁻¹⁹) = 6.216 eV\n- Calculate maximum kinetic energy: K_max = E - φ = 6.216 eV - 4.2 eV = 2.016 eV (or 3.226 × 10⁻¹⁹ J)\n- Calculate stopping potential: Since K_max = eV₀, V₀ = 2.016 V\n- Calculate threshold wavelength: λ₀ = hc / φ = (6.63 × 10⁻³⁴ × 3 × 10⁸) / (4.2 × 1.6 × 10⁻¹⁹) = 2.96 × 10⁻⁷ m = 2960 Å\n\n**Answer:** K_max = 2.02 eV; Stopping Potential V₀ = 2.02 V; Threshold wavelength λ₀ = 2960 Å",
       "status": "published",
-      "sort_order": 12
+      "sort_order": 12,
+      "grade": 12,
+      "in_practice": true
     },
     {
       "id": 13,
@@ -409,7 +433,9 @@
       "correct_index": null,
       "solution": "**Given**\n\n- Lower state (n₁): 2 (Balmer series condition)\n- Upper state (n₂): 3 (First line H_α transition)\n- Rydberg constant (R_H): 1.097 × 10⁷ m⁻¹\n- Speed of light (c): 3 × 10⁸ m/s\n\n**Formula used:** 1 / λ = R_H [ 1 / n₁² - 1 / n₂² ] and ν = c / λ\n\n**Solution**\n\n- Substitute n₁ = 2 and n₂ = 3 into Rydberg formula: 1 / λ = 1.097 × 10⁷ [ 1/4 - 1/9 ]\n- Simplify fraction: (9 - 4) / 36 = 5 / 36\n- 1 / λ = 1.097 × 10⁷ × (5 / 36) = 1.5236 × 10⁶ m⁻¹\n- Wavelength λ = 1 / (1.5236 × 10⁶) = 6.563 × 10⁻⁷ m = 656.3 nm = 6563 Å (Red color in visible spectrum)\n- Frequency ν = c / λ = (3 × 10⁸) / (6.563 × 10⁻⁷) = 4.57 × 10¹⁴ Hz\n\n**Answer:** Wavelength λ = 656.3 nm (6563 Å); Frequency ν = 4.57 × 10¹⁴ Hz",
       "status": "published",
-      "sort_order": 13
+      "sort_order": 13,
+      "grade": 12,
+      "in_practice": true
     },
     {
       "id": 14,
@@ -422,7 +448,9 @@
       "correct_index": null,
       "solution": "**Given**\n\n- Half-life T_½: 3.8 days = 3.8 × 24 × 3600 s = 328,320 s\n- Decayed percentage: 75% (Remaining undecayed N = 25% of N₀ = N₀ / 4)\n\n**Formula used:** λ = 0.693 / T_½ and N / N₀ = (1/2)ⁿ where t = n · T_½\n\n**Solution**\n\n- Decay constant λ = 0.693 / 328,320 s = 2.11 × 10⁻⁶ s⁻¹\n- Fraction remaining undecayed: N / N₀ = 100% - 75% = 25% = 1/4\n- Since (1/2)ⁿ = 1/4 = (1/2)², the number of elapsed half-lives n = 2\n- Total time required t = n × T_½ = 2 × 3.8 days = 7.6 days\n\n**Answer:** Decay constant λ = 2.11 × 10⁻⁶ s⁻¹; Time taken = 7.6 days",
       "status": "published",
-      "sort_order": 14
+      "sort_order": 14,
+      "grade": 12,
+      "in_practice": true
     }
   ],
   "posts": [
@@ -439,9 +467,9 @@
   "resources": [],
   "settings": {
     "site_name": "Manish Poudel Physics",
-    "tagline": "Class 12 NEB Physics, made clear",
-    "hero_title": "Understand NEB Physics. Score with confidence.",
-    "hero_subtitle": "Clear Class 12 notes, step-by-step derivations, solved numericals and interactive simulations by Manish Poudel, physics teacher in Kathmandu.",
+    "tagline": "NEB Class 11 & 12 Physics, made clear",
+    "hero_title": "Understand Physics. Score with confidence.",
+    "hero_subtitle": "Clear Class 11 & 12 notes, video lessons, mock tests and one-to-one guidance from Manish Poudel, physics teacher in Kathmandu.",
     "about_title": "About Manish Poudel",
     "about_body": "I teach physics to Class 12 students in Kathmandu. This site collects my notes, worked derivations and practice questions so you can revise at your own pace.\n\nStart with a chapter, work through each derivation step by step, then test yourself in the practice section. Use the lab to see how the equations behave.\n\nThese are selected study resources: always follow your prescribed textbook and the current NEB syllabus for complete coverage.",
     "phone": "",
@@ -450,6 +478,79 @@
     "location": "Kathmandu, Nepal",
     "facebook": "",
     "youtube": "",
-    "announcement": ""
-  }
+    "announcement": "",
+    "teacher_photo_url": "",
+    "teacher_credentials": "Physics teacher · Kathmandu",
+    "esewa_id": "",
+    "khalti_id": "",
+    "bank_details": "",
+    "payment_qr_url": "",
+    "payment_note": "After paying, upload a screenshot of the payment. Your booking is confirmed once the payment is checked (usually within a few hours).",
+    "teacher_name": "Manish Poudel"
+  },
+  "plans": [
+    {
+      "kind": "one_to_one",
+      "title": "One-to-one session",
+      "description": "A private online session on any physics topic or doubt you choose.",
+      "price_npr": 1000,
+      "price_label": "per hour",
+      "features": [
+        "Any Class 11 or 12 topic",
+        "Solve your own doubts and questions",
+        "Google Meet or Zoom",
+        "Pick a time that suits you"
+      ],
+      "premium_days": 0,
+      "highlight": false,
+      "sort_order": 1
+    },
+    {
+      "kind": "online_class",
+      "title": "Online class — monthly",
+      "description": "Live group classes covering the NEB syllabus chapter by chapter.",
+      "price_npr": 2500,
+      "price_label": "per month",
+      "features": [
+        "Live classes every week",
+        "All premium videos and mock tests",
+        "Doubt-clearing sessions",
+        "Notes and practice sets"
+      ],
+      "premium_days": 30,
+      "highlight": true,
+      "sort_order": 2
+    },
+    {
+      "kind": "premium",
+      "title": "Premium self-study",
+      "description": "Unlock every premium video lesson and mock test for one month.",
+      "price_npr": 500,
+      "price_label": "per month",
+      "features": [
+        "All premium video lessons",
+        "All premium mock tests with ranking",
+        "Study at your own pace"
+      ],
+      "premium_days": 30,
+      "highlight": false,
+      "sort_order": 3
+    }
+  ],
+  "mock_tests": [
+    {
+      "slug": "modern-physics-quick-test",
+      "title": "Modern Physics — quick test",
+      "description": "Six MCQs from Electrons & Photons, Bohr atom, X-rays, Radioactivity, Semiconductors and Thermodynamics.",
+      "grade": 12,
+      "duration_minutes": 10,
+      "negative_mark": 0,
+      "is_free": true,
+      "sort_order": 1,
+      "question_types": [
+        "MCQ"
+      ]
+    }
+  ],
+  "videos": []
 }

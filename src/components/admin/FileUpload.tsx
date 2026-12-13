@@ -46,7 +46,7 @@ export default function FileUpload({
             // eslint-disable-next-line @next/next/no-img-element
             <img src={url} alt="" className="h-14 w-20 rounded-lg object-cover" />
           ) : (
-            <FileText className="h-8 w-8 shrink-0 text-gold-600" />
+            <FileText className="h-8 w-8 shrink-0 text-accent-600" />
           )}
           <a href={url} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1 truncate text-sm font-medium text-brand-700 underline">
             {decodeURIComponent(url.split('/').pop() ?? 'file')}

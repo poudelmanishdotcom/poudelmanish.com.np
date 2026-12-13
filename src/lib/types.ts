@@ -32,6 +32,8 @@ export interface Question {
   solution: string;
   status: Status;
   sort_order: number;
+  grade?: number;
+  in_practice?: boolean;
 }
 
 export interface Post {
@@ -83,6 +85,14 @@ export interface SiteSettings {
   facebook: string;
   youtube: string;
   announcement: string;
+  teacher_name: string;
+  teacher_photo_url: string;
+  teacher_credentials: string;
+  esewa_id: string;
+  khalti_id: string;
+  bank_details: string;
+  payment_qr_url: string;
+  payment_note: string;
 }
 
 export const UNITS = [
@@ -94,3 +104,94 @@ export const UNITS = [
 ] as const;
 
 export const QUESTION_TYPES: QuestionType[] = ['MCQ', 'Short', 'Long', 'Numerical'];
+
+export interface Profile {
+  id: string;
+  email: string;
+  full_name: string;
+  phone: string;
+  grade: string;
+  school: string;
+  premium_until: string | null;
+  created_at: string;
+}
+
+export interface Video {
+  id: number;
+  note_slug: string | null;
+  grade: number;
+  title: string;
+  description: string;
+  duration_label: string;
+  is_free: boolean;
+  sort_order: number;
+  youtube_url: string | null;
+  locked?: boolean;
+  status?: Status;
+}
+
+export interface MockTest {
+  id: number;
+  slug: string;
+  title: string;
+  description: string;
+  grade: number;
+  duration_minutes: number;
+  negative_mark: number;
+  is_free: boolean;
+  sort_order: number;
+  question_count: number;
+  status?: Status;
+}
+
+export type PlanKind = 'one_to_one' | 'online_class' | 'premium';
+
+export interface Plan {
+  id: number;
+  kind: PlanKind;
+  title: string;
+  description: string;
+  price_npr: number;
+  price_label: string;
+  features: string[];
+  premium_days: number;
+  highlight: boolean;
+  status: Status;
+  sort_order: number;
+}
+
+export type BookingStatus = 'pending_payment' | 'payment_submitted' | 'confirmed' | 'completed' | 'cancelled';
+
+export interface Booking {
+  id: number;
+  user_id: string;
+  plan_id: number | null;
+  plan_title: string;
+  amount: number;
+  preferred_date: string | null;
+  preferred_time: string;
+  topic: string;
+  message: string;
+  payment_method: string;
+  payment_ref: string;
+  payment_screenshot: string;
+  status: BookingStatus;
+  meeting_link: string;
+  scheduled_at: string | null;
+  admin_note: string;
+  created_at: string;
+}
+
+export const PLAN_KIND_LABEL: Record<PlanKind, string> = {
+  one_to_one: 'One-to-one session',
+  online_class: 'Online class',
+  premium: 'Premium access',
+};
+
+export const BOOKING_STATUS: Record<BookingStatus, { label: string; tone: 'amber' | 'blue' | 'green' | 'slate' | 'red' }> = {
+  pending_payment: { label: 'Waiting for payment', tone: 'amber' },
+  payment_submitted: { label: 'Payment being checked', tone: 'blue' },
+  confirmed: { label: 'Confirmed', tone: 'green' },
+  completed: { label: 'Completed', tone: 'slate' },
+  cancelled: { label: 'Cancelled', tone: 'red' },
+};

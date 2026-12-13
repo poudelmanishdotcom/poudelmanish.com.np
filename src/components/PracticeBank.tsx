@@ -1,10 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { CheckCircle2, ChevronDown, RotateCcw, XCircle } from 'lucide-react';
 import Markdown from './Markdown';
 import type { Question, QuestionType } from '@/lib/types';
+import { browserClient } from '@/lib/supabase/browser';
+import { isSupabaseConfigured } from '@/lib/supabase/env';
 
 const TYPES: { key: 'All' | QuestionType; label: string }[] = [
   { key: 'All', label: 'All' },
@@ -21,6 +23,35 @@ export default function PracticeBank({ questions, chapters }: { questions: Quest
   const chapter = params.get('chapter') || '';
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
+  const [loggedIn, setLoggedIn] = useState(false);
+  const grade = params.get('grade') || '';
+
+  // Logged-in students: load earlier answers and save new ones.
+  useEffect(() => {
+    if (!isSupabaseConfigured()) return;
+    const db = browserClient();
+    db.auth.getSession().then(async ({ data }) => {
+      if (!data.session) return;
+      setLoggedIn(true);
+      const { data: rows } = await db.from('question_attempts').select('question_id, chosen');
+      if (rows?.length) setAnswers((a) => ({ ...Object.fromEntries(rows.filter((r) => r.chosen !== null).map((r) => [r.question_id, r.chosen])), ...a }));
+    });
+  }, []);
+
+  const answer = (q: Question, oi: number) => {
+    setAnswers((a) => ({ ...a, [q.id]: oi }));
+    if (loggedIn) {
+      browserClient().from('question_attempts')
+        .upsert({ question_id: q.id, chosen: oi, correct: oi === q.correct_index, answered_at: new Date().toISOString() })
+        .then(({ error }) => error && console.error(error));
+    }
+  };
+
+  const resetAll = async () => {
+    const ids = mcqs.map((q) => q.id);
+    setAnswers((a) => Object.fromEntries(Object.entries(a).filter(([k]) => !ids.includes(Number(k)))));
+    if (loggedIn) await browserClient().from('question_attempts').delete().in('question_id', ids);
+  };
 
   const setParam = (key: string, value: string) => {
     const next = new URLSearchParams(params.toString());
@@ -30,8 +61,8 @@ export default function PracticeBank({ questions, chapters }: { questions: Quest
   };
 
   const shown = useMemo(
-    () => questions.filter((q) => (type === 'All' || q.type === type) && (!chapter || q.note_slug === chapter)),
-    [questions, type, chapter],
+    () => questions.filter((q) => (type === 'All' || q.type === type) && (!chapter || q.note_slug === chapter) && (!grade || String(q.grade ?? 12) === grade)),
+    [questions, type, chapter, grade],
   );
   const mcqs = shown.filter((q) => q.type === 'MCQ');
   const answered = mcqs.filter((q) => answers[q.id] !== undefined);
@@ -50,13 +81,20 @@ export default function PracticeBank({ questions, chapters }: { questions: Quest
               aria-pressed={type === t.key}
               onClick={() => setParam('type', t.key)}
               className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
-                type === t.key ? 'border-brand-800 bg-brand-800 text-white' : 'border-slate-200 text-slate-700 hover:border-brand-200'
+                type === t.key ? 'border-brand-800 bg-brand-600 text-white' : 'border-slate-200 text-slate-700 hover:border-brand-200'
               }`}
             >
               {t.label}
             </button>
           ))}
         </div>
+        <div className="flex flex-col gap-3 sm:flex-row">
+        <label className="flex items-center gap-2 text-sm">
+          <span className="shrink-0 font-medium text-slate-700">Class</span>
+          <select value={grade} onChange={(e) => setParam('grade', e.target.value)} className="input py-2">
+            <option value="">11 & 12</option><option value="11">Class 11</option><option value="12">Class 12</option>
+          </select>
+        </label>
         <label className="flex items-center gap-2 text-sm">
           <span className="shrink-0 font-medium text-slate-700">Chapter</span>
           <select value={chapter} onChange={(e) => setParam('chapter', e.target.value)} className="input py-2">
@@ -64,21 +102,22 @@ export default function PracticeBank({ questions, chapters }: { questions: Quest
             {chapters.map((c) => <option key={c.slug} value={c.slug}>{c.title}</option>)}
           </select>
         </label>
+        </div>
       </div>
 
       {/* Score */}
       {mcqs.length > 0 && (
-        <div className="sticky top-[76px] z-20 mt-5 flex items-center justify-between gap-4 rounded-2xl border border-gold-200 bg-gold-50/95 px-5 py-3 backdrop-blur">
+        <div className="sticky top-[76px] z-20 mt-5 flex items-center justify-between gap-4 rounded-2xl border border-accent-200 bg-accent-50/95 px-5 py-3 backdrop-blur">
           <p className="text-sm text-brand-900" aria-live="polite">
             <span className="font-semibold">MCQ score: {correct.length} / {mcqs.length}</span>
-            <span className="ml-2 text-slate-600">({answered.length} answered)</span>
+            <span className="ml-2 text-slate-600">({answered.length} answered{loggedIn ? ', saved to your account' : ''})</span>
           </p>
           <div className="flex items-center gap-3">
             <div className="hidden h-2 w-40 overflow-hidden rounded-full bg-white sm:block">
-              <div className="h-full rounded-full bg-gold-500 transition-all" style={{ width: `${(answered.length / mcqs.length) * 100}%` }} />
+              <div className="h-full rounded-full bg-accent-500 transition-all" style={{ width: `${(answered.length / mcqs.length) * 100}%` }} />
             </div>
             {answered.length > 0 && (
-              <button type="button" onClick={() => setAnswers({})} className="inline-flex items-center gap-1 text-sm font-medium text-brand-700 hover:text-brand-900">
+              <button type="button" onClick={resetAll} className="inline-flex items-center gap-1 text-sm font-medium text-brand-700 hover:text-brand-900">
                 <RotateCcw className="h-4 w-4" /> Reset
               </button>
             )}
@@ -96,9 +135,9 @@ export default function PracticeBank({ questions, chapters }: { questions: Quest
           return (
             <li key={q.id} className="card p-5 sm:p-7">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="font-display text-base font-semibold text-gold-600">Q{i + 1}</span>
+                <span className="font-display text-base font-semibold text-accent-600">Q{i + 1}</span>
                 <span className="chip">{q.type === 'MCQ' ? 'MCQ' : `${q.type} answer`.replace('Numerical answer', 'Numerical')}</span>
-                <span className="chip-gold">{q.marks} {q.marks === 1 ? 'mark' : 'marks'}</span>
+                <span className="chip-accent">{q.marks} {q.marks === 1 ? 'mark' : 'marks'}</span>
                 <span className="text-slate-500">· {chapterTitle(q.note_slug)}</span>
               </div>
               {q.title && <h3 className="mt-3 font-sans text-base font-semibold text-brand-900">{q.title}</h3>}
@@ -120,7 +159,7 @@ export default function PracticeBank({ questions, chapters }: { questions: Quest
                         role="radio"
                         aria-checked={isPicked}
                         disabled={done}
-                        onClick={() => setAnswers((a) => ({ ...a, [q.id]: oi }))}
+                        onClick={() => answer(q, oi)}
                         className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition disabled:cursor-default ${cls}`}
                       >
                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-current/20 bg-white text-xs font-semibold">

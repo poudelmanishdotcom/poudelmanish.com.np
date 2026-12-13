@@ -11,7 +11,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       {s.announcement && (
         <div className="bg-brand-900 text-center text-sm text-brand-50">
           <div className="container-x py-2.5">
-            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-gold-400 align-middle" />
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-accent-400 align-middle" />
             {s.announcement}
           </div>
         </div>

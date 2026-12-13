@@ -24,20 +24,24 @@ export default function QuestionForm({ q, chapters }: { q?: Question; chapters: 
           <legend className="label">Question type</legend>
           <div className="flex flex-wrap gap-2">
             {QUESTION_TYPES.map((t) => (
-              <label key={t} className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-medium ${type === t ? 'border-brand-800 bg-brand-800 text-white' : 'border-slate-200 hover:border-brand-300'}`}>
+              <label key={t} className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-medium ${type === t ? 'border-brand-800 bg-brand-600 text-white' : 'border-slate-200 hover:border-brand-300'}`}>
                 <input type="radio" name="type" value={t} checked={type === t} onChange={() => { setType(t); if (!q) setMarks(DEFAULT_MARKS[t]); }} className="sr-only" />
                 {t === 'MCQ' ? 'MCQ' : `${t}${t === 'Numerical' ? '' : ' answer'}`}
               </label>
             ))}
           </div>
         </fieldset>
-        <div className="grid gap-5 md:grid-cols-[1fr_120px_120px]">
+        <div className="grid gap-5 md:grid-cols-[1fr_120px_120px_120px]">
           <div>
             <label htmlFor="note_slug" className="label">Chapter</label>
             <select id="note_slug" name="note_slug" className="input" defaultValue={q?.note_slug ?? ''}>
               <option value="">— General —</option>
               {chapters.map((c) => <option key={c.slug} value={c.slug}>{c.title}</option>)}
             </select>
+          </div>
+          <div>
+            <label htmlFor="grade" className="label">Class</label>
+            <select id="grade" name="grade" className="input" defaultValue={q?.grade ?? 12}><option value={12}>12</option><option value={11}>11</option></select>
           </div>
           <div>
             <label htmlFor="marks" className="label">Marks</label>
@@ -48,6 +52,10 @@ export default function QuestionForm({ q, chapters }: { q?: Question; chapters: 
             <input id="sort_order" name="sort_order" type="number" className="input" defaultValue={q?.sort_order ?? 0} />
           </div>
         </div>
+        <label className="flex items-start gap-3 rounded-xl bg-slate-50 p-3 text-sm">
+          <input type="checkbox" name="in_practice" defaultChecked={q?.in_practice ?? true} className="mt-0.5 h-4 w-4 accent-brand-600" />
+          <span><span className="font-medium text-slate-800">Show in the public Practice page</span><span className="block text-xs text-slate-500">Untick for questions you only want inside mock tests (students can&apos;t see the answer before the test).</span></span>
+        </label>
         <div>
           <label htmlFor="title" className="label">Short title (optional)</label>
           <input id="title" name="title" className="input" defaultValue={q?.title ?? ''} placeholder="e.g. Stopping potential & work function" />

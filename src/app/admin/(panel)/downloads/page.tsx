@@ -21,7 +21,7 @@ export default async function AdminDownloads({ searchParams }: { searchParams: P
           <ul className="divide-y divide-slate-100">
             {(data ?? []).map((r) => (
               <li key={r.id} className="flex items-center gap-4 px-5 py-4">
-                <FileText className="h-6 w-6 shrink-0 text-gold-600" />
+                <FileText className="h-6 w-6 shrink-0 text-accent-600" />
                 <div className="min-w-0 flex-1">
                   <a href={r.file_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-900 hover:underline">{r.title}</a>
                   <p className="text-xs text-slate-500">{r.unit || 'General'} · {formatDate(r.created_at)}</p>

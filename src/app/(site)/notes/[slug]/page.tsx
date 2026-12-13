@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import GithubSlugger from 'github-slugger';
-import { ArrowLeft, ArrowRight, Download, ListChecks } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Download, ListChecks, PlayCircle } from 'lucide-react';
 import Markdown from '@/components/Markdown';
 import Tex from '@/components/Tex';
 import PrintButton from '@/components/PrintButton';
-import { getNote, getNotes, getQuestions, readingMinutes } from '@/lib/content';
+import NoteActions from '@/components/NoteActions';
+import { getNote, getNotes, getQuestions, getVideosPublic, readingMinutes } from '@/lib/content';
 
 export const revalidate = 300;
 
@@ -33,7 +34,7 @@ function tableOfContents(md: string) {
 
 export default async function NotePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [note, notes, questions] = await Promise.all([getNote(slug), getNotes(), getQuestions()]);
+  const [note, notes, questions, videos] = await Promise.all([getNote(slug), getNotes(), getQuestions(), getVideosPublic()]);
   if (!note) notFound();
 
   const idx = notes.findIndex((n) => n.slug === slug);
@@ -41,6 +42,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
   const next = idx < notes.length - 1 ? notes[idx + 1] : null;
   const practiceCount = questions.filter((q) => q.note_slug === slug).length;
   const toc = tableOfContents(note.body);
+  const videoCount = videos.filter((v) => v.note_slug === slug).length;
 
   return (
     <article>
@@ -51,7 +53,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
           </Link>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <span className="chip">{note.unit}</span>
-            <span className="chip-gold">Class {note.grade}</span>
+            <span className="chip-accent">Class {note.grade}</span>
             <span className="text-xs text-slate-500">· {readingMinutes(note.body)} min read</span>
           </div>
           <h1 className="mt-4 max-w-4xl text-3xl leading-tight font-semibold sm:text-5xl">{note.title}</h1>
@@ -97,13 +99,19 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
         <aside className="no-print">
           <div className="space-y-5 lg:sticky lg:top-24">
             <div className="card space-y-3 p-5">
+              <NoteActions slug={note.slug} />
               {practiceCount > 0 && (
                 <Link href={`/practice?chapter=${note.slug}`} className="btn-primary w-full">
                   <ListChecks className="h-4 w-4" /> Practise this chapter ({practiceCount})
                 </Link>
               )}
+              {videoCount > 0 && (
+                <Link href={`/videos?chapter=${note.slug}`} className="btn-outline w-full">
+                  <PlayCircle className="h-4 w-4" /> Watch video lessons ({videoCount})
+                </Link>
+              )}
               {note.pdf_url && (
-                <a href={note.pdf_url} target="_blank" rel="noopener noreferrer" className="btn-gold w-full">
+                <a href={note.pdf_url} target="_blank" rel="noopener noreferrer" className="btn-accent w-full">
                   <Download className="h-4 w-4" /> Download PDF
                 </a>
               )}

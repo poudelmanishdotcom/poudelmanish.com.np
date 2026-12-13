@@ -37,13 +37,13 @@ export default function PhotoelectricSim() {
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-brand-50/60">
           <svg viewBox="0 0 520 260" className="h-auto w-full" role="img" aria-label={`Light of ${lambda} nanometres falling on ${metal.name}. ${emits ? 'Electrons are emitted.' : 'No electrons are emitted.'}`}>
             {/* tube */}
-            <rect x="110" y="40" width="330" height="180" rx="90" fill="#ffffff" stroke="#c5d1ee" strokeWidth="2" />
+            <rect x="110" y="40" width="330" height="180" rx="90" fill="#ffffff" stroke="#bfdbfe" strokeWidth="2" />
             {/* cathode */}
-            <rect x="150" y="80" width="14" height="100" rx="3" fill="#0d1b45" />
-            <text x="157" y="200" textAnchor="middle" fontSize="12" fill="#142862" fontWeight="600">{metal.sym}</text>
+            <rect x="150" y="80" width="14" height="100" rx="3" fill="#1e3a8a" />
+            <text x="157" y="200" textAnchor="middle" fontSize="12" fill="#1e40af" fontWeight="600">{metal.sym}</text>
             {/* anode */}
-            <rect x="388" y="80" width="10" height="100" rx="3" fill="#98acdd" />
-            <text x="393" y="200" textAnchor="middle" fontSize="11" fill="#5f7cc4">Anode</text>
+            <rect x="388" y="80" width="10" height="100" rx="3" fill="#93c5fd" />
+            <text x="393" y="200" textAnchor="middle" fontSize="11" fill="#3b82f6">Anode</text>
             {/* lamp + beam */}
             <circle cx="40" cy="40" r="16" fill={color} opacity=".9" />
             <polygon points="40,40 150,85 150,175" fill={color} opacity={0.12 + intensity / 400} />
@@ -56,7 +56,7 @@ export default function PhotoelectricSim() {
             {Array.from({ length: electrons }).map((_, i) => {
               const y = 92 + ((i * 37) % 80);
               return (
-                <circle key={`${i}-${speed}`} r="5" cx="168" cy={y} opacity="0" fill="#c18f2c" stroke="#82591e" strokeWidth="1">
+                <circle key={`${i}-${speed}`} r="5" cx="168" cy={y} opacity="0" fill="#f97316" stroke="#c2410c" strokeWidth="1">
                   <animate attributeName="cx" from="168" to="384" dur={`${speed}s`} begin={`${(i * speed) / electrons}s`} repeatCount="indefinite" />
                   <set attributeName="opacity" to="1" begin={`${(i * speed) / electrons}s`} />
                 </circle>
@@ -87,7 +87,7 @@ export default function PhotoelectricSim() {
                 aria-pressed={metal.sym === m.sym}
                 onClick={() => setMetal(m)}
                 className={`rounded-xl border px-2 py-2 text-center text-xs transition ${
-                  metal.sym === m.sym ? 'border-brand-800 bg-brand-800 text-white' : 'border-slate-200 hover:border-brand-300'
+                  metal.sym === m.sym ? 'border-brand-800 bg-brand-600 text-white' : 'border-slate-200 hover:border-brand-300'
                 }`}
               >
                 <span className="block text-sm font-semibold">{m.name}</span>
@@ -106,10 +106,10 @@ export default function PhotoelectricSim() {
           <svg viewBox="0 0 300 170" className="mt-2 w-full" aria-hidden="true">
             <line x1="30" y1="150" x2="290" y2="150" stroke="#94a3b8" />
             <line x1="30" y1="10" x2="30" y2="150" stroke="#94a3b8" />
-            <line x1={gx(f0)} y1={gy(0)} x2={gx(1.8)} y2={gy(4.1357 * (1.8 - f0))} stroke="#22419a" strokeWidth="2" />
-            <circle cx={gx(f0)} cy={gy(0)} r="3.5" fill="#c18f2c" />
-            <text x={gx(f0)} y="165" textAnchor="middle" fontSize="10" fill="#a37322">ν₀</text>
-            {emits && <circle cx={gx(Math.min(f, 1.8))} cy={gy(kmax)} r="5" fill="#c18f2c" stroke="#fff" strokeWidth="2" />}
+            <line x1={gx(f0)} y1={gy(0)} x2={gx(1.8)} y2={gy(4.1357 * (1.8 - f0))} stroke="#2563eb" strokeWidth="2" />
+            <circle cx={gx(f0)} cy={gy(0)} r="3.5" fill="#f97316" />
+            <text x={gx(f0)} y="165" textAnchor="middle" fontSize="10" fill="#ea580c">ν₀</text>
+            {emits && <circle cx={gx(Math.min(f, 1.8))} cy={gy(kmax)} r="5" fill="#f97316" stroke="#fff" strokeWidth="2" />}
             <text x="290" y="165" textAnchor="end" fontSize="10" fill="#64748b">ν</text>
             <text x="22" y="16" textAnchor="end" fontSize="10" fill="#64748b">K</text>
           </svg>

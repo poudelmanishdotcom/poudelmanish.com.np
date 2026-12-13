@@ -158,3 +158,443 @@ drop policy if exists "admin update files" on storage.objects;
 create policy "admin update files" on storage.objects for update using (bucket_id = 'files' and public.is_admin());
 drop policy if exists "admin delete files" on storage.objects;
 create policy "admin delete files" on storage.objects for delete using (bucket_id = 'files' and public.is_admin());
+
+-- =====================================================================
+--  PART 2 — Students, progress, videos, mock tests, classes & bookings
+--  (safe to run again; also safe to run on a database that has Part 1)
+-- =====================================================================
+
+-- ---------- 5. Class 11 / 12 on questions, practice vs mock-only ----------
+alter table public.questions add column if not exists grade int not null default 12;
+alter table public.questions add column if not exists in_practice boolean not null default true;
+
+-- Mock-only questions (in_practice = false) are never readable directly:
+-- students only see them through start_mock(), without the answers.
+drop policy if exists "public read questions" on public.questions;
+create policy "public read questions" on public.questions for select
+  using ((status = 'published' and in_practice) or public.is_admin());
+
+-- ---------- 6. Student profiles --------------------------------------------
+create table if not exists public.profiles (
+  id            uuid primary key references auth.users(id) on delete cascade,
+  email         text default '',
+  full_name     text not null default '',
+  phone         text default '',
+  grade         text default 'Class 12',
+  school        text default '',
+  premium_until timestamptz,
+  created_at    timestamptz not null default now()
+);
+alter table public.profiles enable row level security;
+
+create or replace function public.handle_new_user()
+returns trigger language plpgsql security definer set search_path = public
+as $$
+begin
+  insert into public.profiles (id, email, full_name, phone, grade, school)
+  values (
+    new.id, coalesce(new.email, ''),
+    left(coalesce(new.raw_user_meta_data ->> 'full_name', ''), 120),
+    left(coalesce(new.raw_user_meta_data ->> 'phone', ''), 40),
+    left(coalesce(new.raw_user_meta_data ->> 'grade', 'Class 12'), 40),
+    left(coalesce(new.raw_user_meta_data ->> 'school', ''), 160)
+  ) on conflict (id) do nothing;
+  return new;
+end; $$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- Students may edit their own name/phone/class/school, but never their premium date or email.
+create or replace function public.protect_profile()
+returns trigger language plpgsql security definer set search_path = public
+as $$
+begin
+  if not public.is_admin() then
+    new.premium_until := old.premium_until;
+    new.email := old.email;
+    new.id := old.id;
+  end if;
+  return new;
+end; $$;
+drop trigger if exists profiles_protect on public.profiles;
+create trigger profiles_protect before update on public.profiles for each row execute function public.protect_profile();
+
+drop policy if exists "own profile read" on public.profiles;
+create policy "own profile read" on public.profiles for select using (id = auth.uid() or public.is_admin());
+drop policy if exists "own profile update" on public.profiles;
+create policy "own profile update" on public.profiles for update using (id = auth.uid() or public.is_admin()) with check (id = auth.uid() or public.is_admin());
+drop policy if exists "admin delete profile" on public.profiles;
+create policy "admin delete profile" on public.profiles for delete using (public.is_admin());
+
+create or replace function public.has_premium()
+returns boolean language sql stable security definer set search_path = public
+as $$
+  select public.is_admin() or exists (
+    select 1 from public.profiles where id = auth.uid() and premium_until > now()
+  );
+$$;
+
+-- ---------- 7. Progress, bookmarks, practice answers ------------------------
+create table if not exists public.note_progress (
+  user_id      uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  note_slug    text not null references public.notes(slug) on update cascade on delete cascade,
+  completed_at timestamptz not null default now(),
+  primary key (user_id, note_slug)
+);
+create table if not exists public.bookmarks (
+  user_id    uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  note_slug  text not null references public.notes(slug) on update cascade on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (user_id, note_slug)
+);
+create table if not exists public.question_attempts (
+  user_id     uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  question_id bigint not null references public.questions(id) on delete cascade,
+  chosen      int,
+  correct     boolean not null default false,
+  answered_at timestamptz not null default now(),
+  primary key (user_id, question_id)
+);
+alter table public.note_progress     enable row level security;
+alter table public.bookmarks         enable row level security;
+alter table public.question_attempts enable row level security;
+do $$
+declare t text;
+begin
+  foreach t in array array['note_progress','bookmarks','question_attempts'] loop
+    execute format('drop policy if exists "own rows %1$s" on public.%1$s', t);
+    execute format('create policy "own rows %1$s" on public.%1$s for all using (user_id = auth.uid() or public.is_admin()) with check (user_id = auth.uid())', t);
+  end loop;
+end $$;
+
+-- ---------- 8. Video lessons -----------------------------------------------
+create table if not exists public.videos (
+  id             bigint generated always as identity primary key,
+  note_slug      text references public.notes(slug) on update cascade on delete set null,
+  grade          int not null default 12,
+  title          text not null,
+  description    text default '',
+  youtube_url    text not null,
+  duration_label text default '',
+  is_free        boolean not null default true,
+  status         text not null default 'published' check (status in ('draft','published')),
+  sort_order     int not null default 0,
+  created_at     timestamptz not null default now()
+);
+alter table public.videos enable row level security;
+drop policy if exists "read allowed videos" on public.videos;
+create policy "read allowed videos" on public.videos for select
+  using ((status = 'published' and (is_free or public.has_premium())) or public.is_admin());
+drop policy if exists "admin write videos" on public.videos;
+create policy "admin write videos" on public.videos for all using (public.is_admin()) with check (public.is_admin());
+
+-- Lists every published video; the link is hidden for premium videos the visitor cannot watch.
+create or replace function public.list_videos()
+returns table (id bigint, note_slug text, grade int, title text, description text, duration_label text,
+               is_free boolean, sort_order int, youtube_url text, locked boolean)
+language sql stable security definer set search_path = public
+as $$
+  select v.id, v.note_slug, v.grade, v.title, v.description, v.duration_label, v.is_free, v.sort_order,
+         case when v.is_free or public.has_premium() then v.youtube_url else null end,
+         not (v.is_free or public.has_premium())
+  from public.videos v
+  where v.status = 'published'
+  order by v.grade desc, v.sort_order, v.id;
+$$;
+
+-- ---------- 9. Mock tests --------------------------------------------------
+create table if not exists public.mock_tests (
+  id               bigint generated always as identity primary key,
+  slug             text unique not null,
+  title            text not null,
+  description      text default '',
+  grade            int not null default 12,
+  duration_minutes int not null default 60 check (duration_minutes between 1 and 600),
+  negative_mark    numeric not null default 0 check (negative_mark >= 0 and negative_mark <= 1),
+  is_free          boolean not null default true,
+  status           text not null default 'draft' check (status in ('draft','published')),
+  sort_order       int not null default 0,
+  created_at       timestamptz not null default now(),
+  updated_at       timestamptz not null default now()
+);
+create table if not exists public.mock_test_questions (
+  test_id     bigint not null references public.mock_tests(id) on delete cascade,
+  question_id bigint not null references public.questions(id) on delete cascade,
+  position    int not null default 0,
+  primary key (test_id, question_id)
+);
+create table if not exists public.mock_attempts (
+  id           bigint generated always as identity primary key,
+  test_id      bigint not null references public.mock_tests(id) on delete cascade,
+  user_id      uuid not null references auth.users(id) on delete cascade,
+  started_at   timestamptz not null default now(),
+  submitted_at timestamptz,
+  answers      jsonb not null default '{}'::jsonb,
+  correct      int not null default 0,
+  wrong        int not null default 0,
+  skipped      int not null default 0,
+  score        numeric not null default 0,
+  total_marks  numeric not null default 0
+);
+create index if not exists mock_attempts_user on public.mock_attempts (user_id, test_id);
+
+drop trigger if exists mock_tests_touch on public.mock_tests;
+create trigger mock_tests_touch before update on public.mock_tests for each row execute function public.touch_updated_at();
+
+alter table public.mock_tests          enable row level security;
+alter table public.mock_test_questions enable row level security;
+alter table public.mock_attempts       enable row level security;
+
+drop policy if exists "public read mock_tests" on public.mock_tests;
+create policy "public read mock_tests" on public.mock_tests for select using (status = 'published' or public.is_admin());
+drop policy if exists "admin write mock_tests" on public.mock_tests;
+create policy "admin write mock_tests" on public.mock_tests for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin mock_test_questions" on public.mock_test_questions;
+create policy "admin mock_test_questions" on public.mock_test_questions for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "own attempts read" on public.mock_attempts;
+create policy "own attempts read" on public.mock_attempts for select using (user_id = auth.uid() or public.is_admin());
+drop policy if exists "admin attempts delete" on public.mock_attempts;
+create policy "admin attempts delete" on public.mock_attempts for delete using (public.is_admin());
+-- (students create and submit attempts only through the functions below)
+
+create or replace function public.mock_question_count(p_test bigint)
+returns int language sql stable security definer set search_path = public
+as $$ select count(*)::int from public.mock_test_questions where test_id = p_test $$;
+
+create or replace view public.mock_test_summary with (security_invoker = true) as
+  select t.id, t.slug, t.title, t.description, t.grade, t.duration_minutes, t.negative_mark, t.is_free, t.sort_order,
+         public.mock_question_count(t.id) as question_count
+  from public.mock_tests t where t.status = 'published';
+
+-- Start (or resume) a test. Returns the questions WITHOUT answers.
+create or replace function public.start_mock(p_slug text)
+returns jsonb language plpgsql security definer set search_path = public
+as $$
+declare
+  t public.mock_tests;
+  a public.mock_attempts;
+  qs jsonb;
+begin
+  if auth.uid() is null then raise exception 'LOGIN_REQUIRED'; end if;
+  select * into t from public.mock_tests where slug = p_slug and (status = 'published' or public.is_admin());
+  if not found then raise exception 'NOT_FOUND'; end if;
+  if not t.is_free and not public.has_premium() then raise exception 'PREMIUM_REQUIRED'; end if;
+
+  select * into a from public.mock_attempts
+   where test_id = t.id and user_id = auth.uid() and submitted_at is null
+     and started_at + make_interval(mins => t.duration_minutes) > now()
+   order by started_at desc limit 1;
+  if not found then
+    insert into public.mock_attempts (test_id, user_id) values (t.id, auth.uid()) returning * into a;
+  end if;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', q.id, 'question', q.question, 'options', q.options, 'marks', q.marks, 'title', q.title
+         ) order by mq.position, q.id), '[]'::jsonb)
+    into qs
+    from public.mock_test_questions mq join public.questions q on q.id = mq.question_id
+   where mq.test_id = t.id and q.type = 'MCQ';
+
+  return jsonb_build_object(
+    'attempt_id', a.id, 'started_at', a.started_at,
+    'ends_at', a.started_at + make_interval(mins => t.duration_minutes),
+    'test', jsonb_build_object('id', t.id, 'title', t.title, 'duration_minutes', t.duration_minutes, 'negative_mark', t.negative_mark),
+    'questions', qs);
+end; $$;
+
+-- Submit answers ({"questionId": optionIndex, ...}). Marking happens here, on the server.
+create or replace function public.submit_mock(p_attempt bigint, p_answers jsonb)
+returns bigint language plpgsql security definer set search_path = public
+as $$
+declare
+  a public.mock_attempts;
+  t public.mock_tests;
+  q record;
+  pick int;
+  n_correct int := 0; n_wrong int := 0; n_skip int := 0;
+  s numeric := 0; total numeric := 0;
+begin
+  select * into a from public.mock_attempts where id = p_attempt and user_id = auth.uid() for update;
+  if not found then raise exception 'NOT_FOUND'; end if;
+  if a.submitted_at is not null then return a.id; end if;
+  select * into t from public.mock_tests where id = a.test_id;
+
+  for q in
+    select qq.id, qq.correct_index, qq.marks from public.mock_test_questions mq
+    join public.questions qq on qq.id = mq.question_id where mq.test_id = a.test_id and qq.type = 'MCQ'
+  loop
+    total := total + q.marks;
+    pick := case when jsonb_typeof(p_answers -> q.id::text) = 'number' then (p_answers ->> q.id::text)::int else null end;
+    if pick is null then n_skip := n_skip + 1;
+    elsif pick = q.correct_index then n_correct := n_correct + 1; s := s + q.marks;
+    else n_wrong := n_wrong + 1; s := s - q.marks * t.negative_mark;
+    end if;
+  end loop;
+
+  update public.mock_attempts
+     set submitted_at = now(), answers = coalesce(p_answers, '{}'::jsonb),
+         correct = n_correct, wrong = n_wrong, skipped = n_skip, score = round(s, 2), total_marks = total
+   where id = a.id;
+  return a.id;
+end; $$;
+
+-- Full result with correct answers and solutions — only after submitting, only for the owner (or admin).
+create or replace function public.get_mock_result(p_attempt bigint)
+returns jsonb language plpgsql stable security definer set search_path = public
+as $$
+declare a public.mock_attempts; t public.mock_tests; qs jsonb; better int; total_takers int;
+begin
+  select * into a from public.mock_attempts where id = p_attempt and (user_id = auth.uid() or public.is_admin());
+  if not found or a.submitted_at is null then raise exception 'NOT_FOUND'; end if;
+  select * into t from public.mock_tests where id = a.test_id;
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', q.id, 'question', q.question, 'options', q.options, 'marks', q.marks,
+           'correct_index', q.correct_index, 'solution', q.solution,
+           'chosen', case when jsonb_typeof(a.answers -> q.id::text) = 'number' then (a.answers ->> q.id::text)::int end
+         ) order by mq.position, q.id), '[]'::jsonb)
+    into qs
+    from public.mock_test_questions mq join public.questions q on q.id = mq.question_id
+   where mq.test_id = a.test_id and q.type = 'MCQ';
+  select count(distinct user_id) into better from public.mock_attempts
+   where test_id = a.test_id and submitted_at is not null and score > a.score;
+  select count(distinct user_id) into total_takers from public.mock_attempts where test_id = a.test_id and submitted_at is not null;
+  return jsonb_build_object(
+    'attempt', jsonb_build_object('id', a.id, 'score', a.score, 'total_marks', a.total_marks, 'correct', a.correct,
+       'wrong', a.wrong, 'skipped', a.skipped, 'started_at', a.started_at, 'submitted_at', a.submitted_at,
+       'rank', better + 1, 'takers', total_takers),
+    'test', jsonb_build_object('title', t.title, 'slug', t.slug, 'negative_mark', t.negative_mark),
+    'questions', qs);
+end; $$;
+
+-- Top 20, best attempt per student, first name only.
+create or replace function public.mock_leaderboard(p_test bigint)
+returns table (name text, score numeric, total_marks numeric, minutes int)
+language sql stable security definer set search_path = public
+as $$
+  select split_part(coalesce(nullif(p.full_name, ''), 'Student'), ' ', 1), b.score, b.total_marks,
+         greatest(1, ceil(extract(epoch from (b.submitted_at - b.started_at)) / 60))::int
+  from (
+    select distinct on (user_id) user_id, score, total_marks, started_at, submitted_at
+    from public.mock_attempts where test_id = p_test and submitted_at is not null
+    order by user_id, score desc, (submitted_at - started_at)
+  ) b left join public.profiles p on p.id = b.user_id
+  order by b.score desc, (b.submitted_at - b.started_at)
+  limit 20;
+$$;
+
+-- ---------- 10. Classes, one-to-one sessions & payments --------------------
+create table if not exists public.plans (
+  id           bigint generated always as identity primary key,
+  kind         text not null default 'one_to_one' check (kind in ('one_to_one','online_class','premium')),
+  title        text not null,
+  description  text default '',
+  price_npr    int not null default 0 check (price_npr >= 0),
+  price_label  text default '',
+  features     jsonb not null default '[]'::jsonb,
+  premium_days int not null default 0 check (premium_days >= 0),
+  highlight    boolean not null default false,
+  status       text not null default 'published' check (status in ('draft','published')),
+  sort_order   int not null default 0,
+  created_at   timestamptz not null default now()
+);
+alter table public.plans enable row level security;
+drop policy if exists "public read plans" on public.plans;
+create policy "public read plans" on public.plans for select using (status = 'published' or public.is_admin());
+drop policy if exists "admin write plans" on public.plans;
+create policy "admin write plans" on public.plans for all using (public.is_admin()) with check (public.is_admin());
+
+create table if not exists public.bookings (
+  id                 bigint generated always as identity primary key,
+  user_id            uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  plan_id            bigint references public.plans(id) on delete set null,
+  plan_title         text default '',
+  amount             int not null default 0,
+  preferred_date     date,
+  preferred_time     text default '',
+  topic              text default '',
+  message            text default '',
+  payment_method     text default '',
+  payment_ref        text default '',
+  payment_screenshot text default '',   -- storage path in the private "payments" bucket
+  status             text not null default 'pending_payment'
+                     check (status in ('pending_payment','payment_submitted','confirmed','completed','cancelled')),
+  meeting_link       text default '',
+  scheduled_at       timestamptz,
+  admin_note         text default '',
+  created_at         timestamptz not null default now(),
+  updated_at         timestamptz not null default now()
+);
+create index if not exists bookings_user on public.bookings (user_id, created_at desc);
+alter table public.bookings enable row level security;
+
+-- Students cannot set prices, confirm their own booking or write the meeting link.
+create or replace function public.protect_booking()
+returns trigger language plpgsql security definer set search_path = public
+as $$
+declare p public.plans;
+begin
+  if public.is_admin() then
+    new.updated_at := now();
+    return new;
+  end if;
+  if tg_op = 'INSERT' then
+    select * into p from public.plans where id = new.plan_id and status = 'published';
+    if not found then raise exception 'PLAN_NOT_FOUND'; end if;
+    new.user_id := auth.uid();
+    new.plan_title := p.title;
+    new.amount := p.price_npr;
+    new.meeting_link := ''; new.scheduled_at := null; new.admin_note := '';
+    if new.status not in ('pending_payment','payment_submitted') then new.status := 'pending_payment'; end if;
+  else
+    if old.status not in ('pending_payment','payment_submitted') then raise exception 'BOOKING_LOCKED'; end if;
+    if new.status not in ('pending_payment','payment_submitted','cancelled') then new.status := old.status; end if;
+    new.user_id := old.user_id; new.plan_id := old.plan_id; new.plan_title := old.plan_title; new.amount := old.amount;
+    new.meeting_link := old.meeting_link; new.scheduled_at := old.scheduled_at; new.admin_note := old.admin_note;
+    new.created_at := old.created_at;
+  end if;
+  new.updated_at := now();
+  return new;
+end; $$;
+drop trigger if exists bookings_protect on public.bookings;
+create trigger bookings_protect before insert or update on public.bookings for each row execute function public.protect_booking();
+
+-- When you confirm a booking for a plan that includes premium days, premium access is added automatically.
+create or replace function public.grant_premium_on_confirm()
+returns trigger language plpgsql security definer set search_path = public
+as $$
+declare days int;
+begin
+  if new.status = 'confirmed' and old.status is distinct from 'confirmed' then
+    select premium_days into days from public.plans where id = new.plan_id;
+    if coalesce(days, 0) > 0 then
+      update public.profiles
+         set premium_until = greatest(coalesce(premium_until, now()), now()) + make_interval(days => days)
+       where id = new.user_id;
+    end if;
+  end if;
+  return new;
+end; $$;
+drop trigger if exists bookings_grant_premium on public.bookings;
+create trigger bookings_grant_premium after update on public.bookings for each row execute function public.grant_premium_on_confirm();
+
+drop policy if exists "own bookings read" on public.bookings;
+create policy "own bookings read" on public.bookings for select using (user_id = auth.uid() or public.is_admin());
+drop policy if exists "own bookings insert" on public.bookings;
+create policy "own bookings insert" on public.bookings for insert with check (auth.uid() is not null);
+drop policy if exists "own bookings update" on public.bookings;
+create policy "own bookings update" on public.bookings for update using (user_id = auth.uid() or public.is_admin());
+drop policy if exists "admin bookings delete" on public.bookings;
+create policy "admin bookings delete" on public.bookings for delete using (public.is_admin());
+
+-- Private bucket for payment screenshots: each student uploads into a folder named after their user id.
+insert into storage.buckets (id, name, public) values ('payments', 'payments', false) on conflict (id) do nothing;
+drop policy if exists "student upload payment" on storage.objects;
+create policy "student upload payment" on storage.objects for insert
+  with check (bucket_id = 'payments' and auth.uid() is not null and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "read own payment" on storage.objects;
+create policy "read own payment" on storage.objects for select
+  using (bucket_id = 'payments' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin()));
+drop policy if exists "admin delete payment" on storage.objects;
+create policy "admin delete payment" on storage.objects for delete using (bucket_id = 'payments' and public.is_admin());

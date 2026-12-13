@@ -23,7 +23,7 @@ export default async function AdminQuestions({ searchParams }: { searchParams: P
       <div className="mb-4 flex flex-wrap gap-2">
         {['', ...QUESTION_TYPES].map((t) => (
           <Link key={t} href={t ? `/admin/questions?type=${t}` : '/admin/questions'}
-            className={`rounded-full border px-4 py-1.5 text-sm font-medium ${(sp.type ?? '') === t ? 'border-brand-800 bg-brand-800 text-white' : 'border-slate-200 text-slate-700 hover:border-brand-300'}`}>
+            className={`rounded-full border px-4 py-1.5 text-sm font-medium ${(sp.type ?? '') === t ? 'border-brand-800 bg-brand-600 text-white' : 'border-slate-200 text-slate-700 hover:border-brand-300'}`}>
             {t || 'All'}
           </Link>
         ))}

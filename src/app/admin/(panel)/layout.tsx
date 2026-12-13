@@ -9,11 +9,14 @@ export const dynamic = 'force-dynamic';
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const { db, user } = await requireAdmin();
-  const { count } = await db.from('messages').select('id', { count: 'exact', head: true }).eq('is_read', false);
+  const [{ count }, { count: toReview }] = await Promise.all([
+    db.from('messages').select('id', { count: 'exact', head: true }).eq('is_read', false),
+    db.from('bookings').select('id', { count: 'exact', head: true }).eq('status', 'payment_submitted'),
+  ]);
 
   return (
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-[260px_1fr]">
-      <aside className="border-b border-slate-200 bg-surface px-4 py-4 lg:sticky lg:top-0 lg:h-dvh lg:border-r lg:border-b-0 lg:px-5 lg:py-6">
+      <aside className="border-b border-slate-200 bg-surface px-4 py-4 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:border-r lg:border-b-0 lg:px-5 lg:py-6">
         <div className="flex items-center justify-between lg:block">
           <Link href="/admin" className="flex items-center gap-3">
             <LogoMark className="h-9 w-9" />
@@ -24,7 +27,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
             <form action={signOut}><button className="btn-ghost px-3" aria-label="Log out"><LogOut className="h-4 w-4" /></button></form>
           </div>
         </div>
-        <div className="mt-4 lg:mt-8"><AdminNav unread={count ?? 0} /></div>
+        <div className="mt-4 lg:mt-8"><AdminNav unread={count ?? 0} toReview={toReview ?? 0} /></div>
         <div className="mt-8 hidden space-y-1 border-t border-slate-200 pt-5 lg:block">
           <Link href="/" target="_blank" className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-600 hover:bg-white"><ExternalLink className="h-[18px] w-[18px]" />View website</Link>
           <form action={signOut}>
