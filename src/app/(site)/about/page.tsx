@@ -24,7 +24,7 @@ export default async function AboutPage() {
             {s.location && <li className="card flex items-center gap-3 p-4 text-sm"><MapPin className="h-5 w-5 text-accent-600" />{s.location}</li>}
             {s.phone && <li className="card flex items-center gap-3 p-4 text-sm"><Phone className="h-5 w-5 text-accent-600" /><a href={`tel:${s.phone}`}>{s.phone}</a></li>}
             {s.email && <li className="card flex items-center gap-3 p-4 text-sm"><Mail className="h-5 w-5 text-accent-600" /><a href={`mailto:${s.email}`} className="break-all">{s.email}</a></li>}
-            <li className="card flex items-center gap-3 p-4 text-sm"><GraduationCap className="h-5 w-5 text-accent-600" />NEB Class 12 Physics</li>
+            <li className="card flex items-center gap-3 p-4 text-sm"><GraduationCap className="h-5 w-5 text-accent-600" />NEB Class 11 & 12 Physics</li>
           </ul>
         </div>
         <div id="ask" className="card scroll-mt-24 p-6 sm:p-8">

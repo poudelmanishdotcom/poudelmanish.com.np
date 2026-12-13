@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = s.hero_subtitle;
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: `${s.site_name} | NEB Class 12 Physics Notes & Practice`, template: `%s | ${s.site_name}` },
+    title: { default: `${s.site_name} | NEB Class 11 & 12 Physics Notes, Videos & Mock Tests`, template: `%s | ${s.site_name}` },
     description,
     openGraph: { type: 'website', siteName: s.site_name, description, locale: 'en_NP' },
     twitter: { card: 'summary_large_image' },
