@@ -8,6 +8,9 @@ export default function SaveBar({ status, viewHref, publishLabel = 'Publish', me
   const { pending } = useFormStatus();
   return (
     <div className="sticky bottom-0 z-20 -mx-4 mt-8 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8">
+      {/* Pressing Enter in a field clicks the form's first button. Make that keep the current status,
+          so Enter never unpublishes something by accident. */}
+      <button type="submit" name="intent" value={status === 'published' ? 'publish' : 'draft'} tabIndex={-1} aria-hidden="true" className="sr-only">Save</button>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="text-sm">
           {message && !message.ok ? <span role="alert" className="font-medium text-red-700">{message.message}</span>
