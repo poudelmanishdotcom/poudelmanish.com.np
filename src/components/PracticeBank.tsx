@@ -7,6 +7,7 @@ import Markdown from './Markdown';
 import type { Question, QuestionType } from '@/lib/types';
 import { browserClient } from '@/lib/supabase/browser';
 import { isSupabaseConfigured } from '@/lib/supabase/env';
+import { COURSES } from '@/data/courses';
 
 const TYPES: { key: 'All' | QuestionType; label: string }[] = [
   { key: 'All', label: 'All' },
@@ -24,7 +25,7 @@ export default function PracticeBank({ questions, chapters }: { questions: Quest
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
   const [loggedIn, setLoggedIn] = useState(false);
-  const grade = params.get('grade') || '';
+  const course = params.get('course') || '';
 
   // Logged-in students: load earlier answers and save new ones.
   useEffect(() => {
@@ -61,8 +62,8 @@ export default function PracticeBank({ questions, chapters }: { questions: Quest
   };
 
   const shown = useMemo(
-    () => questions.filter((q) => (type === 'All' || q.type === type) && (!chapter || q.note_slug === chapter) && (!grade || String(q.grade ?? 12) === grade)),
-    [questions, type, chapter, grade],
+    () => questions.filter((q) => (type === 'All' || q.type === type) && (!chapter || q.note_slug === chapter) && (!course || (q.course ?? (q.grade === 11 ? 'neb-11' : 'neb-12')) === course)),
+    [questions, type, chapter, course],
   );
   const mcqs = shown.filter((q) => q.type === 'MCQ');
   const answered = mcqs.filter((q) => answers[q.id] !== undefined);
@@ -90,9 +91,10 @@ export default function PracticeBank({ questions, chapters }: { questions: Quest
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
         <label className="flex items-center gap-2 text-sm">
-          <span className="shrink-0 font-medium text-slate-700">Class</span>
-          <select value={grade} onChange={(e) => setParam('grade', e.target.value)} className="input py-2">
-            <option value="">11 & 12</option><option value="11">Class 11</option><option value="12">Class 12</option>
+          <span className="shrink-0 font-medium text-slate-700">Course</span>
+          <select value={course} onChange={(e) => setParam('course', e.target.value)} className="input py-2">
+            <option value="">All courses</option>
+            {COURSES.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
           </select>
         </label>
         <label className="flex items-center gap-2 text-sm">

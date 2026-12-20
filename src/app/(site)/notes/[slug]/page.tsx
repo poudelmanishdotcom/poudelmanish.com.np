@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import GithubSlugger from 'github-slugger';
-import { ArrowLeft, ArrowRight, Download, ListChecks, PlayCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Download, FlaskConical, ListChecks, PlayCircle } from 'lucide-react';
+import QuickCheck from '@/components/QuickCheck';
+import { courseLabel } from '@/data/courses';
+import { labById } from '@/components/lab/registry';
 import Markdown from '@/components/Markdown';
 import Tex from '@/components/Tex';
 import PrintButton from '@/components/PrintButton';
@@ -43,6 +46,8 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
   const practiceCount = questions.filter((q) => q.note_slug === slug).length;
   const toc = tableOfContents(note.body);
   const videoCount = videos.filter((v) => v.note_slug === slug).length;
+  const quick = questions.filter((q) => q.note_slug === slug && q.type === 'MCQ').slice(0, 5);
+  const lab = note.lab ? labById(note.lab) : undefined;
 
   return (
     <article>
@@ -53,7 +58,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
           </Link>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <span className="chip">{note.unit}</span>
-            <span className="chip-accent">Class {note.grade}</span>
+            <span className="chip-accent">{courseLabel(note.course ?? (note.grade === 11 ? 'neb-11' : 'neb-12'))}</span>
             <span className="text-xs text-slate-500">· {readingMinutes(note.body)} min read</span>
           </div>
           <h1 className="mt-4 max-w-4xl text-3xl leading-tight font-semibold sm:text-5xl">{note.title}</h1>
@@ -79,6 +84,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
             </section>
           )}
           <Markdown>{note.body}</Markdown>
+          {quick.length > 0 && <div className="no-print mt-14"><QuickCheck questions={quick} title="Test yourself" /></div>}
 
           <nav className="no-print mt-16 grid gap-4 border-t border-slate-200 pt-8 sm:grid-cols-2" aria-label="Chapter navigation">
             {prev ? (
@@ -108,6 +114,11 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
               {videoCount > 0 && (
                 <Link href={`/videos?chapter=${note.slug}`} className="btn-outline w-full">
                   <PlayCircle className="h-4 w-4" /> Watch video lessons ({videoCount})
+                </Link>
+              )}
+              {lab && (
+                <Link href={`/lab/${lab.id}`} className="btn-outline w-full">
+                  <FlaskConical className="h-4 w-4" /> Try it in the V-Lab
                 </Link>
               )}
               {note.pdf_url && (

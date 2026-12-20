@@ -5,6 +5,7 @@ import { saveVideo, type FormState } from '@/lib/actions/admin';
 import { youtubeId } from '@/lib/format';
 import type { Video } from '@/lib/types';
 import AccessRadio from './AccessRadio';
+import CourseSelect from './CourseSelect';
 import SaveBar from './SaveBar';
 
 export default function VideoForm({ video, notes }: { video?: Video; notes: { slug: string; title: string; grade: number }[] }) {
@@ -27,14 +28,13 @@ export default function VideoForm({ video, notes }: { video?: Video; notes: { sl
           </div>
           <div className="grid gap-5 sm:grid-cols-3">
             <div>
-              <label htmlFor="v-grade" className="label">Class</label>
-              <select id="v-grade" name="grade" className="input" defaultValue={video?.grade ?? 12}><option value={11}>Class 11</option><option value={12}>Class 12</option></select>
+              <CourseSelect id="v-course" value={video?.course} grade={video?.grade} />
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="v-note" className="label">Chapter (optional)</label>
               <select id="v-note" name="note_slug" className="input" defaultValue={video?.note_slug ?? ''}>
                 <option value="">— Not linked to a note —</option>
-                {notes.map((n) => <option key={n.slug} value={n.slug}>Class {n.grade} · {n.title}</option>)}
+                {notes.map((n) => <option key={n.slug} value={n.slug}>{n.title}</option>)}
               </select>
             </div>
           </div>

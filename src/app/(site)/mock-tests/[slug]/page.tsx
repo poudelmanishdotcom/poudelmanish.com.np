@@ -3,6 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, CheckCircle2, Clock, Crown, ListChecks, MinusCircle, Play, Trophy } from 'lucide-react';
 import { getLeaderboard, getMockTest, getMockTests } from '@/lib/content';
+import MarksBars from '@/components/courses/MarksBars';
+import { testCourse } from '@/components/MockTestCard';
+import { courseOf } from '@/data/courses';
 
 export const revalidate = 60;
 
@@ -19,12 +22,16 @@ export default async function MockTestPage({ params }: { params: Promise<{ slug:
   const t = await getMockTest((await params).slug);
   if (!t) notFound();
   const board = await getLeaderboard(t.id);
+  const course = courseOf(testCourse(t));
+  const sections = t.sections ?? [];
+  const exam = sections.length > 1 || !!course?.id.startsWith('ctevt');
   const rules = [
-    `${t.question_count} multiple-choice questions, ${t.duration_minutes} minutes.`,
+    exam ? `${t.question_count} questions in ${sections.length} groups, ${t.duration_minutes} minutes. Write your answers in the boxes; your teacher marks them.` : `${t.question_count} multiple-choice questions, ${t.duration_minutes} minutes.`,
+    ...sections.filter((s) => s.pick).map((s) => `${s.name}: attempt any ${s.pick}. Only your best ${s.pick} count.`),
     t.negative_mark > 0 ? `Each wrong answer takes away ${t.negative_mark} of that question's marks. Skipped questions lose nothing.` : 'No negative marking: attempt every question.',
     'The timer keeps running if you close the page. Your answers are saved on this device.',
     'The test submits itself when time is up.',
-    'You see your score, rank and the full solutions right after submitting.',
+    exam ? 'MCQs are marked straight away. Written marks appear in your result once checked.' : 'You see your score, rank and the full solutions right after submitting.',
   ];
   return (
     <section className="container-x py-10">
@@ -32,7 +39,7 @@ export default async function MockTestPage({ params }: { params: Promise<{ slug:
       <div className="mt-6 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
         <div className="card p-7 sm:p-9">
           <div className="flex items-center gap-2">
-            <span className="chip">Class {t.grade}</span>
+            <span className="chip">{course?.title ?? `Class ${t.grade}`}</span>
             {t.is_free ? <span className="chip-accent">Free</span> : <span className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-2.5 py-0.5 text-xs font-medium text-white"><Crown className="h-3 w-3" />Premium</span>}
           </div>
           <h1 className="mt-4 text-3xl font-semibold sm:text-4xl">{t.title}</h1>
@@ -49,6 +56,11 @@ export default async function MockTestPage({ params }: { params: Promise<{ slug:
               );
             })}
           </dl>
+          {sections.length > 1 && (
+            <ul className="mt-6 divide-y divide-slate-100 rounded-xl border border-slate-200">
+              {sections.map((s) => <li key={s.name} className="flex flex-wrap justify-between gap-2 px-4 py-2.5 text-sm"><span className="font-semibold text-brand-900">{s.name}</span><span className="text-slate-600">{s.sub}{s.pick ? ` · any ${s.pick}` : ''}</span></li>)}
+            </ul>
+          )}
           <h2 className="mt-8 font-sans text-base font-semibold text-brand-900">Instructions</h2>
           <ul className="mt-3 space-y-2">
             {rules.map((r) => <li key={r} className="flex gap-2.5 text-sm text-slate-700"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-500" />{r}</li>)}
@@ -57,7 +69,9 @@ export default async function MockTestPage({ params }: { params: Promise<{ slug:
           <p className="mt-3 text-xs text-slate-500">You need a free account to take tests, so your results are saved.</p>
         </div>
 
-        <aside className="card h-fit p-6">
+        <aside className="h-fit space-y-5">
+          {course && exam ? <div className="card p-6"><MarksBars paper={course.paper} title={`${course.title} · ${course.format}`} /></div> : null}
+          <div className="card p-6">
           <h2 className="flex items-center gap-2 font-sans text-lg font-semibold text-brand-900"><Trophy className="h-5 w-5 text-accent-500" />Leaderboard</h2>
           <ol className="mt-4 space-y-2">
             {board.map((r, i) => (
@@ -70,6 +84,7 @@ export default async function MockTestPage({ params }: { params: Promise<{ slug:
             ))}
             {!board.length && <li className="text-sm text-slate-500">No one has taken this test yet. Be the first!</li>}
           </ol>
+          </div>
         </aside>
       </div>
     </section>

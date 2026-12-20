@@ -4,10 +4,12 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { Crown, Lock, Play, X } from 'lucide-react';
 import { youtubeId } from '@/lib/format';
+import { COURSES, courseOf, itemCourse } from '@/data/courses';
 import type { Video } from '@/lib/types';
 
 export default function VideoLibrary({ videos, chapters, initialChapter = '' }: { videos: Video[]; chapters: { slug: string; title: string }[]; initialChapter?: string }) {
-  const [grade, setGrade] = useState(0);
+  const [course, setCourse] = useState('');
+  const courses = COURSES.filter((c) => videos.some((v) => itemCourse(v) === c.id));
   const [chapter, setChapter] = useState(initialChapter);
   const [playing, setPlaying] = useState<Video | null>(null);
 
@@ -19,7 +21,7 @@ export default function VideoLibrary({ videos, chapters, initialChapter = '' }: 
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
   }, [playing]);
 
-  const shown = videos.filter((v) => (!grade || v.grade === grade) && (!chapter || v.note_slug === chapter));
+  const shown = videos.filter((v) => (!course || itemCourse(v) === course) && (!chapter || v.note_slug === chapter));
   const groups = useMemo(() => {
     const map = new Map<string, Video[]>();
     for (const v of shown) {
@@ -34,10 +36,10 @@ export default function VideoLibrary({ videos, chapters, initialChapter = '' }: 
   return (
     <div>
       <div className="card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex rounded-full border border-slate-200 p-1">
-          {[[0, 'All'], [11, 'Class 11'], [12, 'Class 12']].map(([g, l]) => (
-            <button key={g} type="button" aria-pressed={grade === g} onClick={() => setGrade(g as number)}
-              className={`rounded-full px-4 py-1.5 text-sm font-semibold ${grade === g ? 'bg-accent-500 text-white' : 'text-slate-600'}`}>{l}</button>
+        <div className="flex max-w-full gap-1 overflow-x-auto rounded-full border border-slate-200 p-1">
+          {[{ id: '', short: 'All' }, ...courses].map((c) => (
+            <button key={c.id} type="button" aria-pressed={course === c.id} onClick={() => setCourse(c.id)}
+              className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold ${course === c.id ? 'bg-accent-500 text-white' : 'text-slate-600'}`}>{c.short}</button>
           ))}
         </div>
         <label className="flex items-center gap-2 text-sm">
@@ -76,7 +78,7 @@ export default function VideoLibrary({ videos, chapters, initialChapter = '' }: 
                   </button>
                   <div className="p-5">
                     <div className="flex items-center gap-2">
-                      <span className="chip">Class {v.grade}</span>
+                      <span className="chip">{courseOf(itemCourse(v))?.short}</span>
                       {v.is_free ? <span className="chip-accent">Free</span> : <span className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-2.5 py-0.5 text-xs font-medium text-white"><Crown className="h-3 w-3" />Premium</span>}
                     </div>
                     <h3 className="mt-3 font-sans text-base font-semibold text-brand-900">{v.title}</h3>

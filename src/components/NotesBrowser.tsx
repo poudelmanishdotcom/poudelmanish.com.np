@@ -4,16 +4,18 @@ import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import NoteCard from './NoteCard';
 import type { Note } from '@/lib/types';
+import { COURSES, itemCourse } from '@/data/courses';
 
 export default function NotesBrowser({ notes }: { notes: Note[] }) {
   const [unit, setUnit] = useState('All');
   const [query, setQuery] = useState('');
-  const [grade, setGrade] = useState<number | 0>(0);
+  const [course, setCourse] = useState('');
+  const courses = COURSES.filter((c) => notes.some((n) => itemCourse(n) === c.id));
   const units = useMemo(() => ['All', ...Array.from(new Set(notes.map((n) => n.unit)))], [notes]);
 
   const shown = notes.filter((n) => {
     if (unit !== 'All' && n.unit !== unit) return false;
-    if (grade && n.grade !== grade) return false;
+    if (course && itemCourse(n) !== course) return false;
     const q = query.trim().toLowerCase();
     if (!q) return true;
     return [n.title, n.summary, n.unit, n.nepali_title ?? '', n.formulas.map((f) => f.name).join(' ')].join(' ').toLowerCase().includes(q);
@@ -21,11 +23,11 @@ export default function NotesBrowser({ notes }: { notes: Note[] }) {
 
   return (
     <div>
-      <div className="mb-5 inline-flex rounded-full border border-slate-200 bg-white p-1" role="group" aria-label="Class">
-        {[[0, 'All classes'], [11, 'Class 11'], [12, 'Class 12']].map(([g, label]) => (
-          <button key={g} type="button" aria-pressed={grade === g} onClick={() => setGrade(g as number)}
-            className={`rounded-full px-5 py-2 text-sm font-semibold transition ${grade === g ? 'bg-accent-500 text-white' : 'text-slate-600 hover:text-brand-700'}`}>
-            {label} <span className="font-normal opacity-75">({g ? notes.filter((n) => n.grade === g).length : notes.length})</span>
+      <div className="mb-5 flex max-w-full gap-1 overflow-x-auto rounded-full border border-slate-200 bg-white p-1 sm:inline-flex" role="group" aria-label="Course">
+        {[{ id: '', short: 'All courses' }, ...courses].map((c) => (
+          <button key={c.id} type="button" aria-pressed={course === c.id} onClick={() => setCourse(c.id)}
+            className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${course === c.id ? 'bg-accent-500 text-white' : 'text-slate-600 hover:text-brand-700'}`}>
+            {c.short} <span className="font-normal opacity-75">({c.id ? notes.filter((n) => itemCourse(n) === c.id).length : notes.length})</span>
           </button>
         ))}
       </div>

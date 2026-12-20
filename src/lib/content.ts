@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import seed from '@/data/seed.json';
 import { publicClient } from './supabase/public';
-import type { MockTest, Note, Plan, Post, Question, Resource, SiteSettings, Video } from './types';
+import type { LiveClass, MockTest, Note, Plan, Post, Question, Resource, SiteSettings, Solved, Video } from './types';
 
 /*
  * One place that the public website reads content from.
@@ -16,8 +16,10 @@ const demo = seed as unknown as {
   resources: Resource[];
   settings: SiteSettings;
   plans: Omit<Plan, 'id' | 'status'>[];
-  mock_tests: (Omit<MockTest, 'id' | 'question_count'> & { question_types: string[] })[];
+  mock_tests: (Omit<MockTest, 'id' | 'question_count'> & { question_types: string[]; links?: unknown[] })[];
   videos: Video[];
+  live_classes: LiveClass[];
+  solved: (Omit<Solved, 'id'> & { seed_key: string })[];
 };
 
 const DEFAULT_SETTINGS: SiteSettings = demo.settings;
@@ -54,7 +56,7 @@ export const getNote = cache(async (slug: string): Promise<Note | null> => {
 
 export const getQuestions = cache(async (): Promise<Question[]> => {
   const db = publicClient();
-  if (!db) return demo.questions.filter((q) => q.status === 'published');
+  if (!db) return demo.questions.filter((q) => q.status === 'published' && q.in_practice !== false);
   const { data, error } = await db
     .from('questions')
     .select('*')
@@ -105,8 +107,8 @@ export const getPlans = cache(async (): Promise<Plan[]> => {
 export const getMockTests = cache(async (): Promise<MockTest[]> => {
   const db = publicClient();
   if (!db) {
-    const mcqs = demo.questions.filter((q) => q.type === 'MCQ').length;
-    return demo.mock_tests.map((t, i) => ({ ...t, id: i + 1, question_count: mcqs }));
+    const quick = demo.questions.filter((q) => q.type === 'MCQ' && !q.seed_key).length;
+    return demo.mock_tests.map(({ links, question_types: _qt, ...t }, i) => ({ ...t, id: i + 1, question_count: links?.length ?? quick }));
   }
   const { data, error } = await db.from('mock_test_summary').select('*').order('sort_order').order('id');
   if (error) warn('mock tests', error);
@@ -130,5 +132,35 @@ export const getVideosPublic = cache(async (): Promise<Video[]> => {
   if (error) warn('videos', error);
   return (data as Video[]) ?? [];
 });
+
+export const getLiveClasses = cache(async (): Promise<LiveClass[]> => {
+  const db = publicClient();
+  if (!db) return demo.live_classes;
+  const { data, error } = await db.from('live_classes').select('*').eq('status', 'published').order('day').order('start_time');
+  if (error) warn('live classes', error);
+  return (data as LiveClass[]) ?? [];
+});
+
+export const getSolved = cache(async (): Promise<Solved[]> => {
+  const db = publicClient();
+  if (!db) return demo.solved.map((s, i) => ({ ...s, id: i + 1 }));
+  const { data, error } = await db.from('solved_questions').select('*').eq('status', 'published').order('sort_order').order('id');
+  if (error) warn('solved questions', error);
+  return ((data as Solved[]) ?? []).map((s) => ({ ...s, marks: Number(s.marks) }));
+});
+
+/** Demo mode only: the questions of a built-in test, with their section. */
+export function demoTestQuestions(slug: string) {
+  const t = demo.mock_tests.find((x) => x.slug === slug);
+  const links = (t?.links ?? []) as { seed_key: string; section: number; position: number }[];
+  if (!links.length) return demo.questions.filter((q) => q.type === 'MCQ' && !q.seed_key).map((q) => ({ ...q, section: 0 }));
+  const byKey = new Map(demo.questions.map((q) => [q.seed_key, q]));
+  return links.flatMap((l) => { const q = byKey.get(l.seed_key); return q ? [{ ...q, section: l.section }] : []; });
+}
+
+/** Notes that cover a syllabus chapter. */
+export async function getNotesForChapter(chapter: string) {
+  return (await getNotes()).filter((n) => n.topics?.includes(chapter));
+}
 
 export { readingMinutes } from './format';

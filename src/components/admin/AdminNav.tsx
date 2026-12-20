@@ -2,30 +2,33 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpenText, CalendarCheck, FileDown, Inbox, LayoutDashboard, ListChecks, Newspaper, PlayCircle, Settings, Tags, Timer, Users } from 'lucide-react';
+import { BookOpenText, CalendarCheck, CalendarClock, FileDown, Inbox, LayoutDashboard, ListChecks, Newspaper, PenLine, PlayCircle, Settings, Tags, Timer, Trophy, Users } from 'lucide-react';
 
-const ITEMS: { href: string; label: string; icon: typeof Inbox; exact?: boolean; badge?: 'inbox' | 'bookings'; group?: string }[] = [
+const ITEMS: { href: string; label: string; icon: typeof Inbox; exact?: boolean; badge?: 'inbox' | 'bookings' | 'marking'; group?: string }[] = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
   { href: '/admin/bookings', label: 'Bookings & payments', icon: CalendarCheck, badge: 'bookings' },
   { href: '/admin/inbox', label: 'Student questions', icon: Inbox, badge: 'inbox' },
+  { href: '/admin/marking', label: 'Mark answers', icon: PenLine, badge: 'marking' },
   { href: '/admin/students', label: 'Students', icon: Users },
   { href: '/admin/notes', label: 'Notes', icon: BookOpenText, group: 'Content' },
   { href: '/admin/videos', label: 'Videos', icon: PlayCircle },
   { href: '/admin/questions', label: 'Questions', icon: ListChecks },
   { href: '/admin/mock-tests', label: 'Mock tests', icon: Timer },
+  { href: '/admin/solved', label: 'Old is Gold', icon: Trophy },
   { href: '/admin/blog', label: 'Blog', icon: Newspaper },
   { href: '/admin/downloads', label: 'PDF downloads', icon: FileDown },
-  { href: '/admin/plans', label: 'Classes & prices', icon: Tags, group: 'Setup' },
+  { href: '/admin/live', label: 'Live class timetable', icon: CalendarClock, group: 'Setup' },
+  { href: '/admin/plans', label: 'Classes & prices', icon: Tags },
   { href: '/admin/settings', label: 'Website settings', icon: Settings },
 ];
 
-export default function AdminNav({ unread, toReview = 0 }: { unread: number; toReview?: number }) {
+export default function AdminNav({ unread, toReview = 0, toMark = 0 }: { unread: number; toReview?: number; toMark?: number }) {
   const path = usePathname();
   return (
     <nav aria-label="Admin" className="flex gap-1 overflow-x-auto lg:flex-col">
       {ITEMS.map(({ href, label, icon: Icon, exact, badge, group }) => {
         const active = exact ? path === href : path.startsWith(href);
-        const count = badge === 'inbox' ? unread : badge === 'bookings' ? toReview : 0;
+        const count = badge === 'inbox' ? unread : badge === 'bookings' ? toReview : badge === 'marking' ? toMark : 0;
         return (
           <span key={href} className="contents">
           {group && <span className="hidden px-3.5 pt-4 pb-1 text-[0.68rem] font-semibold tracking-wider text-slate-400 uppercase lg:block">{group}</span>}

@@ -39,7 +39,7 @@ export async function middleware(request: NextRequest) {
     return response;
   }
 
-  const needsStudent = pathname.startsWith('/account') || pathname.startsWith('/book') || /^\/mock-tests\/[^/]+\/(take|result)/.test(pathname);
+  const needsStudent = pathname.startsWith('/account') || pathname.startsWith('/book') || pathname === '/live/join' || /^\/mock-tests\/[^/]+\/(take|result)/.test(pathname);
   if (needsStudent && !user) return go('/login', pathname + request.nextUrl.search);
   if (user && (pathname === '/login' || pathname === '/signup')) {
     return NextResponse.redirect(new URL(safeNext(searchParams.get('next')), request.url));
@@ -48,5 +48,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/account/:path*', '/book/:path*', '/mock-tests/:slug/take', '/mock-tests/:slug/result/:path*', '/login', '/signup'],
+  matcher: ['/admin/:path*', '/account/:path*', '/book/:path*', '/mock-tests/:slug/take', '/mock-tests/:slug/result/:path*', '/login', '/signup', '/live/join'],
 };

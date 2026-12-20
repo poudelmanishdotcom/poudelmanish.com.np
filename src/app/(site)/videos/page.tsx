@@ -28,7 +28,7 @@ export default async function VideosPage({ searchParams }: { searchParams: Promi
   const anyLocked = videos.some((v) => v.locked);
   return (
     <>
-      <PageHeader eyebrow="Video lessons · Class 11 & 12" title="Watch, pause, rewind — learn at your pace">
+      <PageHeader eyebrow="Video lessons" title="Watch, pause, rewind — learn at your pace">
         Concepts, derivations and solved numericals on video. Free lessons for everyone; premium lessons for enrolled students.
       </PageHeader>
       <section className="container-x py-10">

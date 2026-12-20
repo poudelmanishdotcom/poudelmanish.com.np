@@ -9,17 +9,30 @@ import { browserClient } from '@/lib/supabase/browser';
 import { isSupabaseConfigured } from '@/lib/supabase/env';
 import ResultView, { type MockResult } from './ResultView';
 
-type Q = { id: number; question: string; options: string[]; marks: number; title?: string };
-type Session = { attempt_id: number; ends_at: string; test: { title: string; duration_minutes: number; negative_mark: number }; questions: Q[] };
+import type { MockSection } from '@/lib/types';
+
+type Q = { id: number; question: string; options: string[]; marks: number; title?: string; type?: string; section?: number };
+type Session = { attempt_id: number; ends_at: string; test: { title: string; duration_minutes: number; negative_mark: number; sections?: MockSection[] | null }; questions: Q[] };
+type Answer = number | string;
+const isAnswered = (v: Answer | undefined) => v !== undefined && !(typeof v === 'string' && !v.trim());
 type DemoQ = Q & { correct_index: number | null; solution: string };
 
-const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s % 60)).padStart(2, '0')}`;
+/** Full marks of the written part: in an "attempt any N" section only the N biggest count. */
+function writtenTotal(qs: { type?: string; marks: number; section?: number }[], sections: MockSection[] = []) {
+  let t = 0;
+  const by = new Map<number, number[]>();
+  for (const q of qs) if (q.type && q.type !== 'MCQ') by.set(q.section ?? 0, [...(by.get(q.section ?? 0) ?? []), q.marks]);
+  for (const [si, ms] of by) { ms.sort((a, b) => b - a); const n = sections[si]?.pick || ms.length; t += ms.slice(0, n).reduce((a, b) => a + b, 0); }
+  return t;
+}
 
-export default function MockRunner({ slug, title, demo }: { slug: string; title: string; demo?: { duration: number; negative: number; questions: DemoQ[] } }) {
+const fmt = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : `${Math.floor(s / 60)}:${String(Math.max(0, s % 60)).padStart(2, '0')}`;
+
+export default function MockRunner({ slug, title, demo }: { slug: string; title: string; demo?: { duration: number; negative: number; sections?: MockSection[]; questions: DemoQ[] } }) {
   const router = useRouter();
   const [session, setSession] = useState<Session | null>(null);
   const [error, setError] = useState<'LOGIN_REQUIRED' | 'PREMIUM_REQUIRED' | 'NOT_FOUND' | 'OTHER' | null>(null);
-  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [answers, setAnswers] = useState<Record<number, Answer>>({});
   const [flags, setFlags] = useState<Record<number, boolean>>({});
   const [idx, setIdx] = useState(0);
   const [left, setLeft] = useState(0);
@@ -33,7 +46,7 @@ export default function MockRunner({ slug, title, demo }: { slug: string; title:
   useEffect(() => {
     if (demo) {
       const ends = new Date(Date.now() + demo.duration * 60_000).toISOString();
-      setSession({ attempt_id: 0, ends_at: ends, test: { title, duration_minutes: demo.duration, negative_mark: demo.negative }, questions: demo.questions });
+      setSession({ attempt_id: 0, ends_at: ends, test: { title, duration_minutes: demo.duration, negative_mark: demo.negative, sections: demo.sections }, questions: demo.questions });
       return;
     }
     if (!isSupabaseConfigured()) { setError('OTHER'); return; }
@@ -65,19 +78,23 @@ export default function MockRunner({ slug, title, demo }: { slug: string; title:
     if (demo) {
       let score = 0, correct = 0, wrong = 0, skipped = 0, total = 0;
       const qs = demo.questions.map((q) => {
+        const v = answers[q.id];
+        if (q.type && q.type !== 'MCQ') return { ...q, chosen: null, answer_text: typeof v === 'string' ? v : null };
         total += q.marks;
-        const chosen = answers[q.id];
+        const chosen = typeof v === 'number' ? v : undefined;
         if (chosen === undefined) skipped++;
         else if (chosen === q.correct_index) { correct++; score += q.marks; }
         else { wrong++; score -= q.marks * demo.negative; }
         return { ...q, chosen: chosen ?? null };
       });
-      setDemoResult({ attempt: { id: 0, score, total_marks: total, correct, wrong, skipped, rank: 1, takers: 1, started_at: '', submitted_at: new Date().toISOString() }, test: { title, slug, negative_mark: demo.negative }, questions: qs });
+      const wt = writtenTotal(demo.questions, demo.sections);
+      setDemoResult({ attempt: { id: 0, score, total_marks: total, correct, wrong, skipped, rank: 1, takers: 1, started_at: '', submitted_at: new Date().toISOString(), written_total: wt, written_score: null }, test: { title, slug, negative_mark: demo.negative, sections: demo.sections }, questions: qs });
       setSubmitting(false);
       window.scrollTo({ top: 0 });
       return;
     }
-    const { error } = await browserClient().rpc('submit_mock', { p_attempt: session.attempt_id, p_answers: answers });
+    const clean = Object.fromEntries(Object.entries(answers).filter(([, v]) => isAnswered(v)));
+    const { error } = await browserClient().rpc('submit_mock', { p_attempt: session.attempt_id, p_answers: clean });
     if (error) { submitted.current = false; setSubmitting(false); alert('Could not submit. Check your internet connection and try again.'); return; }
     localStorage.removeItem(key);
     router.replace(`/mock-tests/${slug}/result/${session.attempt_id}`);
@@ -104,7 +121,7 @@ export default function MockRunner({ slug, title, demo }: { slug: string; title:
     return () => window.removeEventListener('beforeunload', h);
   }, [session, demoResult]);
 
-  const answeredCount = useMemo(() => Object.keys(answers).length, [answers]);
+  const answeredCount = useMemo(() => Object.values(answers).filter(isAnswered).length, [answers]);
 
   if (demoResult) return <ResultView r={demoResult} demo />;
 
@@ -129,6 +146,11 @@ export default function MockRunner({ slug, title, demo }: { slug: string; title:
 
   const q = session.questions[idx];
   const low = left < 60;
+  const sections = session.test.sections ?? [];
+  const sec = q && sections.length ? sections[q.section ?? 0] : undefined;
+  const written = q?.type && q.type !== 'MCQ';
+  const groups = sections.length ? sections.map((s, si) => ({ s, items: session.questions.map((x, i) => ({ x, i })).filter(({ x }) => (x.section ?? 0) === si) })).filter((g) => g.items.length)
+    : [{ s: undefined as MockSection | undefined, items: session.questions.map((x, i) => ({ x, i })) }];
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -149,15 +171,24 @@ export default function MockRunner({ slug, title, demo }: { slug: string; title:
             <span className="font-display text-lg font-semibold text-accent-600">Question {idx + 1} <span className="text-sm font-normal text-slate-400">of {session.questions.length}</span></span>
             <span className="chip">{q.marks} {q.marks === 1 ? 'mark' : 'marks'}</span>
           </div>
+          {sec ? <p className="mt-3 rounded-xl bg-surface px-4 py-2 text-sm text-slate-600"><span className="font-semibold text-brand-900">{sec.name}</span>{sec.sub ? ` · ${sec.sub}` : ''}{sec.pick ? <span className="ml-1 font-semibold text-accent-700"> · Attempt any {sec.pick}</span> : null}</p> : null}
           <Markdown className="prose-physics mt-4 text-[1.02rem]">{q.question}</Markdown>
-          <div className="mt-6 grid gap-3" role="radiogroup" aria-label={`Options for question ${idx + 1}`}>
+          {written ? (
+            <label className="mt-6 block">
+              <span className="text-sm font-medium text-slate-700">Your answer</span>
+              <textarea value={typeof answers[q.id] === 'string' ? (answers[q.id] as string) : ''} onChange={(e) => setAnswers((a) => ({ ...a, [q.id]: e.target.value.slice(0, 20000) }))}
+                rows={q.marks >= 6 ? 14 : 8} className="input mt-2 font-[inherit] leading-relaxed" placeholder="Write your answer here. Show the formula, put in the values, and give the unit." />
+              <span className="hint mt-1 block">Your teacher marks written answers and the marks appear in your result. Saved on this device as you type.</span>
+            </label>
+          ) : null}
+          <div className={`mt-6 grid gap-3 ${written ? 'hidden' : ''}`} role="radiogroup" aria-label={`Options for question ${idx + 1}`}>
             {q.options.map((opt, oi) => {
               const on = answers[q.id] === oi;
               return (
                 <button key={oi} type="button" role="radio" aria-checked={on} onClick={() => setAnswers((a) => ({ ...a, [q.id]: oi }))}
                   className={`flex items-center gap-3 rounded-xl border-2 px-4 py-3.5 text-left transition ${on ? 'border-brand-600 bg-brand-50' : 'border-slate-200 hover:border-brand-300'}`}>
                   <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${on ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600'}`}>{String.fromCharCode(65 + oi)}</span>
-                  <span className="text-slate-800">{opt}</span>
+                  <Markdown className="prose-physics min-w-0 flex-1 text-slate-800 [&_p]:m-0">{opt}</Markdown>
                 </button>
               );
             })}
@@ -167,7 +198,7 @@ export default function MockRunner({ slug, title, demo }: { slug: string; title:
               <button type="button" onClick={() => setFlags((f) => ({ ...f, [q.id]: !f[q.id] }))} className={`btn border py-2 ${flags[q.id] ? 'border-accent-300 bg-accent-50 text-accent-700' : 'border-slate-200 text-slate-600'}`}>
                 <Flag className="h-4 w-4" />{flags[q.id] ? 'Marked for review' : 'Mark for review'}
               </button>
-              {answers[q.id] !== undefined && (
+              {answers[q.id] !== undefined && !written && (
                 <button type="button" onClick={() => setAnswers((a) => { const n = { ...a }; delete n[q.id]; return n; })} className="btn-ghost py-2 text-slate-500">Clear</button>
               )}
             </div>
@@ -183,16 +214,21 @@ export default function MockRunner({ slug, title, demo }: { slug: string; title:
 
       <aside className="card h-fit p-5 lg:sticky lg:top-[150px]">
         <p className="text-sm font-semibold text-brand-900">{answeredCount} of {session.questions.length} answered</p>
-        <div className="mt-4 grid grid-cols-6 gap-2 sm:grid-cols-10 lg:grid-cols-5">
-          {session.questions.map((x, i) => (
-            <button key={x.id} type="button" onClick={() => setIdx(i)} aria-label={`Go to question ${i + 1}`} aria-current={i === idx}
-              className={`relative flex h-10 items-center justify-center rounded-lg text-sm font-semibold transition ${
-                i === idx ? 'ring-2 ring-brand-600 ring-offset-1' : ''} ${answers[x.id] !== undefined ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>
-              {i + 1}
-              {flags[x.id] && <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full border-2 border-white bg-accent-500" />}
-            </button>
-          ))}
-        </div>
+        {groups.map((g, gi) => (
+          <div key={gi} className="mt-4">
+            {g.s ? <p className="mb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase">{g.s.name}{g.s.pick ? ` · any ${g.s.pick}` : ''}</p> : null}
+            <div className="grid grid-cols-6 gap-2 sm:grid-cols-10 lg:grid-cols-5">
+              {g.items.map(({ x, i }) => (
+                <button key={x.id} type="button" onClick={() => setIdx(i)} aria-label={`Go to question ${i + 1}`} aria-current={i === idx}
+                  className={`relative flex h-10 items-center justify-center rounded-lg text-sm font-semibold transition ${
+                    i === idx ? 'ring-2 ring-brand-600 ring-offset-1' : ''} ${isAnswered(answers[x.id]) ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>
+                  {i + 1}
+                  {flags[x.id] && <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full border-2 border-white bg-accent-500" />}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
         <ul className="mt-4 space-y-1.5 text-xs text-slate-500">
           <li className="flex items-center gap-2"><span className="h-3 w-3 rounded bg-brand-600" />Answered</li>
           <li className="flex items-center gap-2"><span className="h-3 w-3 rounded bg-slate-200" />Not answered</li>

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import AdminTitle from '@/components/admin/AdminTitle';
 import DeleteButton from '@/components/admin/DeleteButton';
-import MockTestForm, { type PickQuestion } from '@/components/admin/MockTestForm';
+import MockTestForm, { type PickQuestion, type Picked } from '@/components/admin/MockTestForm';
 import { requireAdmin } from '@/lib/admin';
 import { deleteMockTest } from '@/lib/actions/admin';
 import type { MockTest } from '@/lib/types';
@@ -12,18 +12,18 @@ export default async function EditMockTest({ params }: { params: Promise<{ id: s
   const { id } = await params;
   const { db } = await requireAdmin();
   let test: MockTest | undefined;
-  let selected: number[] = [];
+  let selected: Picked[] = [];
   if (id !== 'new') {
     const [{ data }, { data: links }] = await Promise.all([
       db.from('mock_tests').select('*').eq('id', Number(id)).maybeSingle(),
-      db.from('mock_test_questions').select('question_id,position').eq('test_id', Number(id)).order('position'),
+      db.from('mock_test_questions').select('question_id,position,section').eq('test_id', Number(id)).order('section').order('position'),
     ]);
     if (!data) notFound();
     test = { ...data, question_count: links?.length ?? 0 } as MockTest;
-    selected = (links ?? []).map((l) => l.question_id as number);
+    selected = (links ?? []).map((l) => ({ id: l.question_id as number, section: Number(l.section ?? 0) }));
   }
   const [{ data: questions }, { data: chapters }] = await Promise.all([
-    db.from('questions').select('id,question,marks,note_slug,grade,in_practice').eq('type', 'MCQ').order('sort_order').order('id'),
+    db.from('questions').select('id,question,marks,type,note_slug,grade,course,in_practice').order('sort_order').order('id'),
     db.from('notes').select('slug,title').order('grade').order('sort_order'),
   ]);
   return (

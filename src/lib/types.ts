@@ -16,6 +16,9 @@ export interface Note {
   status: Status;
   sort_order: number;
   updated_at?: string;
+  course?: string | null;
+  topics?: string[];
+  lab?: string;
 }
 
 export type QuestionType = 'MCQ' | 'Short' | 'Long' | 'Numerical';
@@ -34,6 +37,8 @@ export interface Question {
   sort_order: number;
   grade?: number;
   in_practice?: boolean;
+  course?: string | null;
+  seed_key?: string | null;
 }
 
 export interface Post {
@@ -93,6 +98,8 @@ export interface SiteSettings {
   bank_details: string;
   payment_qr_url: string;
   payment_note: string;
+  motto?: string;
+  booking_times?: string;
 }
 
 export const UNITS = [
@@ -128,6 +135,7 @@ export interface Video {
   youtube_url: string | null;
   locked?: boolean;
   status?: Status;
+  course?: string | null;
 }
 
 export interface MockTest {
@@ -142,6 +150,38 @@ export interface MockTest {
   sort_order: number;
   question_count: number;
   status?: Status;
+  course?: string | null;
+  sections?: MockSection[];
+}
+
+export interface MockSection { name: string; sub?: string; pick?: number }
+
+export interface LiveClass {
+  id: number;
+  day: number;
+  start_time: string;
+  minutes: number;
+  course: string;
+  topic: string;
+  status?: Status;
+}
+
+export type SolvedStep = [heading: string, explanation: string, latex: string];
+
+export interface Solved {
+  id: number;
+  course: string;
+  year: string;
+  label: string;
+  marks: number;
+  question: string;
+  steps: SolvedStep[];
+  answer: string;
+  image_url: string;
+  youtube_url: string;
+  note_slug: string | null;
+  status: Status;
+  sort_order: number;
 }
 
 export type PlanKind = 'one_to_one' | 'online_class' | 'premium';

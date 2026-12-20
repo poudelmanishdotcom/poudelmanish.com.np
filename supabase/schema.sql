@@ -291,7 +291,8 @@ drop policy if exists "admin write videos" on public.videos;
 create policy "admin write videos" on public.videos for all using (public.is_admin()) with check (public.is_admin());
 
 -- Lists every published video; the link is hidden for premium videos the visitor cannot watch.
-create or replace function public.list_videos()
+drop function if exists public.list_videos();  -- replaced again (with course) in Part 3
+create function public.list_videos()
 returns table (id bigint, note_slug text, grade int, title text, description text, duration_label text,
                is_free boolean, sort_order int, youtube_url text, locked boolean)
 language sql stable security definer set search_path = public
@@ -363,7 +364,8 @@ create or replace function public.mock_question_count(p_test bigint)
 returns int language sql stable security definer set search_path = public
 as $$ select count(*)::int from public.mock_test_questions where test_id = p_test $$;
 
-create or replace view public.mock_test_summary with (security_invoker = true) as
+drop view if exists public.mock_test_summary;  -- extended again in Part 3
+create view public.mock_test_summary with (security_invoker = true) as
   select t.id, t.slug, t.title, t.description, t.grade, t.duration_minutes, t.negative_mark, t.is_free, t.sort_order,
          public.mock_question_count(t.id) as question_count
   from public.mock_tests t where t.status = 'published';
@@ -598,3 +600,234 @@ create policy "read own payment" on storage.objects for select
   using (bucket_id = 'payments' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin()));
 drop policy if exists "admin delete payment" on storage.objects;
 create policy "admin delete payment" on storage.objects for delete using (bucket_id = 'payments' and public.is_admin());
+
+-- =====================================================================
+--  PART 3 — Courses (NEB 11/12, AS & A Level, CTEVT, Technical), written
+--  answers in mock tests with teacher marking, live class timetable,
+--  Old is Gold (solved past questions) and chapter progress.
+--  Safe to run more than once.
+-- =====================================================================
+
+alter table public.notes        add column if not exists course text;
+alter table public.notes        add column if not exists topics text[] not null default '{}';
+alter table public.notes        add column if not exists lab text not null default '';   -- V-Lab experiment id
+alter table public.questions    add column if not exists course text;
+alter table public.questions    add column if not exists seed_key text;
+alter table public.videos       add column if not exists course text;
+alter table public.mock_tests   add column if not exists course text;
+alter table public.mock_tests   add column if not exists sections jsonb not null default '[]'::jsonb;  -- [{name, sub, pick}]
+alter table public.mock_test_questions add column if not exists section int not null default 0;
+alter table public.mock_attempts add column if not exists written_total    numeric not null default 0;
+alter table public.mock_attempts add column if not exists written_score    numeric;
+alter table public.mock_attempts add column if not exists written_feedback text not null default '';
+alter table public.mock_attempts add column if not exists marked_at        timestamptz;
+create unique index if not exists questions_seed_key on public.questions (seed_key);
+alter table public.notes alter column course set default 'neb-12';
+alter table public.questions alter column course set default 'neb-12';
+alter table public.videos alter column course set default 'neb-12';
+alter table public.mock_tests alter column course set default 'neb-12';
+
+update public.notes      set course = case when grade = 11 then 'neb-11' else 'neb-12' end where course is null;
+update public.questions  set course = case when grade = 11 then 'neb-11' else 'neb-12' end where course is null;
+update public.videos     set course = case when grade = 11 then 'neb-11' else 'neb-12' end where course is null;
+update public.mock_tests set course = case when grade = 11 then 'neb-11' else 'neb-12' end where course is null;
+
+-- The teacher marks written answers.
+drop policy if exists "admin marks attempts" on public.mock_attempts;
+create policy "admin marks attempts" on public.mock_attempts for update using (public.is_admin()) with check (public.is_admin());
+
+create or replace view public.mock_test_summary with (security_invoker = true) as
+  select t.id, t.slug, t.title, t.description, t.grade, t.duration_minutes, t.negative_mark, t.is_free, t.sort_order,
+         public.mock_question_count(t.id) as question_count, t.course, t.sections
+  from public.mock_tests t where t.status = 'published';
+
+drop function if exists public.list_videos();
+create function public.list_videos()
+returns table (id bigint, note_slug text, grade int, title text, description text, duration_label text,
+               is_free boolean, sort_order int, youtube_url text, locked boolean, course text)
+language sql stable security definer set search_path = public
+as $$
+  select v.id, v.note_slug, v.grade, v.title, v.description, v.duration_label, v.is_free, v.sort_order,
+         case when v.is_free or public.has_premium() then v.youtube_url else null end,
+         not (v.is_free or public.has_premium()), v.course
+  from public.videos v
+  where v.status = 'published'
+  order by v.grade desc, v.sort_order, v.id;
+$$;
+grant execute on function public.list_videos() to anon, authenticated;
+
+-- Start (or resume) a test: MCQs without answers, plus written questions, in sections.
+create or replace function public.start_mock(p_slug text)
+returns jsonb language plpgsql security definer set search_path = public
+as $$
+declare t public.mock_tests; a public.mock_attempts; qs jsonb;
+begin
+  if auth.uid() is null then raise exception 'LOGIN_REQUIRED'; end if;
+  select * into t from public.mock_tests where slug = p_slug and (status = 'published' or public.is_admin());
+  if not found then raise exception 'NOT_FOUND'; end if;
+  if not t.is_free and not public.has_premium() then raise exception 'PREMIUM_REQUIRED'; end if;
+
+  select * into a from public.mock_attempts
+   where test_id = t.id and user_id = auth.uid() and submitted_at is null
+     and started_at + make_interval(mins => t.duration_minutes) > now()
+   order by started_at desc limit 1;
+  if not found then
+    insert into public.mock_attempts (test_id, user_id) values (t.id, auth.uid()) returning * into a;
+  end if;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', q.id, 'type', q.type, 'question', q.question,
+           'options', case when q.type = 'MCQ' then q.options else '[]'::jsonb end,
+           'marks', q.marks, 'title', q.title, 'section', mq.section
+         ) order by mq.section, mq.position, q.id), '[]'::jsonb)
+    into qs
+    from public.mock_test_questions mq join public.questions q on q.id = mq.question_id
+   where mq.test_id = t.id;
+
+  return jsonb_build_object(
+    'attempt_id', a.id, 'started_at', a.started_at,
+    'ends_at', a.started_at + make_interval(mins => t.duration_minutes),
+    'test', jsonb_build_object('id', t.id, 'title', t.title, 'duration_minutes', t.duration_minutes,
+                               'negative_mark', t.negative_mark, 'sections', t.sections),
+    'questions', qs);
+end; $$;
+
+-- Submit: {"questionId": optionIndex} for MCQs, {"questionId": "text"} for written answers.
+-- MCQs are marked here; written answers wait for the teacher.
+create or replace function public.submit_mock(p_attempt bigint, p_answers jsonb)
+returns bigint language plpgsql security definer set search_path = public
+as $$
+declare
+  a public.mock_attempts; t public.mock_tests; q record; pick int;
+  n_correct int := 0; n_wrong int := 0; n_skip int := 0;
+  s numeric := 0; total numeric := 0; wt numeric := 0;
+begin
+  select * into a from public.mock_attempts where id = p_attempt and user_id = auth.uid() for update;
+  if not found then raise exception 'NOT_FOUND'; end if;
+  if a.submitted_at is not null then return a.id; end if;
+  if length(coalesce(p_answers, '{}'::jsonb)::text) > 300000 then raise exception 'ANSWERS_TOO_LONG'; end if;
+  select * into t from public.mock_tests where id = a.test_id;
+
+  for q in
+    select qq.id, qq.correct_index, qq.marks from public.mock_test_questions mq
+    join public.questions qq on qq.id = mq.question_id where mq.test_id = a.test_id and qq.type = 'MCQ'
+  loop
+    total := total + q.marks;
+    pick := case when jsonb_typeof(p_answers -> q.id::text) = 'number' then (p_answers ->> q.id::text)::int else null end;
+    if pick is null then n_skip := n_skip + 1;
+    elsif pick = q.correct_index then n_correct := n_correct + 1; s := s + q.marks;
+    else n_wrong := n_wrong + 1; s := s - q.marks * t.negative_mark;
+    end if;
+  end loop;
+
+  -- Full marks of the written part ("attempt any N" counts the N biggest).
+  select coalesce(sum(x.m), 0) into wt from (
+    select mq.section, qq.marks as m, row_number() over (partition by mq.section order by qq.marks desc) as rn
+    from public.mock_test_questions mq join public.questions qq on qq.id = mq.question_id
+    where mq.test_id = a.test_id and qq.type <> 'MCQ') x
+  where coalesce((t.sections -> x.section ->> 'pick')::int, 0) = 0 or x.rn <= (t.sections -> x.section ->> 'pick')::int;
+
+  update public.mock_attempts
+     set submitted_at = now(), answers = coalesce(p_answers, '{}'::jsonb),
+         correct = n_correct, wrong = n_wrong, skipped = n_skip, score = round(s, 2), total_marks = total,
+         written_total = wt
+   where id = a.id;
+  return a.id;
+end; $$;
+
+create or replace function public.get_mock_result(p_attempt bigint)
+returns jsonb language plpgsql stable security definer set search_path = public
+as $$
+declare a public.mock_attempts; t public.mock_tests; qs jsonb; better int; total_takers int;
+begin
+  select * into a from public.mock_attempts where id = p_attempt and (user_id = auth.uid() or public.is_admin());
+  if not found or a.submitted_at is null then raise exception 'NOT_FOUND'; end if;
+  select * into t from public.mock_tests where id = a.test_id;
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', q.id, 'type', q.type, 'question', q.question, 'options', q.options, 'marks', q.marks,
+           'correct_index', q.correct_index, 'solution', q.solution, 'section', mq.section,
+           'chosen', case when jsonb_typeof(a.answers -> q.id::text) = 'number' then (a.answers ->> q.id::text)::int end,
+           'answer_text', case when jsonb_typeof(a.answers -> q.id::text) = 'string' then a.answers ->> q.id::text end
+         ) order by mq.section, mq.position, q.id), '[]'::jsonb)
+    into qs
+    from public.mock_test_questions mq join public.questions q on q.id = mq.question_id
+   where mq.test_id = a.test_id;
+  select count(distinct user_id) into better from public.mock_attempts
+   where test_id = a.test_id and submitted_at is not null and score > a.score;
+  select count(distinct user_id) into total_takers from public.mock_attempts where test_id = a.test_id and submitted_at is not null;
+  return jsonb_build_object(
+    'attempt', jsonb_build_object('id', a.id, 'score', a.score, 'total_marks', a.total_marks, 'correct', a.correct,
+       'wrong', a.wrong, 'skipped', a.skipped, 'started_at', a.started_at, 'submitted_at', a.submitted_at,
+       'rank', better + 1, 'takers', total_takers, 'written_total', a.written_total, 'written_score', a.written_score,
+       'written_feedback', a.written_feedback, 'marked_at', a.marked_at),
+    'test', jsonb_build_object('title', t.title, 'slug', t.slug, 'negative_mark', t.negative_mark, 'sections', t.sections),
+    'questions', qs);
+end; $$;
+
+-- ---------------------------- Live classes ----------------------------
+create table if not exists public.live_classes (
+  id         bigint generated always as identity primary key,
+  day        int  not null check (day between 0 and 6),          -- 0 = Sunday
+  start_time text not null check (start_time ~ '^[0-2][0-9]:[0-5][0-9]$'),  -- Nepal time, 24-hour
+  minutes    int  not null default 60 check (minutes between 10 and 300),
+  course     text default '',
+  topic      text not null default '',
+  status     text not null default 'published' check (status in ('draft','published')),
+  created_at timestamptz not null default now()
+);
+alter table public.live_classes enable row level security;
+drop policy if exists "read live classes" on public.live_classes;
+create policy "read live classes" on public.live_classes for select using (status = 'published' or public.is_admin());
+drop policy if exists "admin live classes" on public.live_classes;
+create policy "admin live classes" on public.live_classes for all using (public.is_admin()) with check (public.is_admin());
+
+-- The class link is shown only to logged-in students.
+create table if not exists public.private_settings (
+  id              int primary key default 1 check (id = 1),
+  live_class_link text not null default ''
+);
+insert into public.private_settings (id) values (1) on conflict do nothing;
+alter table public.private_settings enable row level security;
+drop policy if exists "students read class link" on public.private_settings;
+create policy "students read class link" on public.private_settings for select using (auth.uid() is not null);
+drop policy if exists "admin class link" on public.private_settings;
+create policy "admin class link" on public.private_settings for all using (public.is_admin()) with check (public.is_admin());
+
+-- ------------------------- Old is Gold (solved) ------------------------
+create table if not exists public.solved_questions (
+  id          bigint generated always as identity primary key,
+  seed_key    text unique,
+  course      text not null default 'neb-12',
+  year        text default '',
+  label       text not null default '',
+  marks       numeric not null default 0,
+  question    text not null,
+  steps       jsonb not null default '[]'::jsonb,   -- [[heading, explanation, latex], ...]
+  answer      text default '',
+  image_url   text default '',
+  youtube_url text default '',
+  note_slug   text references public.notes(slug) on update cascade on delete set null,
+  status      text not null default 'published' check (status in ('draft','published')),
+  sort_order  int not null default 0,
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+alter table public.solved_questions enable row level security;
+drop trigger if exists solved_touch on public.solved_questions;
+create trigger solved_touch before update on public.solved_questions for each row execute function public.touch_updated_at();
+drop policy if exists "read solved" on public.solved_questions;
+create policy "read solved" on public.solved_questions for select using (status = 'published' or public.is_admin());
+drop policy if exists "admin solved" on public.solved_questions;
+create policy "admin solved" on public.solved_questions for all using (public.is_admin()) with check (public.is_admin());
+
+-- -------------------------- Chapter progress ---------------------------
+create table if not exists public.chapter_progress (
+  user_id    uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  course     text not null,
+  chapter    text not null,
+  created_at timestamptz not null default now(),
+  primary key (user_id, course, chapter)
+);
+alter table public.chapter_progress enable row level security;
+drop policy if exists "own chapter progress" on public.chapter_progress;
+create policy "own chapter progress" on public.chapter_progress for all using (user_id = auth.uid()) with check (user_id = auth.uid());

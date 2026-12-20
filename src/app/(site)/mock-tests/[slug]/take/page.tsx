@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import MockRunner from '@/components/mock/MockRunner';
-import { getMockTest, getQuestions } from '@/lib/content';
+import { demoTestQuestions, getMockTest } from '@/lib/content';
 import { isSupabaseConfigured } from '@/lib/supabase/env';
 
 export const dynamic = 'force-dynamic';
@@ -14,7 +14,8 @@ export default async function TakeTest({ params }: { params: Promise<{ slug: str
   const demo = isSupabaseConfigured() ? undefined : {
     duration: t.duration_minutes,
     negative: t.negative_mark,
-    questions: (await getQuestions()).filter((q) => q.type === 'MCQ').map((q) => ({ id: q.id, question: q.question, options: q.options, marks: q.marks, correct_index: q.correct_index, solution: q.solution })),
+    sections: t.sections ?? [],
+    questions: demoTestQuestions(t.slug).map((q) => ({ id: q.id, type: q.type, section: q.section, question: q.question, options: q.type === 'MCQ' ? q.options : [], marks: q.marks, correct_index: q.correct_index, solution: q.solution })),
   };
   return (
     <section className="container-x py-6 sm:py-8">

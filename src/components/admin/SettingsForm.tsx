@@ -11,6 +11,7 @@ const GROUPS: { title: string; fields: { key: keyof SiteSettings; label: string;
   { title: 'Home page', fields: [
     { key: 'site_name', label: 'Website name' },
     { key: 'tagline', label: 'Tagline (under the logo)' },
+    { key: 'motto', label: 'Motto', hint: 'A short line shown above the headline and in the footer, e.g. “Physics for All”.' },
     { key: 'hero_title', label: 'Big headline' },
     { key: 'hero_subtitle', label: 'Text under the headline', area: true },
     { key: 'announcement', label: 'Announcement bar (optional)', hint: 'e.g. “New batch starts Baisakh 15 — call to join”. Leave empty to hide.' },
@@ -29,6 +30,9 @@ const GROUPS: { title: string; fields: { key: keyof SiteSettings; label: string;
     { key: 'location', label: 'Location' },
     { key: 'facebook', label: 'Facebook page link' },
     { key: 'youtube', label: 'YouTube channel link' },
+  ] },
+  { title: 'Booking', fields: [
+    { key: 'booking_times', label: 'Times students can pick for a one-to-one session', area: true, hint: 'One line per part of the day, e.g. “Morning: 7:30 AM, 8:30 AM” then “Evening: 4:00 PM, 6:00 PM”.' },
   ] },
   { title: 'Payment details (shown when students book a class)', fields: [
     { key: 'payment_qr_url', label: 'Payment QR code image', image: true, hint: 'Your eSewa / Khalti / bank QR code.' },

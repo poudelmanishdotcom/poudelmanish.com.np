@@ -33,7 +33,13 @@
       "pdf_url": null,
       "status": "published",
       "sort_order": 1,
-      "updated_at": "2026-11-23T00:00:00.000Z"
+      "updated_at": "2026-11-23T00:00:00.000Z",
+      "course": "neb-12",
+      "topics": [
+        "Electrons",
+        "Photons",
+        "Quantum physics"
+      ]
     },
     {
       "slug": "bohr-atom-and-spectral-series",
@@ -68,7 +74,12 @@
       "pdf_url": null,
       "status": "published",
       "sort_order": 2,
-      "updated_at": "2026-11-23T00:00:00.000Z"
+      "updated_at": "2026-11-23T00:00:00.000Z",
+      "course": "neb-12",
+      "topics": [
+        "Quantization of energy",
+        "Atomic physics"
+      ]
     },
     {
       "slug": "x-rays-and-braggs-law",
@@ -98,7 +109,11 @@
       "pdf_url": null,
       "status": "published",
       "sort_order": 3,
-      "updated_at": "2026-11-23T00:00:00.000Z"
+      "updated_at": "2026-11-23T00:00:00.000Z",
+      "course": "neb-12",
+      "topics": [
+        "Photons"
+      ]
     },
     {
       "slug": "nuclear-physics-and-radioactivity",
@@ -128,7 +143,12 @@
       "pdf_url": null,
       "status": "published",
       "sort_order": 4,
-      "updated_at": "2026-11-23T00:00:00.000Z"
+      "updated_at": "2026-11-23T00:00:00.000Z",
+      "course": "neb-12",
+      "topics": [
+        "Radioactivity and nuclear reaction",
+        "Nuclear physics"
+      ]
     },
     {
       "slug": "semiconductors-and-rectifiers",
@@ -158,7 +178,12 @@
       "pdf_url": null,
       "status": "published",
       "sort_order": 5,
-      "updated_at": "2026-11-23T00:00:00.000Z"
+      "updated_at": "2026-11-23T00:00:00.000Z",
+      "course": "neb-12",
+      "topics": [
+        "Semiconductor devices",
+        "Semiconductors"
+      ]
     },
     {
       "slug": "wave-optics-interference",
@@ -183,7 +208,13 @@
       "pdf_url": null,
       "status": "published",
       "sort_order": 6,
-      "updated_at": "2026-11-23T00:00:00.000Z"
+      "updated_at": "2026-11-23T00:00:00.000Z",
+      "course": "neb-12",
+      "topics": [
+        "Interference",
+        "Physical optics",
+        "Superposition"
+      ]
     },
     {
       "slug": "thermodynamics-carnot-engine",
@@ -208,7 +239,361 @@
       "pdf_url": null,
       "status": "published",
       "sort_order": 7,
-      "updated_at": "2026-11-23T00:00:00.000Z"
+      "updated_at": "2026-11-23T00:00:00.000Z",
+      "course": "neb-12",
+      "topics": [
+        "Second law of thermodynamics",
+        "Thermodynamics"
+      ]
+    },
+    {
+      "slug": "vectors",
+      "title": "Vectors",
+      "nepali_title": "",
+      "grade": 11,
+      "unit": "Mechanics",
+      "summary": "A vector has size and direction. A scalar has only size.",
+      "body": "- A vector has size and direction. A scalar has only size.\n- Split a vector into two parts at right angles, work with each part, then combine them.\n\n## Key formulas\n\n**Horizontal part**\n\n$$F_x = F\\cos\\theta$$\n\n**Vertical part**\n\n$$F_y = F\\sin\\theta$$\n\n**Resultant of two vectors**\n\n$$R^2 = A^2 + B^2 + 2AB\\cos\\theta$$\n\n> **Try it yourself:** open the [vectors experiment in the V-Lab](/lab/slope) and change the values.",
+      "formulas": [
+        {
+          "name": "Horizontal part",
+          "latex": "F_x = F\\cos\\theta"
+        },
+        {
+          "name": "Vertical part",
+          "latex": "F_y = F\\sin\\theta"
+        },
+        {
+          "name": "Resultant of two vectors",
+          "latex": "R^2 = A^2 + B^2 + 2AB\\cos\\theta"
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 100,
+      "course": "neb-11",
+      "topics": [
+        "Vectors",
+        "Scalars and vectors"
+      ],
+      "lab": "slope"
+    },
+    {
+      "slug": "kinematics-and-projectiles",
+      "title": "Kinematics and projectiles",
+      "nepali_title": "",
+      "grade": 11,
+      "unit": "Mechanics",
+      "summary": "A projectile moves under gravity alone. Its horizontal velocity stays constant.",
+      "body": "- A projectile moves under gravity alone. Its horizontal velocity stays constant.\n- Its vertical velocity changes by $g$ every second. Treat the two directions separately.\n- The area under a velocity-time graph is the displacement.\n\n## Key formulas\n\n**Time of flight**\n\n$$T = \\dfrac{2u\\sin\\theta}{g}$$\n\n**Greatest height**\n\n$$H = \\dfrac{u^2\\sin^2\\theta}{2g}$$\n\n**Range**\n\n$$R = \\dfrac{u^2\\sin 2\\theta}{g}$$\n\n> **Try it yourself:** open the [kinematics and projectiles experiment in the V-Lab](/lab/projectile) and change the values.",
+      "formulas": [
+        {
+          "name": "Time of flight",
+          "latex": "T = \\dfrac{2u\\sin\\theta}{g}"
+        },
+        {
+          "name": "Greatest height",
+          "latex": "H = \\dfrac{u^2\\sin^2\\theta}{2g}"
+        },
+        {
+          "name": "Range",
+          "latex": "R = \\dfrac{u^2\\sin 2\\theta}{g}"
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 101,
+      "course": "neb-11",
+      "topics": [
+        "Kinematics"
+      ],
+      "lab": "projectile"
+    },
+    {
+      "slug": "dynamics",
+      "title": "Dynamics",
+      "nepali_title": "",
+      "grade": 11,
+      "unit": "Mechanics",
+      "summary": "Force is the rate of change of momentum.",
+      "body": "- Force is the rate of change of momentum.\n- When no outside force acts, total momentum stays the same.\n\n## Key formulas\n\n**Newton’s second law**\n\n$$F = ma$$\n\n**Conservation of momentum**\n\n$$m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$$\n\n> **Try it yourself:** open the [dynamics experiment in the V-Lab](/lab/slope) and change the values.",
+      "formulas": [
+        {
+          "name": "Newton’s second law",
+          "latex": "F = ma"
+        },
+        {
+          "name": "Conservation of momentum",
+          "latex": "m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2"
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 102,
+      "course": "neb-11",
+      "topics": [
+        "Dynamics",
+        "Newton’s laws of motion"
+      ],
+      "lab": "slope"
+    },
+    {
+      "slug": "work-energy-and-power",
+      "title": "Work, energy and power",
+      "nepali_title": "",
+      "grade": 11,
+      "unit": "Mechanics",
+      "summary": "Work done by the net force equals the change in kinetic energy.",
+      "body": "- Work done by the net force equals the change in kinetic energy.\n- Power is the rate of doing work.\n\n## Key formulas\n\n**Work**\n\n$$W = Fs\\cos\\theta$$\n\n**Kinetic energy**\n\n$$KE = \\tfrac12 mv^2$$\n\n**Power**\n\n$$P = \\dfrac{W}{t}$$\n",
+      "formulas": [
+        {
+          "name": "Work",
+          "latex": "W = Fs\\cos\\theta"
+        },
+        {
+          "name": "Kinetic energy",
+          "latex": "KE = \\tfrac12 mv^2"
+        },
+        {
+          "name": "Power",
+          "latex": "P = \\dfrac{W}{t}"
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 103,
+      "course": "neb-11",
+      "topics": [
+        "Work, energy and power"
+      ],
+      "lab": ""
+    },
+    {
+      "slug": "circular-motion",
+      "title": "Circular motion",
+      "nepali_title": "",
+      "grade": 11,
+      "unit": "Mechanics",
+      "summary": "Velocity keeps changing direction, so the body accelerates even at constant speed.",
+      "body": "- Velocity keeps changing direction, so the body accelerates even at constant speed.\n- The acceleration points towards the centre.\n\n## Key formulas\n\n**Linear and angular speed**\n\n$$v = \\omega r$$\n\n**Centripetal acceleration**\n\n$$a = \\dfrac{v^2}{r}$$\n\n**Centripetal force**\n\n$$F = \\dfrac{mv^2}{r}$$\n",
+      "formulas": [
+        {
+          "name": "Linear and angular speed",
+          "latex": "v = \\omega r"
+        },
+        {
+          "name": "Centripetal acceleration",
+          "latex": "a = \\dfrac{v^2}{r}"
+        },
+        {
+          "name": "Centripetal force",
+          "latex": "F = \\dfrac{mv^2}{r}"
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 104,
+      "course": "neb-11",
+      "topics": [
+        "Circular motion",
+        "Uniform circular motion",
+        "Motion in a circle"
+      ],
+      "lab": ""
+    },
+    {
+      "slug": "simple-harmonic-motion",
+      "title": "Simple harmonic motion",
+      "nepali_title": "",
+      "grade": 12,
+      "unit": "Mechanics",
+      "summary": "In simple harmonic motion the acceleration is proportional to displacement and points to the middle.",
+      "body": "- In simple harmonic motion the acceleration is proportional to displacement and points to the middle.\n- A simple pendulum’s period depends on its length and on $g$, for small swings.\n\n## Key formulas\n\n**Condition for SHM**\n\n$$a = -\\omega^2 x$$\n\n**Simple pendulum**\n\n$$T = 2\\pi\\sqrt{\\dfrac{l}{g}}$$\n\n> **Try it yourself:** open the [simple harmonic motion experiment in the V-Lab](/lab/pendulum) and change the values.",
+      "formulas": [
+        {
+          "name": "Condition for SHM",
+          "latex": "a = -\\omega^2 x"
+        },
+        {
+          "name": "Simple pendulum",
+          "latex": "T = 2\\pi\\sqrt{\\dfrac{l}{g}}"
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 105,
+      "course": "neb-12",
+      "topics": [
+        "Periodic motion",
+        "Simple harmonic motion",
+        "Oscillations"
+      ],
+      "lab": "pendulum"
+    },
+    {
+      "slug": "first-law-of-thermodynamics",
+      "title": "First law of thermodynamics",
+      "nepali_title": "",
+      "grade": 12,
+      "unit": "Heat & Thermodynamics",
+      "summary": "Heat given to a gas raises its internal energy, does work, or both.",
+      "body": "- Heat given to a gas raises its internal energy, does work, or both.\n- The first law is conservation of energy.\n\n## Key formulas\n\n**First law**\n\n$$\\Delta Q = \\Delta U + \\Delta W$$\n\n**Work done by a gas**\n\n$$\\Delta W = P\\,\\Delta V$$\n",
+      "formulas": [
+        {
+          "name": "First law",
+          "latex": "\\Delta Q = \\Delta U + \\Delta W"
+        },
+        {
+          "name": "Work done by a gas",
+          "latex": "\\Delta W = P\\,\\Delta V"
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 106,
+      "course": "neb-12",
+      "topics": [
+        "First law of thermodynamics",
+        "Thermodynamics"
+      ],
+      "lab": ""
+    },
+    {
+      "slug": "transfer-of-heat",
+      "title": "Transfer of heat",
+      "nepali_title": "",
+      "grade": 11,
+      "unit": "Heat & Thermodynamics",
+      "summary": "Heat moves by conduction, convection and radiation.",
+      "body": "- Heat moves by conduction, convection and radiation.\n- Conduction is faster through a thin, wide slab with a large temperature difference.\n\n## Key formulas\n\n**Rate of conduction**\n\n$$\\dfrac{Q}{t} = \\dfrac{kA(\\theta_1 - \\theta_2)}{x}$$\n",
+      "formulas": [
+        {
+          "name": "Rate of conduction",
+          "latex": "\\dfrac{Q}{t} = \\dfrac{kA(\\theta_1 - \\theta_2)}{x}"
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 107,
+      "course": "neb-11",
+      "topics": [
+        "Rate of heat flow",
+        "Transfer of heat"
+      ],
+      "lab": ""
+    },
+    {
+      "slug": "wave-motion",
+      "title": "Wave motion",
+      "nepali_title": "",
+      "grade": 12,
+      "unit": "Wave & Optics",
+      "summary": "A wave carries energy without carrying matter along with it.",
+      "body": "- A wave carries energy without carrying matter along with it.\n- When two waves meet, their displacements add.\n\n## Key formulas\n\n**Wave speed**\n\n$$v = f\\lambda$$\n\n**Progressive wave**\n\n$$y = A\\sin(\\omega t - kx)$$\n\n> **Try it yourself:** open the [wave motion experiment in the V-Lab](/lab/waves) and change the values.",
+      "formulas": [
+        {
+          "name": "Wave speed",
+          "latex": "v = f\\lambda"
+        },
+        {
+          "name": "Progressive wave",
+          "latex": "y = A\\sin(\\omega t - kx)"
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 108,
+      "course": "neb-12",
+      "topics": [
+        "Wave motion",
+        "Mechanical waves",
+        "Waves",
+        "Superposition",
+        "Waves in pipes and strings",
+        "Sound waves"
+      ],
+      "lab": "waves"
+    },
+    {
+      "slug": "dc-circuits",
+      "title": "DC circuits",
+      "nepali_title": "",
+      "grade": 11,
+      "unit": "Electricity & Magnetism",
+      "summary": "Current is the rate of flow of charge.",
+      "body": "- Current is the rate of flow of charge.\n- Resistors in series add up. Resistors in parallel give a smaller total.\n\n## Key formulas\n\n**Ohm’s law**\n\n$$V = IR$$\n\n**Resistors in parallel**\n\n$$\\dfrac{1}{R} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2}$$\n\n**Electric power**\n\n$$P = VI$$\n\n> **Try it yourself:** open the [dc circuits experiment in the V-Lab](/lab/ohm) and change the values.",
+      "formulas": [
+        {
+          "name": "Ohm’s law",
+          "latex": "V = IR"
+        },
+        {
+          "name": "Resistors in parallel",
+          "latex": "\\dfrac{1}{R} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2}"
+        },
+        {
+          "name": "Electric power",
+          "latex": "P = VI"
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 109,
+      "course": "neb-11",
+      "topics": [
+        "DC circuits",
+        "Electrical circuits",
+        "Current electricity",
+        "Electricity"
+      ],
+      "lab": "ohm"
+    },
+    {
+      "slug": "lenses",
+      "title": "Lenses",
+      "nepali_title": "",
+      "grade": 11,
+      "unit": "Wave & Optics",
+      "summary": "A convex lens can form real or virtual images. It depends on where the object is.",
+      "body": "- A convex lens can form real or virtual images. It depends on where the object is.\n- A concave lens always gives a virtual, smaller, upright image of a real object.\n\n## Key formulas\n\n**Lens formula**\n\n$$\\dfrac{1}{f} = \\dfrac{1}{u} + \\dfrac{1}{v}$$\n\n**Power of a lens**\n\n$$P = \\dfrac{1}{f}$$\n\n> **Try it yourself:** open the [lenses experiment in the V-Lab](/lab/lens) and change the values.",
+      "formulas": [
+        {
+          "name": "Lens formula",
+          "latex": "\\dfrac{1}{f} = \\dfrac{1}{u} + \\dfrac{1}{v}"
+        },
+        {
+          "name": "Power of a lens",
+          "latex": "P = \\dfrac{1}{f}"
+        }
+      ],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 110,
+      "course": "neb-11",
+      "topics": [
+        "Lenses",
+        "Refraction through prisms and lenses"
+      ],
+      "lab": "lens"
+    },
+    {
+      "slug": "semiconductors-and-the-p-n-junction",
+      "title": "Semiconductors and the p-n junction",
+      "nepali_title": "",
+      "grade": 12,
+      "unit": "Modern Physics",
+      "summary": "Doping adds extra electrons (n-type) or holes (p-type).",
+      "body": "- Doping adds extra electrons (n-type) or holes (p-type).\n- A p-n junction lets current pass easily in one direction only.\n\n> **Try it yourself:** open the [semiconductors and the p-n junction experiment in the V-Lab](/lab/diode) and change the values.",
+      "formulas": [],
+      "pdf_url": null,
+      "status": "published",
+      "sort_order": 111,
+      "course": "neb-12",
+      "topics": [
+        "Semiconductors",
+        "Semiconductor devices"
+      ],
+      "lab": "diode"
     }
   ],
   "questions": [
@@ -230,7 +615,8 @@
       "status": "published",
       "sort_order": 1,
       "grade": 12,
-      "in_practice": true
+      "in_practice": true,
+      "course": "neb-12"
     },
     {
       "id": 2,
@@ -250,7 +636,8 @@
       "status": "published",
       "sort_order": 2,
       "grade": 12,
-      "in_practice": true
+      "in_practice": true,
+      "course": "neb-12"
     },
     {
       "id": 3,
@@ -270,7 +657,8 @@
       "status": "published",
       "sort_order": 3,
       "grade": 12,
-      "in_practice": true
+      "in_practice": true,
+      "course": "neb-12"
     },
     {
       "id": 4,
@@ -290,7 +678,8 @@
       "status": "published",
       "sort_order": 4,
       "grade": 12,
-      "in_practice": true
+      "in_practice": true,
+      "course": "neb-12"
     },
     {
       "id": 5,
@@ -310,7 +699,8 @@
       "status": "published",
       "sort_order": 5,
       "grade": 12,
-      "in_practice": true
+      "in_practice": true,
+      "course": "neb-12"
     },
     {
       "id": 6,
@@ -330,7 +720,8 @@
       "status": "published",
       "sort_order": 6,
       "grade": 12,
-      "in_practice": true
+      "in_practice": true,
+      "course": "neb-12"
     },
     {
       "id": 7,
@@ -345,7 +736,8 @@
       "status": "published",
       "sort_order": 7,
       "grade": 12,
-      "in_practice": true
+      "in_practice": true,
+      "course": "neb-12"
     },
     {
       "id": 8,
@@ -360,7 +752,8 @@
       "status": "published",
       "sort_order": 8,
       "grade": 12,
-      "in_practice": true
+      "in_practice": true,
+      "course": "neb-12"
     },
     {
       "id": 9,
@@ -375,7 +768,8 @@
       "status": "published",
       "sort_order": 9,
       "grade": 12,
-      "in_practice": true
+      "in_practice": true,
+      "course": "neb-12"
     },
     {
       "id": 10,
@@ -390,7 +784,8 @@
       "status": "published",
       "sort_order": 10,
       "grade": 12,
-      "in_practice": true
+      "in_practice": true,
+      "course": "neb-12"
     },
     {
       "id": 11,
@@ -405,7 +800,8 @@
       "status": "published",
       "sort_order": 11,
       "grade": 12,
-      "in_practice": true
+      "in_practice": true,
+      "course": "neb-12"
     },
     {
       "id": 12,
@@ -420,7 +816,8 @@
       "status": "published",
       "sort_order": 12,
       "grade": 12,
-      "in_practice": true
+      "in_practice": true,
+      "course": "neb-12"
     },
     {
       "id": 13,
@@ -435,7 +832,8 @@
       "status": "published",
       "sort_order": 13,
       "grade": 12,
-      "in_practice": true
+      "in_practice": true,
+      "course": "neb-12"
     },
     {
       "id": 14,
@@ -450,7 +848,2558 @@
       "status": "published",
       "sort_order": 14,
       "grade": 12,
-      "in_practice": true
+      "in_practice": true,
+      "course": "neb-12"
+    },
+    {
+      "id": 1014,
+      "seed_key": "topic:vectors:0",
+      "note_slug": "vectors",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "Forces of 3 N and 4 N act at right angles. Their resultant is:",
+      "options": [
+        "1 N",
+        "5 N",
+        "7 N",
+        "12 N"
+      ],
+      "correct_index": 1,
+      "solution": "At right angles, $R^2 = 3^2 + 4^2 = 25$, so $R = 5$ N.",
+      "status": "published",
+      "sort_order": 100,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1015,
+      "seed_key": "topic:vectors:1",
+      "note_slug": "vectors",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "A 50 N force acts at 37° above the horizontal. Its horizontal part is about:",
+      "options": [
+        "30 N",
+        "37 N",
+        "40 N",
+        "50 N"
+      ],
+      "correct_index": 2,
+      "solution": "$50 \\times \\cos 37° = 39.9$ N, which is about 40 N.",
+      "status": "published",
+      "sort_order": 101,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1016,
+      "seed_key": "topic:vectors:2",
+      "note_slug": "vectors",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "Two equal vectors have a resultant the same size as each of them. The angle between them is:",
+      "options": [
+        "60°",
+        "90°",
+        "120°",
+        "180°"
+      ],
+      "correct_index": 2,
+      "solution": "Put $R = A = B$ in $R^2 = A^2 + B^2 + 2AB\\cos\\theta$. Then $\\cos\\theta = -\\tfrac12$ and $\\theta = 120°$.",
+      "status": "published",
+      "sort_order": 102,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1017,
+      "seed_key": "topic:kinematics:0",
+      "note_slug": "kinematics-and-projectiles",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "Two balls are kicked at the same speed, one at 30° and one at 60°. Which lands further away?",
+      "options": [
+        "The ball at 60°",
+        "The ball at 30°",
+        "Both land at the same distance",
+        "It depends on their masses"
+      ],
+      "correct_index": 2,
+      "solution": "Range depends on $\\sin 2\\theta$. Twice 30° is 60° and twice 60° is 120°, and both have the same sine.",
+      "status": "published",
+      "sort_order": 100,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1018,
+      "seed_key": "topic:kinematics:1",
+      "note_slug": "kinematics-and-projectiles",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "At the highest point of its path, a projectile’s velocity is:",
+      "options": [
+        "Zero",
+        "Horizontal only",
+        "Vertical only",
+        "Equal to its launch velocity"
+      ],
+      "correct_index": 1,
+      "solution": "Only the vertical part is zero at the top. The horizontal part never changes.",
+      "status": "published",
+      "sort_order": 101,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1019,
+      "seed_key": "topic:kinematics:2",
+      "note_slug": "kinematics-and-projectiles",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "A car speeds up steadily from rest to 12 m/s in 4 s, then keeps that speed for 4 s. How far does it go?",
+      "options": [
+        "48 m",
+        "72 m",
+        "84 m",
+        "96 m"
+      ],
+      "correct_index": 1,
+      "solution": "Area under the graph: $\\tfrac12 \\times 4 \\times 12 + 4 \\times 12 = 24 + 48 = 72$ m.",
+      "status": "published",
+      "sort_order": 102,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1020,
+      "seed_key": "topic:dynamics:0",
+      "note_slug": "dynamics",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "A net force of 10 N acts on a 2 kg body. Its acceleration is:",
+      "options": [
+        "0.2 m/s²",
+        "5 m/s²",
+        "12 m/s²",
+        "20 m/s²"
+      ],
+      "correct_index": 1,
+      "solution": "$a = F/m = 10/2 = 5$ m/s².",
+      "status": "published",
+      "sort_order": 100,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1021,
+      "seed_key": "topic:dynamics:1",
+      "note_slug": "dynamics",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "The two forces in Newton’s third law act on:",
+      "options": [
+        "The same body",
+        "Different bodies",
+        "Only bodies at rest",
+        "Only moving bodies"
+      ],
+      "correct_index": 1,
+      "solution": "They act on two different bodies, so they never cancel each other.",
+      "status": "published",
+      "sort_order": 101,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1022,
+      "seed_key": "topic:dynamics:2",
+      "note_slug": "dynamics",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "A 20 g bullet at 400 m/s stops inside a 1.98 kg block at rest. Their common velocity is:",
+      "options": [
+        "2 m/s",
+        "4 m/s",
+        "8 m/s",
+        "40 m/s"
+      ],
+      "correct_index": 1,
+      "solution": "$0.02 \\times 400 = 2 \\times v$, so $v = 4$ m/s.",
+      "status": "published",
+      "sort_order": 102,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1023,
+      "seed_key": "topic:work:0",
+      "note_slug": "work-energy-and-power",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "A body’s speed doubles. Its kinetic energy becomes:",
+      "options": [
+        "The same",
+        "Twice as large",
+        "Four times as large",
+        "Eight times as large"
+      ],
+      "correct_index": 2,
+      "solution": "Kinetic energy depends on $v^2$, and $2^2 = 4$.",
+      "status": "published",
+      "sort_order": 100,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1024,
+      "seed_key": "topic:work:1",
+      "note_slug": "work-energy-and-power",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "A 60 kg student climbs 3 m of stairs in 6 s. Take g = 10 m/s². The useful power is:",
+      "options": [
+        "30 W",
+        "180 W",
+        "300 W",
+        "1800 W"
+      ],
+      "correct_index": 2,
+      "solution": "$P = mgh/t = 60 \\times 10 \\times 3 / 6 = 300$ W.",
+      "status": "published",
+      "sort_order": 101,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1025,
+      "seed_key": "topic:work:2",
+      "note_slug": "work-energy-and-power",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "The work done by the centripetal force in uniform circular motion is:",
+      "options": [
+        "Positive",
+        "Negative",
+        "Zero",
+        "Equal to the kinetic energy"
+      ],
+      "correct_index": 2,
+      "solution": "The force is always at right angles to the motion, so it does no work.",
+      "status": "published",
+      "sort_order": 102,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1026,
+      "seed_key": "topic:circular:0",
+      "note_slug": "circular-motion",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "The speed of a body moving in a circle doubles. The centripetal force becomes:",
+      "options": [
+        "Half",
+        "The same",
+        "Twice as large",
+        "Four times as large"
+      ],
+      "correct_index": 3,
+      "solution": "$F = mv^2/r$, so doubling $v$ makes $F$ four times as large.",
+      "status": "published",
+      "sort_order": 100,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1027,
+      "seed_key": "topic:circular:1",
+      "note_slug": "circular-motion",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "In uniform circular motion the acceleration points:",
+      "options": [
+        "Along the motion",
+        "Towards the centre",
+        "Away from the centre",
+        "Nowhere, it is zero"
+      ],
+      "correct_index": 1,
+      "solution": "Only the direction of velocity changes, and that change is towards the centre.",
+      "status": "published",
+      "sort_order": 101,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1028,
+      "seed_key": "topic:circular:2",
+      "note_slug": "circular-motion",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "A wheel turns once every 2 s. Its angular velocity is:",
+      "options": [
+        "π/2 rad/s",
+        "π rad/s",
+        "2π rad/s",
+        "4π rad/s"
+      ],
+      "correct_index": 1,
+      "solution": "$\\omega = 2\\pi/T = 2\\pi/2 = \\pi$ rad/s.",
+      "status": "published",
+      "sort_order": 102,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1029,
+      "seed_key": "topic:shm:0",
+      "note_slug": "simple-harmonic-motion",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "A pendulum is made four times as long. Its period becomes:",
+      "options": [
+        "Half",
+        "The same",
+        "Twice as long",
+        "Four times as long"
+      ],
+      "correct_index": 2,
+      "solution": "$T$ depends on the square root of length, and $\\sqrt4 = 2$.",
+      "status": "published",
+      "sort_order": 100,
+      "grade": 12,
+      "in_practice": true,
+      "course": "neb-12"
+    },
+    {
+      "id": 1030,
+      "seed_key": "topic:shm:1",
+      "note_slug": "simple-harmonic-motion",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "At the middle of simple harmonic motion:",
+      "options": [
+        "Speed and acceleration are both greatest",
+        "Speed is greatest and acceleration is zero",
+        "Speed is zero and acceleration is greatest",
+        "Both are zero"
+      ],
+      "correct_index": 1,
+      "solution": "Displacement is zero there, so acceleration is zero and the body is moving fastest.",
+      "status": "published",
+      "sort_order": 101,
+      "grade": 12,
+      "in_practice": true,
+      "course": "neb-12"
+    },
+    {
+      "id": 1031,
+      "seed_key": "topic:shm:2",
+      "note_slug": "simple-harmonic-motion",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "The mass of a pendulum bob is doubled. Its period:",
+      "options": [
+        "Halves",
+        "Stays the same",
+        "Doubles",
+        "Becomes four times as long"
+      ],
+      "correct_index": 1,
+      "solution": "Mass does not appear in $T = 2\\pi\\sqrt{l/g}$.",
+      "status": "published",
+      "sort_order": 102,
+      "grade": 12,
+      "in_practice": true,
+      "course": "neb-12"
+    },
+    {
+      "id": 1032,
+      "seed_key": "topic:thermo:0",
+      "note_slug": "first-law-of-thermodynamics",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "A gas takes in 500 J of heat and does 200 J of work. Its internal energy changes by:",
+      "options": [
+        "−300 J",
+        "+200 J",
+        "+300 J",
+        "+700 J"
+      ],
+      "correct_index": 2,
+      "solution": "$\\Delta U = \\Delta Q - \\Delta W = 500 - 200 = 300$ J.",
+      "status": "published",
+      "sort_order": 100,
+      "grade": 12,
+      "in_practice": true,
+      "course": "neb-12"
+    },
+    {
+      "id": 1033,
+      "seed_key": "topic:thermo:1",
+      "note_slug": "first-law-of-thermodynamics",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "In an adiabatic process:",
+      "options": [
+        "Temperature stays constant",
+        "Pressure stays constant",
+        "No heat enters or leaves",
+        "No work is done"
+      ],
+      "correct_index": 2,
+      "solution": "Adiabatic means no heat is exchanged with the surroundings.",
+      "status": "published",
+      "sort_order": 101,
+      "grade": 12,
+      "in_practice": true,
+      "course": "neb-12"
+    },
+    {
+      "id": 1034,
+      "seed_key": "topic:thermo:2",
+      "note_slug": "first-law-of-thermodynamics",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "An ideal gas expands at constant temperature. Its internal energy:",
+      "options": [
+        "Rises",
+        "Falls",
+        "Stays the same",
+        "Becomes zero"
+      ],
+      "correct_index": 2,
+      "solution": "For an ideal gas, internal energy depends only on temperature.",
+      "status": "published",
+      "sort_order": 102,
+      "grade": 12,
+      "in_practice": true,
+      "course": "neb-12"
+    },
+    {
+      "id": 1035,
+      "seed_key": "topic:heat:0",
+      "note_slug": "transfer-of-heat",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "The thickness of a wall is doubled. The rate of heat flow through it becomes:",
+      "options": [
+        "A quarter",
+        "Half",
+        "Twice",
+        "Four times"
+      ],
+      "correct_index": 1,
+      "solution": "The rate is inversely proportional to thickness.",
+      "status": "published",
+      "sort_order": 100,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1036,
+      "seed_key": "topic:heat:1",
+      "note_slug": "transfer-of-heat",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "Heat from the Sun reaches the Earth by:",
+      "options": [
+        "Conduction",
+        "Convection",
+        "Radiation",
+        "All three"
+      ],
+      "correct_index": 2,
+      "solution": "Only radiation can cross empty space.",
+      "status": "published",
+      "sort_order": 101,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1037,
+      "seed_key": "topic:heat:2",
+      "note_slug": "transfer-of-heat",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "Metals conduct heat well mainly because of their:",
+      "options": [
+        "High density",
+        "Free electrons",
+        "Shiny surface",
+        "High melting point"
+      ],
+      "correct_index": 1,
+      "solution": "Free electrons carry energy quickly through the metal.",
+      "status": "published",
+      "sort_order": 102,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1038,
+      "seed_key": "topic:waves:0",
+      "note_slug": "wave-motion",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "Sound travels at 340 m/s. The wavelength of a 170 Hz note is:",
+      "options": [
+        "0.5 m",
+        "2 m",
+        "170 m",
+        "510 m"
+      ],
+      "correct_index": 1,
+      "solution": "$\\lambda = v/f = 340/170 = 2$ m.",
+      "status": "published",
+      "sort_order": 100,
+      "grade": 12,
+      "in_practice": true,
+      "course": "neb-12"
+    },
+    {
+      "id": 1039,
+      "seed_key": "topic:waves:1",
+      "note_slug": "wave-motion",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "Sound waves in air are:",
+      "options": [
+        "Transverse",
+        "Longitudinal",
+        "Electromagnetic",
+        "Stationary"
+      ],
+      "correct_index": 1,
+      "solution": "Air moves back and forth along the direction the sound travels.",
+      "status": "published",
+      "sort_order": 101,
+      "grade": 12,
+      "in_practice": true,
+      "course": "neb-12"
+    },
+    {
+      "id": 1040,
+      "seed_key": "topic:waves:2",
+      "note_slug": "wave-motion",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "In a stationary wave, the distance from a node to the next antinode is:",
+      "options": [
+        "λ/4",
+        "λ/2",
+        "λ",
+        "2λ"
+      ],
+      "correct_index": 0,
+      "solution": "Nodes are $\\lambda/2$ apart, and the antinode is halfway between them.",
+      "status": "published",
+      "sort_order": 102,
+      "grade": 12,
+      "in_practice": true,
+      "course": "neb-12"
+    },
+    {
+      "id": 1041,
+      "seed_key": "topic:circuits:0",
+      "note_slug": "dc-circuits",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "Two 6 Ω resistors are joined in parallel. Their total resistance is:",
+      "options": [
+        "3 Ω",
+        "6 Ω",
+        "12 Ω",
+        "36 Ω"
+      ],
+      "correct_index": 0,
+      "solution": "Two equal resistors in parallel give half of one of them.",
+      "status": "published",
+      "sort_order": 100,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1042,
+      "seed_key": "topic:circuits:1",
+      "note_slug": "dc-circuits",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "A 12 V battery is connected across a 4 Ω resistor. The current is:",
+      "options": [
+        "0.33 A",
+        "3 A",
+        "8 A",
+        "48 A"
+      ],
+      "correct_index": 1,
+      "solution": "$I = V/R = 12/4 = 3$ A.",
+      "status": "published",
+      "sort_order": 101,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1043,
+      "seed_key": "topic:circuits:2",
+      "note_slug": "dc-circuits",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "Kirchhoff’s junction rule follows from conservation of:",
+      "options": [
+        "Energy",
+        "Charge",
+        "Momentum",
+        "Mass"
+      ],
+      "correct_index": 1,
+      "solution": "The charge arriving at a junction each second must also leave it.",
+      "status": "published",
+      "sort_order": 102,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1044,
+      "seed_key": "topic:lenses:0",
+      "note_slug": "lenses",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "A convex lens has a focal length of 20 cm. Its power is:",
+      "options": [
+        "+0.05 D",
+        "+0.2 D",
+        "+5 D",
+        "+20 D"
+      ],
+      "correct_index": 2,
+      "solution": "$P = 1/0.20\\text{ m} = +5$ D.",
+      "status": "published",
+      "sort_order": 100,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1045,
+      "seed_key": "topic:lenses:1",
+      "note_slug": "lenses",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "An object is at twice the focal length of a convex lens. The image is:",
+      "options": [
+        "Real and the same size",
+        "Virtual and larger",
+        "Real and larger",
+        "Virtual and smaller"
+      ],
+      "correct_index": 0,
+      "solution": "It forms at $2f$ on the other side: real, inverted and the same size.",
+      "status": "published",
+      "sort_order": 101,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1046,
+      "seed_key": "topic:lenses:2",
+      "note_slug": "lenses",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "A concave lens forms an image of a real object that is always:",
+      "options": [
+        "Real and inverted",
+        "Virtual and smaller",
+        "Virtual and larger",
+        "Real and smaller"
+      ],
+      "correct_index": 1,
+      "solution": "The rays spread out, so the image is virtual, upright and smaller.",
+      "status": "published",
+      "sort_order": 102,
+      "grade": 11,
+      "in_practice": true,
+      "course": "neb-11"
+    },
+    {
+      "id": 1047,
+      "seed_key": "topic:semiconductors:0",
+      "note_slug": "semiconductors-and-the-p-n-junction",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "The majority carriers in an n-type semiconductor are:",
+      "options": [
+        "Holes",
+        "Electrons",
+        "Protons",
+        "Positive ions"
+      ],
+      "correct_index": 1,
+      "solution": "Donor atoms give extra electrons.",
+      "status": "published",
+      "sort_order": 100,
+      "grade": 12,
+      "in_practice": true,
+      "course": "neb-12"
+    },
+    {
+      "id": 1048,
+      "seed_key": "topic:semiconductors:1",
+      "note_slug": "semiconductors-and-the-p-n-junction",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "When a p-n junction is forward biased, its depletion layer:",
+      "options": [
+        "Gets narrower",
+        "Gets wider",
+        "Stays the same",
+        "Moves to the n side"
+      ],
+      "correct_index": 0,
+      "solution": "The battery pushes carriers towards the junction, which narrows the layer.",
+      "status": "published",
+      "sort_order": 101,
+      "grade": 12,
+      "in_practice": true,
+      "course": "neb-12"
+    },
+    {
+      "id": 1049,
+      "seed_key": "topic:semiconductors:2",
+      "note_slug": "semiconductors-and-the-p-n-junction",
+      "type": "MCQ",
+      "marks": 1,
+      "title": "",
+      "question": "When a pure semiconductor is heated, its resistance:",
+      "options": [
+        "Rises",
+        "Falls",
+        "Stays the same",
+        "Becomes infinite"
+      ],
+      "correct_index": 1,
+      "solution": "Heating frees more charge carriers, so current flows more easily.",
+      "status": "published",
+      "sort_order": 102,
+      "grade": 12,
+      "in_practice": true,
+      "course": "neb-12"
+    },
+    {
+      "id": 1050,
+      "seed_key": "paper:neb-11:0:0",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 0,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The dimensions of force are:",
+      "options": [
+        "[MLT⁻¹]",
+        "[MLT⁻²]",
+        "[ML²T⁻²]",
+        "[ML⁻¹T⁻²]"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1051,
+      "seed_key": "paper:neb-11:0:1",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 1,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Two equal vectors have a resultant equal in size to each of them. The angle between them is:",
+      "options": [
+        "60°",
+        "90°",
+        "120°",
+        "180°"
+      ],
+      "correct_index": 2,
+      "solution": ""
+    },
+    {
+      "id": 1052,
+      "seed_key": "paper:neb-11:0:2",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 2,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "At the top of its path, a projectile’s velocity is:",
+      "options": [
+        "Zero",
+        "Horizontal",
+        "Vertical",
+        "Equal to its launch velocity"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1053,
+      "seed_key": "paper:neb-11:0:3",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 3,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A net force of 10 N acts on a 2 kg body. Its acceleration is:",
+      "options": [
+        "0.2 m/s²",
+        "5 m/s²",
+        "12 m/s²",
+        "20 m/s²"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1054,
+      "seed_key": "paper:neb-11:0:4",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 4,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A body’s speed doubles. Its kinetic energy becomes:",
+      "options": [
+        "The same",
+        "Twice as large",
+        "Four times as large",
+        "Eight times as large"
+      ],
+      "correct_index": 2,
+      "solution": ""
+    },
+    {
+      "id": 1055,
+      "seed_key": "paper:neb-11:0:5",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 5,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "At a height equal to the Earth’s radius, the acceleration due to gravity is:",
+      "options": [
+        "g/4",
+        "g/2",
+        "g",
+        "2g"
+      ],
+      "correct_index": 0,
+      "solution": ""
+    },
+    {
+      "id": 1056,
+      "seed_key": "paper:neb-11:0:6",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 6,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The thickness of a slab is doubled. The rate of heat flow becomes:",
+      "options": [
+        "A quarter",
+        "Half",
+        "Twice",
+        "Four times"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1057,
+      "seed_key": "paper:neb-11:0:7",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 7,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The power of a convex lens of focal length 20 cm is:",
+      "options": [
+        "+0.05 D",
+        "+0.2 D",
+        "+5 D",
+        "+20 D"
+      ],
+      "correct_index": 2,
+      "solution": ""
+    },
+    {
+      "id": 1058,
+      "seed_key": "paper:neb-11:0:8",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 8,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The critical angle for a medium of refractive index 2, in air, is:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "correct_index": 0,
+      "solution": ""
+    },
+    {
+      "id": 1059,
+      "seed_key": "paper:neb-11:0:9",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 9,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Two 6 Ω resistors in parallel have a total resistance of:",
+      "options": [
+        "3 Ω",
+        "6 Ω",
+        "12 Ω",
+        "36 Ω"
+      ],
+      "correct_index": 0,
+      "solution": ""
+    },
+    {
+      "id": 1060,
+      "seed_key": "paper:neb-11:0:10",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 10,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The energy released in nuclear fusion comes from:",
+      "options": [
+        "Chemical bonds",
+        "Loss of mass",
+        "Electron jumps",
+        "Friction"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1061,
+      "seed_key": "paper:neb-11:1:0",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 0,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** State the triangle law of vector addition. **[1]**\n\n**b)** Forces of 5 N and 12 N act at right angles. Find the size and direction of the resultant. **[2]**\n\n**c)** Can the resultant of two vectors be smaller than either one? Explain. **[2]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1062,
+      "seed_key": "paper:neb-11:1:1",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 1,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** Define a projectile. **[1]**\n\n**b)** Show that the path of a projectile fired at an angle to the horizontal is a parabola. **[4]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1063,
+      "seed_key": "paper:neb-11:1:2",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 2,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** State the principle of conservation of linear momentum. **[1]**\n\n**b)** A 20 g bullet at 400 m/s hits a 1.98 kg block at rest on a smooth table and stays inside it. Find their common velocity. **[2]**\n\n**c)** What fraction of the kinetic energy is lost? **[2]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1064,
+      "seed_key": "paper:neb-11:1:3",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 3,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** State Newton’s law of gravitation. **[1]**\n\n**b)** Derive an expression for the variation of g with height. **[2]**\n\n**c)** At what height is g one quarter of its value at the surface? Take the Earth’s radius as 6400 km. **[2]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1065,
+      "seed_key": "paper:neb-11:1:4",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 4,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** Define thermal conductivity. **[1]**\n\n**b)** A 2 m² window is 4 mm thick, with surfaces at 20 °C and 10 °C. Find the rate of heat loss if k = 0.8 W/m K. **[2]**\n\n**c)** Why are two thin panes with air between them better than one thick pane? **[2]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1066,
+      "seed_key": "paper:neb-11:1:5",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 5,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** Define the power of a lens. **[1]**\n\n**b)** An object is 30 cm from a convex lens of focal length 20 cm. Find the position and magnification of the image. **[4]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1067,
+      "seed_key": "paper:neb-11:1:6",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 6,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** State Coulomb’s law. **[1]**\n\n**b)** Find the force between charges of 2 μC and 3 μC that are 30 cm apart in air. **[2]**\n\n**c)** What happens to the force if the gap is filled with a medium of relative permittivity 2? **[2]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1068,
+      "seed_key": "paper:neb-11:1:7",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 7,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** What is meant by mass defect? **[1]**\n\n**b)** Define binding energy per nucleon and sketch how it changes with mass number. **[2]**\n\n**c)** Use your sketch to explain why fission releases energy. **[2]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1069,
+      "seed_key": "paper:neb-11:2:0",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 0,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "Long",
+      "marks": 8,
+      "question": "**a)** State the work-energy theorem and prove it for a constant force. **[3]**\n\n**b)** Show that the total mechanical energy of a freely falling body is conserved. **[3]**\n\n**c)** A 2 kg body falls from 20 m. Find its speed just before it lands. Take g = 10 m/s². **[2]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1070,
+      "seed_key": "paper:neb-11:2:1",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 1,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "Long",
+      "marks": 8,
+      "question": "**a)** Derive the lens maker’s formula, with a ray diagram. **[5]**\n\n**b)** A thin lens of refractive index 1.5 has surfaces of radius 20 cm, both convex. Find its focal length. **[3]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1071,
+      "seed_key": "paper:neb-11:2:2",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 2,
+      "grade": 11,
+      "in_practice": false,
+      "course": "neb-11",
+      "type": "Long",
+      "marks": 8,
+      "question": "**a)** Derive an expression for the capacitance of a parallel plate capacitor. **[3]**\n\n**b)** Find the total capacitance when three capacitors are joined in series. **[3]**\n\n**c)** Two capacitors of 3 μF and 6 μF are in series across 12 V. Find the charge on each. **[2]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1072,
+      "seed_key": "paper:neb-12:0:0",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 0,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The rotational equivalent of mass is:",
+      "options": [
+        "Torque",
+        "Moment of inertia",
+        "Angular momentum",
+        "Angular velocity"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1073,
+      "seed_key": "paper:neb-12:0:1",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 1,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A pendulum is made four times as long. Its period becomes:",
+      "options": [
+        "Half",
+        "The same",
+        "Twice as long",
+        "Four times as long"
+      ],
+      "correct_index": 2,
+      "solution": ""
+    },
+    {
+      "id": 1074,
+      "seed_key": "paper:neb-12:0:2",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 2,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The upthrust on a floating body equals:",
+      "options": [
+        "Its volume",
+        "Its own weight",
+        "Half its weight",
+        "Zero"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1075,
+      "seed_key": "paper:neb-12:0:3",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 3,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A gas takes in 500 J of heat and does 200 J of work. Its internal energy changes by:",
+      "options": [
+        "−300 J",
+        "+200 J",
+        "+300 J",
+        "+700 J"
+      ],
+      "correct_index": 2,
+      "solution": ""
+    },
+    {
+      "id": 1076,
+      "seed_key": "paper:neb-12:0:4",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 4,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The distance from a node to the next antinode is:",
+      "options": [
+        "λ/4",
+        "λ/2",
+        "λ",
+        "2λ"
+      ],
+      "correct_index": 0,
+      "solution": ""
+    },
+    {
+      "id": 1077,
+      "seed_key": "paper:neb-12:0:5",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 5,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The fundamental frequency of a closed pipe of length l is:",
+      "options": [
+        "v/l",
+        "v/2l",
+        "v/4l",
+        "4v/l"
+      ],
+      "correct_index": 2,
+      "solution": ""
+    },
+    {
+      "id": 1078,
+      "seed_key": "paper:neb-12:0:6",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 6,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Interference of light shows that light behaves as:",
+      "options": [
+        "A particle",
+        "A wave",
+        "A solid",
+        "An electric charge"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1079,
+      "seed_key": "paper:neb-12:0:7",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 7,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A charge moves parallel to a magnetic field. The magnetic force on it is:",
+      "options": [
+        "Greatest",
+        "Zero",
+        "Equal to qE",
+        "Equal to qvB"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1080,
+      "seed_key": "paper:neb-12:0:8",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 8,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The peak of an AC supply of rms value 220 V is about:",
+      "options": [
+        "156 V",
+        "220 V",
+        "311 V",
+        "440 V"
+      ],
+      "correct_index": 2,
+      "solution": ""
+    },
+    {
+      "id": 1081,
+      "seed_key": "paper:neb-12:0:9",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 9,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In the photoelectric effect, brighter light of the same frequency gives:",
+      "options": [
+        "Faster electrons",
+        "More electrons",
+        "A larger work function",
+        "No change"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1082,
+      "seed_key": "paper:neb-12:0:10",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 10,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The majority carriers in an n-type semiconductor are:",
+      "options": [
+        "Holes",
+        "Electrons",
+        "Protons",
+        "Positive ions"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1083,
+      "seed_key": "paper:neb-12:1:0",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 0,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** Define torque. **[1]**\n\n**b)** Derive the relation between torque and moment of inertia. **[2]**\n\n**c)** A torque of 10 N m acts on a wheel of moment of inertia 2 kg m² at rest. Find its angular velocity after 3 s. **[2]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1084,
+      "seed_key": "paper:neb-12:1:1",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 1,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** Define simple harmonic motion. **[1]**\n\n**b)** Show that a simple pendulum moves with simple harmonic motion for small swings. **[3]**\n\n**c)** Find the length of a pendulum with a period of 2 s. Take g = 9.8 m/s². **[1]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1085,
+      "seed_key": "paper:neb-12:1:2",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 2,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** State Archimedes’ principle. **[1]**\n\n**b)** Ice of density 900 kg/m³ floats in water of density 1000 kg/m³. What fraction is under water? **[2]**\n\n**c)** What happens to the water level in a glass when floating ice melts? Explain. **[2]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1086,
+      "seed_key": "paper:neb-12:1:3",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 3,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** State the first law of thermodynamics. **[1]**\n\n**b)** Show that Cp − Cv = R for one mole of an ideal gas. **[4]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1087,
+      "seed_key": "paper:neb-12:1:4",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 4,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** What is a stationary wave? **[1]**\n\n**b)** Show that a closed pipe gives only odd harmonics. **[2]**\n\n**c)** Find the fundamental frequency of a 25 cm closed pipe. Take the speed of sound as 340 m/s. **[2]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1088,
+      "seed_key": "paper:neb-12:1:5",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 5,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** State Biot and Savart’s law. **[1]**\n\n**b)** Use it to find the magnetic field at the centre of a circular coil. **[2]**\n\n**c)** A coil of 100 turns and radius 10 cm carries 2 A. Find the field at its centre. **[2]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1089,
+      "seed_key": "paper:neb-12:1:6",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 6,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** What is the work function of a metal? **[1]**\n\n**b)** Write Einstein’s photoelectric equation and explain each term. **[2]**\n\n**c)** The work function of a metal is 2 eV. Find its threshold frequency. **[2]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1090,
+      "seed_key": "paper:neb-12:1:7",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 7,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "Short",
+      "marks": 5,
+      "question": "**a)** Explain how a depletion layer forms in a p-n junction. **[2]**\n\n**b)** Draw the forward and reverse characteristics of a junction diode. **[2]**\n\n**c)** What is rectification? **[1]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1091,
+      "seed_key": "paper:neb-12:2:0",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 0,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "Long",
+      "marks": 8,
+      "question": "**a)** Describe Young’s double slit experiment and derive the fringe width. **[5]**\n\n**b)** Slits 0.5 mm apart are lit by light of wavelength 600 nm. Find the fringe width on a screen 1 m away. **[3]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1092,
+      "seed_key": "paper:neb-12:2:1",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 1,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "Long",
+      "marks": 8,
+      "question": "**a)** Derive the impedance of a series LCR circuit using a phasor diagram. **[5]**\n\n**b)** What is resonance, and what is the impedance at resonance? **[3]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1093,
+      "seed_key": "paper:neb-12:2:2",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 2,
+      "grade": 12,
+      "in_practice": false,
+      "course": "neb-12",
+      "type": "Long",
+      "marks": 8,
+      "question": "**a)** State Bohr’s postulates. **[3]**\n\n**b)** Derive the energy of an electron in the nth orbit of hydrogen. **[5]**",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1094,
+      "seed_key": "paper:cie-p1:0:0",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 0,
+      "grade": 12,
+      "in_practice": false,
+      "course": "a-level",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Which is an SI base unit?",
+      "options": [
+        "newton",
+        "joule",
+        "ampere",
+        "volt"
+      ],
+      "correct_index": 2,
+      "solution": ""
+    },
+    {
+      "id": 1095,
+      "seed_key": "paper:cie-p1:0:1",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 1,
+      "grade": 12,
+      "in_practice": false,
+      "course": "a-level",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A car speeds up steadily from rest to 12 m/s in 4 s, then keeps that speed for 4 s. How far does it travel?",
+      "options": [
+        "48 m",
+        "72 m",
+        "84 m",
+        "96 m"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1096,
+      "seed_key": "paper:cie-p1:0:2",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 2,
+      "grade": 12,
+      "in_practice": false,
+      "course": "a-level",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A 0.50 kg ball hits a wall at 6.0 m/s and rebounds straight back at 4.0 m/s. What is the size of its change in momentum?",
+      "options": [
+        "1.0 N s",
+        "2.0 N s",
+        "3.0 N s",
+        "5.0 N s"
+      ],
+      "correct_index": 3,
+      "solution": ""
+    },
+    {
+      "id": 1097,
+      "seed_key": "paper:cie-p1:0:3",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 3,
+      "grade": 12,
+      "in_practice": false,
+      "course": "a-level",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Water has a density of 1000 kg/m³. What is the pressure due to 5.0 m of water? Take g = 9.81 m/s².",
+      "options": [
+        "4.9 kPa",
+        "49 kPa",
+        "490 kPa",
+        "4.9 MPa"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1098,
+      "seed_key": "paper:cie-p1:0:4",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 4,
+      "grade": 12,
+      "in_practice": false,
+      "course": "a-level",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A motor lifts a 20 kg load 5.0 m in 10 s. What is its useful power? Take g = 9.81 m/s².",
+      "options": [
+        "10 W",
+        "98 W",
+        "980 W",
+        "9.8 kW"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1099,
+      "seed_key": "paper:cie-p1:0:5",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 5,
+      "grade": 12,
+      "in_practice": false,
+      "course": "a-level",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A wire stretches 2.0 mm under 40 N, obeying Hooke’s law. What is the elastic potential energy stored?",
+      "options": [
+        "0.040 J",
+        "0.080 J",
+        "40 J",
+        "80 J"
+      ],
+      "correct_index": 0,
+      "solution": ""
+    },
+    {
+      "id": 1100,
+      "seed_key": "paper:cie-p1:0:6",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 6,
+      "grade": 12,
+      "in_practice": false,
+      "course": "a-level",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A wave has a frequency of 50 Hz and a speed of 300 m/s. What is its wavelength?",
+      "options": [
+        "0.17 m",
+        "6.0 m",
+        "250 m",
+        "15 000 m"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1101,
+      "seed_key": "paper:cie-p1:0:7",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 7,
+      "grade": 12,
+      "in_practice": false,
+      "course": "a-level",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The distance between neighbouring nodes in a stationary wave is 0.30 m. What is the wavelength?",
+      "options": [
+        "0.15 m",
+        "0.30 m",
+        "0.60 m",
+        "1.2 m"
+      ],
+      "correct_index": 2,
+      "solution": ""
+    },
+    {
+      "id": 1102,
+      "seed_key": "paper:cie-p1:0:8",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 8,
+      "grade": 12,
+      "in_practice": false,
+      "course": "a-level",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A cell of e.m.f. 1.5 V and internal resistance 0.50 Ω is connected to a 2.5 Ω resistor. What is the current?",
+      "options": [
+        "0.50 A",
+        "0.60 A",
+        "3.0 A",
+        "4.5 A"
+      ],
+      "correct_index": 0,
+      "solution": ""
+    },
+    {
+      "id": 1103,
+      "seed_key": "paper:cie-p1:0:9",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 9,
+      "grade": 12,
+      "in_practice": false,
+      "course": "a-level",
+      "type": "MCQ",
+      "marks": 1,
+      "question": "What is the quark composition of a proton?",
+      "options": [
+        "up, up, up",
+        "up, up, down",
+        "up, down, down",
+        "down, down, down"
+      ],
+      "correct_index": 1,
+      "solution": ""
+    },
+    {
+      "id": 1104,
+      "seed_key": "paper:ctevt-1:0:0",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 0,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "State Newton’s laws of motion and prove the principle of conservation of linear momentum.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1105,
+      "seed_key": "paper:ctevt-1:0:1",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 1,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "What is simple harmonic motion? Show that a simple pendulum moves with it, and find its time period.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1106,
+      "seed_key": "paper:ctevt-1:0:2",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 2,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "Derive the orbital velocity and time period of a satellite.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1107,
+      "seed_key": "paper:ctevt-1:0:3",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 3,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "Show that Cp − Cv = R for one mole of an ideal gas. Why is Cp greater than Cv?",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1108,
+      "seed_key": "paper:ctevt-1:0:4",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 4,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "Derive the lens maker’s formula.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1109,
+      "seed_key": "paper:ctevt-1:0:5",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 5,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "Describe the hysteresis of a magnetic material, with a diagram.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1110,
+      "seed_key": "paper:ctevt-1:1:0",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 0,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Short",
+      "marks": 3,
+      "question": "Check that v² = u² + 2as is dimensionally correct.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1111,
+      "seed_key": "paper:ctevt-1:1:1",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 1,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Short",
+      "marks": 3,
+      "question": "Why is a curved road banked?",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1112,
+      "seed_key": "paper:ctevt-1:1:2",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 2,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Short",
+      "marks": 3,
+      "question": "Distinguish between conduction and convection.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1113,
+      "seed_key": "paper:ctevt-1:1:3",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 3,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Short",
+      "marks": 3,
+      "question": "Define dew point and relative humidity.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1114,
+      "seed_key": "paper:ctevt-1:1:4",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 4,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Short",
+      "marks": 3,
+      "question": "What are the conditions for total internal reflection?",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1115,
+      "seed_key": "paper:ctevt-1:1:5",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 5,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Short",
+      "marks": 3,
+      "question": "Define the angle of dip and the angle of declination.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1116,
+      "seed_key": "paper:ctevt-1:2:0",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 0,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "A ball is kicked at 20 m/s at 30° to the ground. Find its time of flight, greatest height and range. Take g = 10 m/s².",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1117,
+      "seed_key": "paper:ctevt-1:2:1",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 1,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "A 1000 kg car rounds a flat bend of radius 50 m at 10 m/s. Find the friction force needed and the smallest coefficient of friction. Take g = 10 m/s².",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1118,
+      "seed_key": "paper:ctevt-1:2:2",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 2,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "A 2 m² window is 4 mm thick, with surfaces at 20 °C and 10 °C. Find the heat lost in one hour if k = 0.8 W/m K.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1119,
+      "seed_key": "paper:ctevt-1:2:3",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 3,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "How much heat turns 100 g of ice at 0 °C into water at 20 °C? Take the latent heat as 336 000 J/kg and the specific heat of water as 4200 J/kg K.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1120,
+      "seed_key": "paper:ctevt-1:2:4",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 4,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "An object is 30 cm from a convex lens of focal length 20 cm. Find the position, nature and magnification of the image.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1121,
+      "seed_key": "paper:ctevt-1:2:5",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 5,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "A flywheel of moment of inertia 5 kg m² speeds up from rest to 20 rad/s in 4 s. Find the torque and its final kinetic energy.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1122,
+      "seed_key": "paper:ctevt-1:2:6",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 6,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "A gas fills 2 litres at 27 °C. Find its volume at 127 °C if the pressure does not change.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1123,
+      "seed_key": "paper:ctevt-1:2:7",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 7,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "A prism has an angle of 60° and a minimum deviation of 30°. Find its refractive index.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1124,
+      "seed_key": "paper:ctevt-2:0:0",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 0,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "Define electric potential and derive it for a point charge.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1125,
+      "seed_key": "paper:ctevt-2:0:1",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 1,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "What is a Wheatstone bridge? Find its balance condition using Kirchhoff’s laws.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1126,
+      "seed_key": "paper:ctevt-2:0:2",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 2,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "Derive the magnetic field along the axis of a circular coil.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1127,
+      "seed_key": "paper:ctevt-2:0:3",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 3,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "Explain Laplace’s correction to Newton’s formula for the speed of sound.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1128,
+      "seed_key": "paper:ctevt-2:0:4",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 4,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "State Bohr’s postulates and derive the radius of the nth orbit.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1129,
+      "seed_key": "paper:ctevt-2:0:5",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 5,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "Explain how a full wave rectifier works, with a circuit diagram.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1130,
+      "seed_key": "paper:ctevt-2:1:0",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 0,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Short",
+      "marks": 3,
+      "question": "State Coulomb’s law and define one coulomb.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1131,
+      "seed_key": "paper:ctevt-2:1:1",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 1,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Short",
+      "marks": 3,
+      "question": "Define the rms value of an alternating current.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1132,
+      "seed_key": "paper:ctevt-2:1:2",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 2,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Short",
+      "marks": 3,
+      "question": "Distinguish between progressive and stationary waves.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1133,
+      "seed_key": "paper:ctevt-2:1:3",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 3,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Short",
+      "marks": 3,
+      "question": "What is surface tension? Give one everyday example.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1134,
+      "seed_key": "paper:ctevt-2:1:4",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 4,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Short",
+      "marks": 3,
+      "question": "State Hooke’s law and define Young’s modulus.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1135,
+      "seed_key": "paper:ctevt-2:1:5",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 5,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Short",
+      "marks": 3,
+      "question": "Distinguish between nuclear fission and fusion.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1136,
+      "seed_key": "paper:ctevt-2:2:0",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 0,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "Find the force between charges of 2 μC and 3 μC that are 30 cm apart in air.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1137,
+      "seed_key": "paper:ctevt-2:2:1",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 1,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "Capacitors of 3 μF and 6 μF are in series across 12 V. Find the charge on each and the voltage across each.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1138,
+      "seed_key": "paper:ctevt-2:2:2",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 2,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "A cell of e.m.f. 1.5 V and internal resistance 0.5 Ω drives a 2.5 Ω resistor. Find the current and the terminal voltage.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1139,
+      "seed_key": "paper:ctevt-2:2:3",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 3,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "A coil of 100 turns and radius 10 cm carries 2 A. Find the magnetic field at its centre.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1140,
+      "seed_key": "paper:ctevt-2:2:4",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 4,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "A steel wire 2 m long and 1 mm² in area is stretched by 100 N. Find its extension. Take Young’s modulus as 2 × 10¹¹ N/m².",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1141,
+      "seed_key": "paper:ctevt-2:2:5",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 5,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "A 25 cm closed pipe is sounded where sound travels at 340 m/s. Find its first two frequencies.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1142,
+      "seed_key": "paper:ctevt-2:2:6",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 6,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "Slits 0.5 mm apart are lit by 600 nm light. Find the fringe width 1 m away.",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
+    },
+    {
+      "id": 1143,
+      "seed_key": "paper:ctevt-2:2:7",
+      "note_slug": null,
+      "title": "",
+      "status": "published",
+      "sort_order": 7,
+      "grade": 12,
+      "in_practice": false,
+      "course": "ctevt",
+      "type": "Long",
+      "marks": 6,
+      "question": "A radioactive sample has a half-life of 5 days. What fraction is left after 20 days?",
+      "options": [],
+      "correct_index": null,
+      "solution": ""
     }
   ],
   "posts": [
@@ -462,14 +3411,41 @@
       "cover_url": null,
       "status": "published",
       "published_at": "2026-11-23T00:00:00.000Z"
+    },
+    {
+      "slug": "best-launch-angle",
+      "title": "Why 45° isn’t always the best angle",
+      "excerpt": "Throw from a height and the rule you memorised stops working. Here’s what changes.",
+      "published_at": "2026-12-01T06:00:00Z",
+      "body": "You’ve learned that a ball goes furthest when you launch it at 45°. That’s true only when it lands at the height it left from.\n\n## Start higher and the ball stays in the air longer anyway\n\nWhen you throw from shoulder height or a rooftop, the extra drop gives the ball more time. You no longer need to throw as steeply, so a flatter launch with more horizontal speed wins.\n\n$$\\tan^2\\theta = \\frac{u^2}{u^2 + 2gh}$$\n\nAt 10 m/s from a height of 2 m, the best angle is about 40°. Try it with your own numbers in the [projectile experiment](/lab/projectile).",
+      "cover_url": null,
+      "status": "published"
+    },
+    {
+      "slug": "full-mark-derivations",
+      "title": "How to write a derivation that earns full marks",
+      "excerpt": "Examiners give marks for steps. Show them in the right order.",
+      "published_at": "2026-12-05T06:00:00Z",
+      "body": "A derivation is marked step by step, so a correct last line on its own earns very little.\n\n## Start with a labelled diagram\n\nDraw it large and mark every symbol you are going to use. If a symbol appears in your working, it should be on the diagram or defined in a sentence.\n\n## Say which law you are using\n\nWrite its name before the first equation. One short line is enough.\n\n## Finish with what the result means\n\nUnderline the final equation, then say in a few words what it depends on.",
+      "cover_url": null,
+      "status": "published"
+    },
+    {
+      "slug": "pressure-cooker-in-the-hills",
+      "title": "Why a pressure cooker matters more in the hills",
+      "excerpt": "Water boils before it reaches 100 °C up there, and your dal notices.",
+      "published_at": "2026-12-10T06:00:00Z",
+      "body": "Water boils when its vapour pressure equals the air pressure around it. The higher you live, the lower the air pressure, so water boils at a lower temperature.\n\n## Cooler boiling water cooks slowly\n\nOnce water is boiling in an open pot, more flame does not make it hotter. It only boils away faster.\n\n## What the cooker changes\n\nThe sealed lid traps steam, the pressure rises, and the boiling point rises with it. The food sits in much hotter water and cooks sooner.",
+      "cover_url": null,
+      "status": "published"
     }
   ],
   "resources": [],
   "settings": {
     "site_name": "Manish Poudel Physics",
-    "tagline": "NEB Class 11 & 12 Physics, made clear",
-    "hero_title": "Understand Physics. Score with confidence.",
-    "hero_subtitle": "Clear Class 11 & 12 notes, video lessons, mock tests and one-to-one guidance from Manish Poudel, physics teacher in Kathmandu.",
+    "tagline": "NEB, A Level & CTEVT Physics, made clear",
+    "hero_title": "Physics makes sense when you see it move.",
+    "hero_subtitle": "Notes, video lessons, live classes, mock tests and virtual experiments for NEB Grade 11 & 12, AS & A Level, CTEVT and technical students — every test set in your own exam’s format.",
     "about_title": "About Manish Poudel",
     "about_body": "I teach physics to Class 12 students in Kathmandu. This site collects my notes, worked derivations and practice questions so you can revise at your own pace.\n\nStart with a chapter, work through each derivation step by step, then test yourself in the practice section. Use the lab to see how the equations behave.\n\nThese are selected study resources: always follow your prescribed textbook and the current NEB syllabus for complete coverage.",
     "phone": "",
@@ -486,7 +3462,9 @@
     "bank_details": "",
     "payment_qr_url": "",
     "payment_note": "After paying, upload a screenshot of the payment. Your booking is confirmed once the payment is checked (usually within a few hours).",
-    "teacher_name": "Manish Poudel"
+    "teacher_name": "Manish Poudel",
+    "motto": "Physics for All",
+    "booking_times": "Morning: 7:30 AM, 8:30 AM, 9:30 AM\nEvening: 4:00 PM, 6:00 PM, 8:00 PM"
   },
   "plans": [
     {
@@ -549,8 +3527,853 @@
       "sort_order": 1,
       "question_types": [
         "MCQ"
+      ],
+      "course": "neb-12",
+      "sections": []
+    },
+    {
+      "slug": "neb-11-mock-test",
+      "title": "Grade 11 Physics mock test",
+      "description": "75 marks in 3 hours, in the real exam format. MCQs are marked straight away; your teacher marks the written answers.",
+      "grade": 11,
+      "duration_minutes": 180,
+      "negative_mark": 0,
+      "is_free": true,
+      "sort_order": 10,
+      "course": "neb-11",
+      "sections": [
+        {
+          "name": "Group A",
+          "sub": "Multiple choice, 11 × 1 = 11"
+        },
+        {
+          "name": "Group B",
+          "sub": "Short answer, 8 × 5 = 40"
+        },
+        {
+          "name": "Group C",
+          "sub": "Long answer, 3 × 8 = 24"
+        }
+      ],
+      "links": [
+        {
+          "seed_key": "paper:neb-11:0:0",
+          "section": 0,
+          "position": 1
+        },
+        {
+          "seed_key": "paper:neb-11:0:1",
+          "section": 0,
+          "position": 2
+        },
+        {
+          "seed_key": "paper:neb-11:0:2",
+          "section": 0,
+          "position": 3
+        },
+        {
+          "seed_key": "paper:neb-11:0:3",
+          "section": 0,
+          "position": 4
+        },
+        {
+          "seed_key": "paper:neb-11:0:4",
+          "section": 0,
+          "position": 5
+        },
+        {
+          "seed_key": "paper:neb-11:0:5",
+          "section": 0,
+          "position": 6
+        },
+        {
+          "seed_key": "paper:neb-11:0:6",
+          "section": 0,
+          "position": 7
+        },
+        {
+          "seed_key": "paper:neb-11:0:7",
+          "section": 0,
+          "position": 8
+        },
+        {
+          "seed_key": "paper:neb-11:0:8",
+          "section": 0,
+          "position": 9
+        },
+        {
+          "seed_key": "paper:neb-11:0:9",
+          "section": 0,
+          "position": 10
+        },
+        {
+          "seed_key": "paper:neb-11:0:10",
+          "section": 0,
+          "position": 11
+        },
+        {
+          "seed_key": "paper:neb-11:1:0",
+          "section": 1,
+          "position": 1
+        },
+        {
+          "seed_key": "paper:neb-11:1:1",
+          "section": 1,
+          "position": 2
+        },
+        {
+          "seed_key": "paper:neb-11:1:2",
+          "section": 1,
+          "position": 3
+        },
+        {
+          "seed_key": "paper:neb-11:1:3",
+          "section": 1,
+          "position": 4
+        },
+        {
+          "seed_key": "paper:neb-11:1:4",
+          "section": 1,
+          "position": 5
+        },
+        {
+          "seed_key": "paper:neb-11:1:5",
+          "section": 1,
+          "position": 6
+        },
+        {
+          "seed_key": "paper:neb-11:1:6",
+          "section": 1,
+          "position": 7
+        },
+        {
+          "seed_key": "paper:neb-11:1:7",
+          "section": 1,
+          "position": 8
+        },
+        {
+          "seed_key": "paper:neb-11:2:0",
+          "section": 2,
+          "position": 1
+        },
+        {
+          "seed_key": "paper:neb-11:2:1",
+          "section": 2,
+          "position": 2
+        },
+        {
+          "seed_key": "paper:neb-11:2:2",
+          "section": 2,
+          "position": 3
+        }
+      ],
+      "question_types": [
+        "mcq",
+        "written"
+      ]
+    },
+    {
+      "slug": "neb-12-mock-test",
+      "title": "Grade 12 Physics mock test",
+      "description": "75 marks in 3 hours, in the real exam format. MCQs are marked straight away; your teacher marks the written answers.",
+      "grade": 12,
+      "duration_minutes": 180,
+      "negative_mark": 0,
+      "is_free": true,
+      "sort_order": 11,
+      "course": "neb-12",
+      "sections": [
+        {
+          "name": "Group A",
+          "sub": "Multiple choice, 11 × 1 = 11"
+        },
+        {
+          "name": "Group B",
+          "sub": "Short answer, 8 × 5 = 40"
+        },
+        {
+          "name": "Group C",
+          "sub": "Long answer, 3 × 8 = 24"
+        }
+      ],
+      "links": [
+        {
+          "seed_key": "paper:neb-12:0:0",
+          "section": 0,
+          "position": 1
+        },
+        {
+          "seed_key": "paper:neb-12:0:1",
+          "section": 0,
+          "position": 2
+        },
+        {
+          "seed_key": "paper:neb-12:0:2",
+          "section": 0,
+          "position": 3
+        },
+        {
+          "seed_key": "paper:neb-12:0:3",
+          "section": 0,
+          "position": 4
+        },
+        {
+          "seed_key": "paper:neb-12:0:4",
+          "section": 0,
+          "position": 5
+        },
+        {
+          "seed_key": "paper:neb-12:0:5",
+          "section": 0,
+          "position": 6
+        },
+        {
+          "seed_key": "paper:neb-12:0:6",
+          "section": 0,
+          "position": 7
+        },
+        {
+          "seed_key": "paper:neb-12:0:7",
+          "section": 0,
+          "position": 8
+        },
+        {
+          "seed_key": "paper:neb-12:0:8",
+          "section": 0,
+          "position": 9
+        },
+        {
+          "seed_key": "paper:neb-12:0:9",
+          "section": 0,
+          "position": 10
+        },
+        {
+          "seed_key": "paper:neb-12:0:10",
+          "section": 0,
+          "position": 11
+        },
+        {
+          "seed_key": "paper:neb-12:1:0",
+          "section": 1,
+          "position": 1
+        },
+        {
+          "seed_key": "paper:neb-12:1:1",
+          "section": 1,
+          "position": 2
+        },
+        {
+          "seed_key": "paper:neb-12:1:2",
+          "section": 1,
+          "position": 3
+        },
+        {
+          "seed_key": "paper:neb-12:1:3",
+          "section": 1,
+          "position": 4
+        },
+        {
+          "seed_key": "paper:neb-12:1:4",
+          "section": 1,
+          "position": 5
+        },
+        {
+          "seed_key": "paper:neb-12:1:5",
+          "section": 1,
+          "position": 6
+        },
+        {
+          "seed_key": "paper:neb-12:1:6",
+          "section": 1,
+          "position": 7
+        },
+        {
+          "seed_key": "paper:neb-12:1:7",
+          "section": 1,
+          "position": 8
+        },
+        {
+          "seed_key": "paper:neb-12:2:0",
+          "section": 2,
+          "position": 1
+        },
+        {
+          "seed_key": "paper:neb-12:2:1",
+          "section": 2,
+          "position": 2
+        },
+        {
+          "seed_key": "paper:neb-12:2:2",
+          "section": 2,
+          "position": 3
+        }
+      ],
+      "question_types": [
+        "mcq",
+        "written"
+      ]
+    },
+    {
+      "slug": "as-physics-paper-1-sample",
+      "title": "AS Physics 9702, Paper 1 style",
+      "description": "A short sample: 10 questions in 19 minutes, the same pace as the real paper’s 40 questions in 75 minutes.",
+      "grade": 12,
+      "duration_minutes": 19,
+      "negative_mark": 0,
+      "is_free": true,
+      "sort_order": 12,
+      "course": "a-level",
+      "sections": [
+        {
+          "name": "Multiple choice",
+          "sub": "10 questions, 1 mark each"
+        }
+      ],
+      "links": [
+        {
+          "seed_key": "paper:cie-p1:0:0",
+          "section": 0,
+          "position": 1
+        },
+        {
+          "seed_key": "paper:cie-p1:0:1",
+          "section": 0,
+          "position": 2
+        },
+        {
+          "seed_key": "paper:cie-p1:0:2",
+          "section": 0,
+          "position": 3
+        },
+        {
+          "seed_key": "paper:cie-p1:0:3",
+          "section": 0,
+          "position": 4
+        },
+        {
+          "seed_key": "paper:cie-p1:0:4",
+          "section": 0,
+          "position": 5
+        },
+        {
+          "seed_key": "paper:cie-p1:0:5",
+          "section": 0,
+          "position": 6
+        },
+        {
+          "seed_key": "paper:cie-p1:0:6",
+          "section": 0,
+          "position": 7
+        },
+        {
+          "seed_key": "paper:cie-p1:0:7",
+          "section": 0,
+          "position": 8
+        },
+        {
+          "seed_key": "paper:cie-p1:0:8",
+          "section": 0,
+          "position": 9
+        },
+        {
+          "seed_key": "paper:cie-p1:0:9",
+          "section": 0,
+          "position": 10
+        }
+      ],
+      "question_types": [
+        "mcq"
+      ]
+    },
+    {
+      "slug": "ctevt-1-mock-test",
+      "title": "Engineering Physics I mock test",
+      "description": "60 marks in 3 hours, in the real exam format. MCQs are marked straight away; your teacher marks the written answers.",
+      "grade": 12,
+      "duration_minutes": 180,
+      "negative_mark": 0,
+      "is_free": true,
+      "sort_order": 13,
+      "course": "ctevt",
+      "sections": [
+        {
+          "name": "Group A",
+          "sub": "Attempt any 4, 4 × 6 = 24",
+          "pick": 4
+        },
+        {
+          "name": "Group B",
+          "sub": "Attempt any 4, 4 × 3 = 12",
+          "pick": 4
+        },
+        {
+          "name": "Group C",
+          "sub": "Numericals. Attempt any 4, 4 × 6 = 24",
+          "pick": 4
+        }
+      ],
+      "links": [
+        {
+          "seed_key": "paper:ctevt-1:0:0",
+          "section": 0,
+          "position": 1
+        },
+        {
+          "seed_key": "paper:ctevt-1:0:1",
+          "section": 0,
+          "position": 2
+        },
+        {
+          "seed_key": "paper:ctevt-1:0:2",
+          "section": 0,
+          "position": 3
+        },
+        {
+          "seed_key": "paper:ctevt-1:0:3",
+          "section": 0,
+          "position": 4
+        },
+        {
+          "seed_key": "paper:ctevt-1:0:4",
+          "section": 0,
+          "position": 5
+        },
+        {
+          "seed_key": "paper:ctevt-1:0:5",
+          "section": 0,
+          "position": 6
+        },
+        {
+          "seed_key": "paper:ctevt-1:1:0",
+          "section": 1,
+          "position": 1
+        },
+        {
+          "seed_key": "paper:ctevt-1:1:1",
+          "section": 1,
+          "position": 2
+        },
+        {
+          "seed_key": "paper:ctevt-1:1:2",
+          "section": 1,
+          "position": 3
+        },
+        {
+          "seed_key": "paper:ctevt-1:1:3",
+          "section": 1,
+          "position": 4
+        },
+        {
+          "seed_key": "paper:ctevt-1:1:4",
+          "section": 1,
+          "position": 5
+        },
+        {
+          "seed_key": "paper:ctevt-1:1:5",
+          "section": 1,
+          "position": 6
+        },
+        {
+          "seed_key": "paper:ctevt-1:2:0",
+          "section": 2,
+          "position": 1
+        },
+        {
+          "seed_key": "paper:ctevt-1:2:1",
+          "section": 2,
+          "position": 2
+        },
+        {
+          "seed_key": "paper:ctevt-1:2:2",
+          "section": 2,
+          "position": 3
+        },
+        {
+          "seed_key": "paper:ctevt-1:2:3",
+          "section": 2,
+          "position": 4
+        },
+        {
+          "seed_key": "paper:ctevt-1:2:4",
+          "section": 2,
+          "position": 5
+        },
+        {
+          "seed_key": "paper:ctevt-1:2:5",
+          "section": 2,
+          "position": 6
+        },
+        {
+          "seed_key": "paper:ctevt-1:2:6",
+          "section": 2,
+          "position": 7
+        },
+        {
+          "seed_key": "paper:ctevt-1:2:7",
+          "section": 2,
+          "position": 8
+        }
+      ],
+      "question_types": [
+        "written"
+      ]
+    },
+    {
+      "slug": "ctevt-2-mock-test",
+      "title": "Engineering Physics II mock test",
+      "description": "60 marks in 3 hours, in the real exam format. MCQs are marked straight away; your teacher marks the written answers.",
+      "grade": 12,
+      "duration_minutes": 180,
+      "negative_mark": 0,
+      "is_free": true,
+      "sort_order": 14,
+      "course": "ctevt",
+      "sections": [
+        {
+          "name": "Group A",
+          "sub": "Attempt any 4, 4 × 6 = 24",
+          "pick": 4
+        },
+        {
+          "name": "Group B",
+          "sub": "Attempt any 4, 4 × 3 = 12",
+          "pick": 4
+        },
+        {
+          "name": "Group C",
+          "sub": "Numericals. Attempt any 4, 4 × 6 = 24",
+          "pick": 4
+        }
+      ],
+      "links": [
+        {
+          "seed_key": "paper:ctevt-2:0:0",
+          "section": 0,
+          "position": 1
+        },
+        {
+          "seed_key": "paper:ctevt-2:0:1",
+          "section": 0,
+          "position": 2
+        },
+        {
+          "seed_key": "paper:ctevt-2:0:2",
+          "section": 0,
+          "position": 3
+        },
+        {
+          "seed_key": "paper:ctevt-2:0:3",
+          "section": 0,
+          "position": 4
+        },
+        {
+          "seed_key": "paper:ctevt-2:0:4",
+          "section": 0,
+          "position": 5
+        },
+        {
+          "seed_key": "paper:ctevt-2:0:5",
+          "section": 0,
+          "position": 6
+        },
+        {
+          "seed_key": "paper:ctevt-2:1:0",
+          "section": 1,
+          "position": 1
+        },
+        {
+          "seed_key": "paper:ctevt-2:1:1",
+          "section": 1,
+          "position": 2
+        },
+        {
+          "seed_key": "paper:ctevt-2:1:2",
+          "section": 1,
+          "position": 3
+        },
+        {
+          "seed_key": "paper:ctevt-2:1:3",
+          "section": 1,
+          "position": 4
+        },
+        {
+          "seed_key": "paper:ctevt-2:1:4",
+          "section": 1,
+          "position": 5
+        },
+        {
+          "seed_key": "paper:ctevt-2:1:5",
+          "section": 1,
+          "position": 6
+        },
+        {
+          "seed_key": "paper:ctevt-2:2:0",
+          "section": 2,
+          "position": 1
+        },
+        {
+          "seed_key": "paper:ctevt-2:2:1",
+          "section": 2,
+          "position": 2
+        },
+        {
+          "seed_key": "paper:ctevt-2:2:2",
+          "section": 2,
+          "position": 3
+        },
+        {
+          "seed_key": "paper:ctevt-2:2:3",
+          "section": 2,
+          "position": 4
+        },
+        {
+          "seed_key": "paper:ctevt-2:2:4",
+          "section": 2,
+          "position": 5
+        },
+        {
+          "seed_key": "paper:ctevt-2:2:5",
+          "section": 2,
+          "position": 6
+        },
+        {
+          "seed_key": "paper:ctevt-2:2:6",
+          "section": 2,
+          "position": 7
+        },
+        {
+          "seed_key": "paper:ctevt-2:2:7",
+          "section": 2,
+          "position": 8
+        }
+      ],
+      "question_types": [
+        "written"
       ]
     }
   ],
-  "videos": []
+  "videos": [],
+  "solved": [
+    {
+      "seed_key": "neb11-momentum",
+      "course": "neb-11",
+      "year": "Sample",
+      "label": "Momentum",
+      "marks": 5,
+      "question": "A 20 g bullet moving at 400 m/s hits a 1.98 kg block at rest on a smooth table and stays inside it. Find their common velocity, and the fraction of kinetic energy lost.",
+      "steps": [
+        [
+          "Use conservation of momentum",
+          "No outside force acts along the smooth table, so momentum is the same before and after.",
+          "m_1u_1 = (m_1 + m_2)\\,v"
+        ],
+        [
+          "Put in the values",
+          "Change 20 g to 0.02 kg first.",
+          "0.02 \\times 400 = 2 \\times v \\;\\Rightarrow\\; v = 4\\ \\text{m/s}"
+        ],
+        [
+          "Compare the kinetic energies",
+          "Before: 1600 J. After: 16 J.",
+          "\\dfrac{1600 - 16}{1600} = 0.99"
+        ]
+      ],
+      "answer": "4 m/s, and 99% of the kinetic energy is lost.",
+      "image_url": "",
+      "youtube_url": "",
+      "note_slug": "dynamics",
+      "status": "published",
+      "sort_order": 0
+    },
+    {
+      "seed_key": "neb12-organ-pipe",
+      "course": "neb-12",
+      "year": "Sample",
+      "label": "Organ pipe",
+      "marks": 3,
+      "question": "A pipe closed at one end is 25 cm long. Find the frequency of its fundamental note and its first overtone. Take the speed of sound as 340 m/s and ignore the end correction.",
+      "steps": [
+        [
+          "Find the wavelength",
+          "A closed pipe holds a quarter of a wave at its lowest note.",
+          "\\lambda = 4l = 4 \\times 0.25 = 1\\ \\text{m}"
+        ],
+        [
+          "Find the fundamental",
+          "Use $v = f\\lambda$.",
+          "f = \\dfrac{340}{1} = 340\\ \\text{Hz}"
+        ],
+        [
+          "Find the first overtone",
+          "A closed pipe gives only odd multiples, so the next note is three times the first.",
+          "3 \\times 340 = 1020\\ \\text{Hz}"
+        ]
+      ],
+      "answer": "340 Hz and 1020 Hz.",
+      "image_url": "",
+      "youtube_url": "",
+      "note_slug": "wave-motion",
+      "status": "published",
+      "sort_order": 1
+    },
+    {
+      "seed_key": "ctevt-conduction",
+      "course": "ctevt",
+      "year": "Sample",
+      "label": "Heat conduction",
+      "marks": 6,
+      "question": "A glass window is 2 m² in area and 4 mm thick. The inside surface is at 20 °C and the outside surface is at 10 °C. Find the heat lost each second. Take k = 0.8 W/m K.",
+      "steps": [
+        [
+          "Choose the formula",
+          "Heat passes through the glass by conduction.",
+          "\\dfrac{Q}{t} = \\dfrac{kA(\\theta_1 - \\theta_2)}{x}"
+        ],
+        [
+          "Put in the values",
+          "Change 4 mm to 0.004 m.",
+          "\\dfrac{Q}{t} = \\dfrac{0.8 \\times 2 \\times 10}{0.004}"
+        ],
+        [
+          "Work it out",
+          "The answer is in joules per second, or watts.",
+          "\\dfrac{Q}{t} = 4000\\ \\text{W}"
+        ]
+      ],
+      "answer": "4000 J every second.",
+      "image_url": "",
+      "youtube_url": "",
+      "note_slug": "transfer-of-heat",
+      "status": "published",
+      "sort_order": 2
+    }
+  ],
+  "live_classes": [
+    {
+      "id": 1,
+      "day": 0,
+      "start_time": "06:30",
+      "minutes": 60,
+      "course": "neb-11",
+      "topic": "Vectors",
+      "status": "published"
+    },
+    {
+      "id": 2,
+      "day": 1,
+      "start_time": "06:30",
+      "minutes": 60,
+      "course": "neb-12",
+      "topic": "Wave motion",
+      "status": "published"
+    },
+    {
+      "id": 3,
+      "day": 2,
+      "start_time": "06:30",
+      "minutes": 60,
+      "course": "neb-11",
+      "topic": "Kinematics",
+      "status": "published"
+    },
+    {
+      "id": 4,
+      "day": 3,
+      "start_time": "06:30",
+      "minutes": 60,
+      "course": "neb-12",
+      "topic": "Wave motion",
+      "status": "published"
+    },
+    {
+      "id": 5,
+      "day": 4,
+      "start_time": "06:30",
+      "minutes": 60,
+      "course": "neb-11",
+      "topic": "Kinematics",
+      "status": "published"
+    },
+    {
+      "id": 6,
+      "day": 5,
+      "start_time": "06:30",
+      "minutes": 60,
+      "course": "neb-12",
+      "topic": "Doubt class",
+      "status": "published"
+    },
+    {
+      "id": 7,
+      "day": 0,
+      "start_time": "17:00",
+      "minutes": 60,
+      "course": "ctevt",
+      "topic": "Transfer of heat",
+      "status": "published"
+    },
+    {
+      "id": 8,
+      "day": 2,
+      "start_time": "17:00",
+      "minutes": 60,
+      "course": "a-level",
+      "topic": "Dynamics",
+      "status": "published"
+    },
+    {
+      "id": 9,
+      "day": 3,
+      "start_time": "17:00",
+      "minutes": 60,
+      "course": "ctevt",
+      "topic": "Transfer of heat",
+      "status": "published"
+    },
+    {
+      "id": 10,
+      "day": 4,
+      "start_time": "17:00",
+      "minutes": 60,
+      "course": "a-level",
+      "topic": "Dynamics",
+      "status": "published"
+    },
+    {
+      "id": 11,
+      "day": 1,
+      "start_time": "19:00",
+      "minutes": 60,
+      "course": "technical",
+      "topic": "Electrical circuits",
+      "status": "published"
+    },
+    {
+      "id": 12,
+      "day": 2,
+      "start_time": "19:00",
+      "minutes": 60,
+      "course": "a-level",
+      "topic": "Paper 4 practice",
+      "status": "published"
+    },
+    {
+      "id": 13,
+      "day": 3,
+      "start_time": "19:00",
+      "minutes": 60,
+      "course": "technical",
+      "topic": "Electrical circuits",
+      "status": "published"
+    },
+    {
+      "id": 14,
+      "day": 5,
+      "start_time": "19:00",
+      "minutes": 60,
+      "course": "neb-11",
+      "topic": "MCQ practice",
+      "status": "published"
+    }
+  ]
 }

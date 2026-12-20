@@ -1,7 +1,12 @@
-# Manish Poudel Physics — website v3
+# Manish Poudel Physics — website v4
 
-NEB Class 11 & 12 physics: notes, video lessons, practice questions, timed mock tests, online classes and
-one-to-one sessions, with a simple admin panel.
+Physics for NEB Grade 11 & 12, AS & A Level, CTEVT and the Technical stream: courses with the full syllabus,
+notes, video lessons, a V-Lab with 10 experiments, practice questions, MCQ tests and full exam papers with
+written answers, Old is Gold solved questions, a live class timetable and one-to-one sessions, with a simple
+admin panel.
+
+**Updating from v3?** Open Supabase → SQL Editor, paste all of `supabase/setup-all.sql` and click **Run**.
+It is safe to run again: it adds the new tables and content and keeps everything you already changed.
 
 - **Website**: Next.js on Vercel. White background, bright blue and orange design, mobile-friendly.
 - **Students**: free sign-up, progress tracking, bookmarks, saved practice answers, mock-test results and rank,
@@ -67,11 +72,16 @@ Demo mode has no logins, so accounts, bookings and saved results only work after
 | Change class prices or add a new course | **Classes & prices** |
 | Add a video lesson | Upload to YouTube (use **Unlisted** for premium videos) → **Videos → Add a video** |
 | Create a mock test | Add MCQs in **Questions**, then **Mock tests → Create a test** and pick the questions |
+| Set a full exam paper (Group A, B, C) | **Mock tests → Create a test → Add a group** for each part; use *Attempt any* for choice questions, then add MCQs and written questions to each group |
+| Mark students' written answers | **Mark answers** (a badge shows how many are waiting). Give marks per question and a comment; the student sees them in their result |
+| Change the weekly live classes or the Zoom/Meet link | **Live class timetable** |
+| Add a solved past question | **Old is Gold → Add a solved question** (typed steps, a photo of your handwriting and/or a video) |
+| Put a note on a course's chapter page | Open the note → **Syllabus chapters this note covers** → tick the chapters (any course) |
 | Add or edit a chapter note | **Notes → Add a note** |
 | Write a study tip / announcement | **Blog** |
 | Upload a PDF | **PDF downloads** (or attach it inside a note) |
 | Answer student questions | **Student questions** (reply by WhatsApp, call or email in one click) |
-| Change headline, photo, phone, payment details | **Website settings** |
+| Change headline, motto, photo, phone, booking times, payment details | **Website settings** |
 
 How a booking works: student picks a class → pays by eSewa / Khalti / bank and uploads a screenshot → you see a
 badge on **Bookings & payments** → you confirm. Confirming a plan that includes premium days unlocks premium

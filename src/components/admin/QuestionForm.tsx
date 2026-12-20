@@ -5,6 +5,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { saveQuestion, type FormState } from '@/lib/actions/admin';
 import { QUESTION_TYPES, type Question, type QuestionType } from '@/lib/types';
 import MarkdownEditor from './MarkdownEditor';
+import CourseSelect from './CourseSelect';
 import SaveBar from './SaveBar';
 
 const DEFAULT_MARKS: Record<QuestionType, number> = { MCQ: 1, Short: 4, Long: 8, Numerical: 4 };
@@ -40,8 +41,7 @@ export default function QuestionForm({ q, chapters }: { q?: Question; chapters: 
             </select>
           </div>
           <div>
-            <label htmlFor="grade" className="label">Class</label>
-            <select id="grade" name="grade" className="input" defaultValue={q?.grade ?? 12}><option value={12}>12</option><option value={11}>11</option></select>
+            <CourseSelect value={q?.course} grade={q?.grade} />
           </div>
           <div>
             <label htmlFor="marks" className="label">Marks</label>

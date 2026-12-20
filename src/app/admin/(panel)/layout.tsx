@@ -9,9 +9,10 @@ export const dynamic = 'force-dynamic';
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const { db, user } = await requireAdmin();
-  const [{ count }, { count: toReview }] = await Promise.all([
+  const [{ count }, { count: toReview }, { count: toMark }] = await Promise.all([
     db.from('messages').select('id', { count: 'exact', head: true }).eq('is_read', false),
     db.from('bookings').select('id', { count: 'exact', head: true }).eq('status', 'payment_submitted'),
+    db.from('mock_attempts').select('id', { count: 'exact', head: true }).gt('written_total', 0).not('submitted_at', 'is', null).is('marked_at', null),
   ]);
 
   return (
@@ -27,7 +28,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
             <form action={signOut}><button className="btn-ghost px-3" aria-label="Log out"><LogOut className="h-4 w-4" /></button></form>
           </div>
         </div>
-        <div className="mt-4 lg:mt-8"><AdminNav unread={count ?? 0} toReview={toReview ?? 0} /></div>
+        <div className="mt-4 lg:mt-8"><AdminNav unread={count ?? 0} toReview={toReview ?? 0} toMark={toMark ?? 0} /></div>
         <div className="mt-8 hidden space-y-1 border-t border-slate-200 pt-5 lg:block">
           <Link href="/" target="_blank" className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-600 hover:bg-white"><ExternalLink className="h-[18px] w-[18px]" />View website</Link>
           <form action={signOut}>

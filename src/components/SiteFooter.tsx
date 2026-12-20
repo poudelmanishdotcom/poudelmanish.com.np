@@ -14,25 +14,28 @@ export default function SiteFooter({ s }: { s: SiteSettings }) {
             <span className="font-display text-lg font-semibold text-brand-900">{s.site_name}</span>
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-600">
-            NEB Class 11 & 12 physics: notes, videos, practice, mock tests, online classes and one-to-one sessions.
+            Physics for NEB Grade 11 & 12, A Level and CTEVT: courses, notes, videos, V-Lab, mock tests, live classes and one-to-one sessions.
           </p>
         </div>
 
         <div>
           <h2 className="font-sans text-sm font-semibold text-brand-900">Study</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
+            <li><Link className="text-slate-600 hover:text-brand-700" href="/courses">Courses</Link></li>
             <li><Link className="text-slate-600 hover:text-brand-700" href="/notes">Chapter notes</Link></li>
             <li><Link className="text-slate-600 hover:text-brand-700" href="/videos">Video lessons</Link></li>
             <li><Link className="text-slate-600 hover:text-brand-700" href="/practice">Practice questions</Link></li>
-            <li><Link className="text-slate-600 hover:text-brand-700" href="/mock-tests">Mock tests</Link></li>
+            <li><Link className="text-slate-600 hover:text-brand-700" href="/mock-tests">Mock tests & papers</Link></li>
+            <li><Link className="text-slate-600 hover:text-brand-700" href="/old-is-gold">Old is Gold</Link></li>
             <li><Link className="text-slate-600 hover:text-brand-700" href="/formulas">Formula sheet</Link></li>
-            <li><Link className="text-slate-600 hover:text-brand-700" href="/lab">Physics lab</Link></li>
+            <li><Link className="text-slate-600 hover:text-brand-700" href="/lab">V-Lab simulations</Link></li>
           </ul>
         </div>
 
         <div>
           <h2 className="font-sans text-sm font-semibold text-brand-900">More</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
+            <li><Link className="text-slate-600 hover:text-brand-700" href="/live">Live class timetable</Link></li>
             <li><Link className="text-slate-600 hover:text-brand-700" href="/classes">Online classes & 1:1 sessions</Link></li>
             <li><Link className="text-slate-600 hover:text-brand-700" href="/downloads">PDF downloads</Link></li>
             <li><Link className="text-slate-600 hover:text-brand-700" href="/blog">Blog & study tips</Link></li>
@@ -64,7 +67,7 @@ export default function SiteFooter({ s }: { s: SiteSettings }) {
       </div>
       <div className="border-t border-slate-200">
         <div className="container-x flex flex-col gap-2 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {s.site_name}. NEB Class 11 & 12 Physics.</p>
+          <p>© {year} {s.site_name}. {s.motto || "Physics for All"}.</p>
           <p>Always follow your prescribed textbook and the current NEB syllabus.</p>
         </div>
       </div>

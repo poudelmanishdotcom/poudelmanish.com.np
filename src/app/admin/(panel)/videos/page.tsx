@@ -1,3 +1,4 @@
+import { courseLabel, itemCourse } from '@/data/courses';
 import Link from 'next/link';
 import { Lock, Pencil, Plus } from 'lucide-react';
 import AdminTitle from '@/components/admin/AdminTitle';
@@ -29,7 +30,7 @@ export default async function AdminVideos({ searchParams }: { searchParams: Prom
                   <div className="min-w-0 flex-1">
                     <p className="line-clamp-1 font-medium text-brand-900">{v.title}</p>
                     <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500">
-                      Class {v.grade}{v.duration_label && ` · ${v.duration_label}`}
+                      {courseLabel(itemCourse(v))}{v.duration_label && ` · ${v.duration_label}`}
                       {!v.is_free && <span className="chip-accent"><Lock className="h-3 w-3" />Premium</span>}
                     </p>
                   </div>
