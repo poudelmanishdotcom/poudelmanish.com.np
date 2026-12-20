@@ -86,3 +86,15 @@ const schema = fs.readFileSync(new URL('../supabase/schema.sql', import.meta.url
 fs.writeFileSync(new URL('../supabase/setup-all.sql', import.meta.url),
   '-- ONE-STEP SETUP: tables + security rules + starting content. Safe to run more than once.\n\n' + schema + '\n-- ===================== STARTING CONTENT =====================\n' + sql);
 console.log('Wrote supabase/seed.sql and supabase/setup-all.sql');
+
+// The same thing in 3 smaller files, for when one big file is hard to open or copy (e.g. on a phone).
+const cut = sql.indexOf('do $seed$ begin if (select count(*) from public.questions where seed_key is null)');
+const parts = [
+  ['step-1-tables.sql', 'STEP 1 of 3: tables and security rules. Run this first.', schema],
+  ['step-2-notes.sql', 'STEP 2 of 3: chapter notes. Run after step 1.', sql.slice(0, cut)],
+  ['step-3-questions-and-more.sql', 'STEP 3 of 3: questions, tests, solved questions, timetable and settings. Run after step 2.', sql.slice(cut)],
+];
+fs.mkdirSync(new URL('../supabase/in-3-steps/', import.meta.url), { recursive: true });
+for (const [name, title, body] of parts)
+  fs.writeFileSync(new URL(`../supabase/in-3-steps/${name}`, import.meta.url), `-- ${title} Safe to run more than once.\n\n${body}`);
+console.log('Wrote supabase/in-3-steps/ (3 files)');
