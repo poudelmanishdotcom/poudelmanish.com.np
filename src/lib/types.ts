@@ -100,6 +100,12 @@ export interface SiteSettings {
   payment_note: string;
   motto?: string;
   booking_times?: string;
+  teacher_qualifications?: string;
+  teacher_experience?: string;
+  teacher_institutions?: string;
+  teaching_approach?: string;
+  intro_video_url?: string;
+  testimonials?: string;
 }
 
 export const UNITS = [

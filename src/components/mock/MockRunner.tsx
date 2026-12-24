@@ -155,7 +155,7 @@ export default function MockRunner({ slug, title, demo }: { slug: string; title:
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
       {/* sticky top bar */}
-      <div className="sticky top-[72px] z-20 -mx-5 flex items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-5 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:col-span-2 lg:mx-0 lg:rounded-2xl lg:border">
+      <div className="sticky top-[72px] z-20 -mx-5 flex items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-5 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:col-span-2 lg:mx-0 lg:rounded-xl lg:border">
         <p className="min-w-0 truncate font-semibold text-brand-900">{session.test.title}{demo && <span className="ml-2 chip-accent">Demo</span>}</p>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <span className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-sm font-bold ${low ? 'animate-pulse bg-red-100 text-red-700' : 'bg-brand-50 text-brand-800'}`} aria-live="off">

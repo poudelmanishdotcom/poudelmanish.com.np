@@ -19,9 +19,17 @@ const GROUPS: { title: string; fields: { key: keyof SiteSettings; label: string;
     { key: 'teacher_photo_url', label: 'Your photo (home page)', image: true, hint: 'A clear, well-lit photo. Portrait (taller than wide) looks best.' },
     { key: 'teacher_credentials', label: 'Line under your photo', hint: 'e.g. “M.Sc. Physics · 8 years teaching”' },
   ] },
-  { title: 'About page', fields: [
+  { title: 'About you (home page and About page)', fields: [
     { key: 'about_title', label: 'About title' },
     { key: 'about_body', label: 'About text', area: true, hint: 'Leave an empty line between paragraphs.' },
+    { key: 'teacher_qualifications', label: 'Qualifications', area: true, hint: 'One per line, e.g. “M.Sc. Physics, Tribhuvan University”. Leave empty to hide.' },
+    { key: 'teacher_experience', label: 'Teaching experience', area: true, hint: 'One per line, e.g. “8 years teaching NEB Grade 11 and 12”.' },
+    { key: 'teacher_institutions', label: 'Colleges and institutions', area: true, hint: 'One per line: where you teach or have taught.' },
+    { key: 'teaching_approach', label: 'How you teach', area: true, hint: 'A short paragraph about your teaching method.' },
+    { key: 'intro_video_url', label: 'Introduction video (YouTube link)', hint: 'Optional. A short video of you teaching or introducing yourself.' },
+  ] },
+  { title: 'Student reviews', fields: [
+    { key: 'testimonials', label: 'What students say', area: true, hint: 'One review per line: Name | Class or result | What they said. Example: “Sita Sharma | NEB Grade 12, 2081 | The derivations finally made sense.” Only add real reviews, with the student’s permission. Leave empty to hide the section.' },
   ] },
   { title: 'Contact', fields: [
     { key: 'phone', label: 'Phone' },

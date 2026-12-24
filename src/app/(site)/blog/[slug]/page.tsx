@@ -34,7 +34,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       {post.excerpt && <p className="mt-4 text-xl leading-relaxed text-slate-600">{post.excerpt}</p>}
       {post.cover_url && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={post.cover_url} alt="" className="mt-8 w-full rounded-2xl border border-slate-200" />
+        <img src={post.cover_url} alt="" className="mt-8 w-full rounded-xl border border-slate-200" />
       )}
       <div className="mt-10"><Markdown>{post.body}</Markdown></div>
     </article>

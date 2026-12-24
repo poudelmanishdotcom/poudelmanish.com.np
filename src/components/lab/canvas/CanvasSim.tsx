@@ -43,7 +43,7 @@ export default function CanvasSim({ id }: { id: string }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
       <div>
-        <canvas ref={ref} width={W} height={H} className="aspect-[43/24] w-full rounded-2xl border border-slate-200 bg-white"
+        <canvas ref={ref} width={W} height={H} className="aspect-[43/24] w-full rounded-xl border border-slate-200 bg-white"
           role="img" aria-label={`${lab.title} simulation`} />
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {lab.out(p).map(([k, v], i) => <Readout key={k} label={k} value={v} highlight={i === 0} />)}
@@ -57,7 +57,7 @@ export default function CanvasSim({ id }: { id: string }) {
           {lab.run ? <button type="button" onClick={restart} className="btn-primary flex-1"><Play className="size-4" />{lab.run}</button> : null}
           <button type="button" onClick={() => { setP(start()); restart(); if (lab.run) setRunning(false); }} className="btn-outline flex-1"><RotateCcw className="size-4" />Reset</button>
         </div>
-        <div className="rounded-2xl border border-accent-200 bg-accent-50 p-4">
+        <div className="rounded-xl border border-accent-200 bg-accent-50 p-4">
           <p className="text-sm font-semibold text-accent-900">Try this</p>
           <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm text-slate-700">
             {lab.tasks.map((s) => <li key={s}>{s}</li>)}

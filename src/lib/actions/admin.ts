@@ -200,6 +200,7 @@ const SETTING_KEYS = [
   'phone', 'whatsapp', 'email', 'location', 'facebook', 'youtube', 'announcement',
   'teacher_name', 'teacher_photo_url', 'teacher_credentials', 'esewa_id', 'khalti_id', 'bank_details', 'payment_qr_url', 'payment_note',
   'motto', 'booking_times',
+  'teacher_qualifications', 'teacher_experience', 'teacher_institutions', 'teaching_approach', 'intro_video_url', 'testimonials',
 ] as const;
 
 export async function saveSettings(_: FormState, f: FormData): Promise<FormState> {

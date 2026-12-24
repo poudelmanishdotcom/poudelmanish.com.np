@@ -12,7 +12,7 @@ export default function QuickCheck({ questions, title = 'Quick check' }: { quest
   const done = Object.keys(picked).length;
   const right = questions.filter((q) => picked[q.id] === q.correct_index).length;
   return (
-    <section id="mcq" aria-labelledby="mcq-title" className="scroll-mt-24">
+    <section id="mcq" aria-labelledby="mcq-title" className="scroll-mt-32">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 id="mcq-title" className="text-2xl font-semibold">{title}</h2>
         <p className="text-sm text-slate-600" aria-live="polite">

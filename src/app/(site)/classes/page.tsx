@@ -58,7 +58,7 @@ export default async function ClassesPage() {
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {steps.map(({ icon: Icon, t, d }, i) => (
               <li key={t} className="card p-6 text-center">
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600 text-white"><Icon className="h-7 w-7" /></span>
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-brand-600 text-white"><Icon className="h-7 w-7" /></span>
                 <p className="mt-4 text-xs font-bold tracking-widest text-accent-600 uppercase">Step {i + 1}</p>
                 <h3 className="mt-1 text-lg font-semibold">{t}</h3>
                 <p className="mt-2 text-sm text-slate-600">{d}</p>

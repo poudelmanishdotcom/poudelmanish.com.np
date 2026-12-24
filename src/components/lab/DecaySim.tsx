@@ -57,7 +57,7 @@ export default function DecaySim() {
   return (
     <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
       <div className="space-y-5">
-        <div className="rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-brand-50/60 p-5">
+        <div className="rounded-xl border border-slate-200 bg-gradient-to-b from-white to-brand-50/60 p-5">
           <div className="grid grid-cols-20 gap-1.5" style={{ gridTemplateColumns: 'repeat(20, minmax(0, 1fr))' }} role="img" aria-label={`${n} of ${N0} nuclei remain undecayed`}>
             {atoms.map((alive, i) => (
               <span key={i} className={`aspect-square rounded-full transition-colors duration-300 ${alive ? 'bg-brand-800' : 'bg-accent-200'}`} />
@@ -85,7 +85,7 @@ export default function DecaySim() {
         </div>
         <Slider label="Half-life (T½)" value={halfLife} min={1} max={10} step={1} unit=" s" onChange={setHalfLife}
           hint="Changing the half-life restarts the experiment." />
-        <div className="rounded-2xl border border-slate-200 p-4">
+        <div className="rounded-xl border border-slate-200 p-4">
           <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">N vs t</p>
           <svg viewBox="0 0 300 160" className="mt-2 w-full" aria-hidden="true">
             <line x1="36" y1="140" x2="290" y2="140" stroke="#94a3b8" />
@@ -102,7 +102,7 @@ export default function DecaySim() {
           </svg>
           <p className="mt-1 text-xs text-slate-500"><span className="font-semibold text-accent-600">Gold</span>: this run (random). <span className="font-semibold text-brand-400">Dashed</span>: theory.</p>
         </div>
-        <div className="rounded-2xl bg-brand-900 p-4 text-white">
+        <div className="rounded-xl bg-brand-900 p-4 text-white">
           <Tex>{'N = N_0 e^{-\\lambda t},\\quad T_{1/2} = \\frac{0.693}{\\lambda}'}</Tex>
         </div>
       </div>

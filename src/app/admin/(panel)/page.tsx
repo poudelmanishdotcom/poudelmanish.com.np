@@ -30,7 +30,7 @@ export default async function Dashboard() {
       <AdminTitle title="Namaste! 👋" text="What would you like to do today?" />
 
       {(toReview.count ?? 0) > 0 && (
-        <Link href="/admin/bookings" className="mb-6 flex items-center gap-4 rounded-2xl bg-accent-500 px-5 py-4 font-semibold text-white shadow-lg shadow-accent-500/20 transition hover:bg-accent-600">
+        <Link href="/admin/bookings" className="mb-6 flex items-center gap-4 rounded-xl bg-accent-500 px-5 py-4 font-semibold text-white shadow-lg shadow-accent-500/20 transition hover:bg-accent-600">
           <CalendarCheck className="h-6 w-6" />
           <span className="flex-1">{toReview.count} payment{toReview.count === 1 ? '' : 's'} waiting for you to check</span>
           <ArrowRight className="h-5 w-5" />
@@ -42,7 +42,7 @@ export default async function Dashboard() {
           ['/admin/notes/new', 'Add a note'], ['/admin/videos/new', 'Add a video'], ['/admin/questions/new', 'Add a question'],
           ['/admin/mock-tests/new', 'Create a mock test'], ['/admin/blog/new', 'Write a blog post'], ['/admin/downloads', 'Upload a PDF'],
         ].map(([href, label]) => (
-          <Link key={href} href={href} className="flex items-center gap-3 rounded-2xl border-2 border-dashed border-brand-200 bg-brand-50/40 px-5 py-4 font-semibold text-brand-800 transition hover:border-brand-400 hover:bg-brand-50">
+          <Link key={href} href={href} className="flex items-center gap-3 rounded-xl border-2 border-dashed border-brand-200 bg-brand-50/40 px-5 py-4 font-semibold text-brand-800 transition hover:border-brand-400 hover:bg-brand-50">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-white"><Plus className="h-5 w-5" /></span>{label}
           </Link>
         ))}

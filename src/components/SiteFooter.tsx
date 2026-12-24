@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { HelpCircle, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import type { SiteSettings } from '@/lib/types';
 import { LogoMark } from './Logo';
 
@@ -56,6 +56,10 @@ export default function SiteFooter({ s }: { s: SiteSettings }) {
             {s.email && (
               <li className="flex gap-2.5"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent-600" /><a href={`mailto:${s.email}`} className="break-all hover:text-brand-700">{s.email}</a></li>
             )}
+            {s.whatsapp && (
+              <li className="flex gap-2.5"><MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent-600" /><a href={`https://wa.me/${s.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="hover:text-brand-700">WhatsApp</a></li>
+            )}
+            <li className="flex gap-2.5"><HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent-600" /><Link href="/about#ask" className="hover:text-brand-700">Send a question</Link></li>
             {(s.facebook || s.youtube) && (
               <li className="flex gap-4 pt-1">
                 {s.facebook && <a href={s.facebook} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-700 hover:underline">Facebook</a>}

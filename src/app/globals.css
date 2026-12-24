@@ -2,8 +2,8 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Noto Sans Devanagari Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', 'Noto Sans Devanagari Variable', Georgia, serif;
 
   /* Bright blue — main brand colour */
   --color-brand-50: #eff6ff;
@@ -15,8 +15,8 @@
   --color-brand-600: #2563eb;
   --color-brand-700: #1d4ed8;
   --color-brand-800: #1e40af;
-  --color-brand-900: #1e3a8a;
-  --color-brand-950: #172554;
+  --color-brand-900: #142a52; /* navy: headings and dark panels */
+  --color-brand-950: #101f35;
 
   /* Orange — accent for highlights and key actions */
   --color-accent-50: #fff7ed;
@@ -29,8 +29,8 @@
   --color-accent-700: #c2410c;
 
   --color-surface: #f8fafc;
-  --shadow-card: 0 1px 2px rgb(30 58 138 / 0.04), 0 8px 24px -12px rgb(30 58 138 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(30 58 138 / 0.05), 0 18px 40px -16px rgb(30 58 138 / 0.22);
+  --shadow-card: 0 1px 2px rgb(16 31 53 / 0.04);
+  --shadow-lift: 0 1px 2px rgb(16 31 53 / 0.05), 0 10px 24px -14px rgb(16 31 53 / 0.18);
 }
 
 @layer base {
@@ -39,39 +39,41 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-white font-sans text-slate-700 antialiased;
+    @apply bg-white font-sans text-[0.97rem] leading-relaxed text-slate-700 antialiased;
   }
   h1, h2, h3 {
-    @apply font-display text-brand-900;
+    @apply font-display text-brand-950;
     font-optical-sizing: auto;
     letter-spacing: -0.015em;
+    line-height: 1.15;
+    text-wrap: balance;
   }
   ::selection {
     @apply bg-accent-200 text-brand-950;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent-500;
+    @apply rounded-sm outline-2 outline-offset-2 outline-brand-600;
   }
 }
 
 @utility container-x {
-  @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8;
 }
 @utility eyebrow {
   @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-accent-600 uppercase;
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition
     disabled:cursor-not-allowed disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:bg-brand-800;
+  @apply btn bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800;
 }
 @utility btn-accent {
-  @apply btn bg-accent-500 text-white shadow-sm hover:bg-accent-600;
+  @apply btn bg-accent-500 text-white hover:bg-accent-600;
 }
 @utility btn-outline {
-  @apply btn border border-brand-200 bg-white text-brand-800 hover:border-brand-300 hover:bg-brand-50;
+  @apply btn border border-slate-300 bg-white text-brand-950 hover:border-brand-300 hover:bg-brand-50;
 }
 @utility btn-ghost {
   @apply btn text-brand-700 hover:bg-brand-50;
@@ -80,7 +82,7 @@
   @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
 }
 @utility card {
-  @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+  @apply rounded-xl border border-slate-200 bg-white shadow-card;
 }
 @utility chip {
   @apply inline-flex items-center rounded-full border border-brand-100 bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-700;
@@ -89,7 +91,7 @@
   @apply inline-flex items-center rounded-full border border-accent-200 bg-accent-50 px-2.5 py-0.5 text-xs font-medium text-accent-700;
 }
 @utility input {
-  @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs
     placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus:outline-none;
 }
 @utility label {
@@ -99,10 +101,10 @@
   @apply mt-1 text-xs text-slate-500;
 }
 @utility section {
-  @apply py-16 sm:py-20;
+  @apply py-14 sm:py-20 lg:py-24;
 }
 @utility section-title {
-  @apply text-3xl font-semibold sm:text-4xl;
+  @apply text-[1.9rem] font-semibold sm:text-[2.2rem];
 }
 
 /* Long-form reading (notes, blog) */

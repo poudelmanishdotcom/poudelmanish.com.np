@@ -56,7 +56,7 @@ export function ProgressBar({ total }: { total: number }) {
   const pct = total ? Math.round((done.size / total) * 100) : 0;
   return (
     <div>
-      <div className="flex justify-between text-sm"><span className="font-medium text-slate-700">Your progress</span><span className="font-semibold text-brand-900">{done.size} / {total} chapters</span></div>
+      <div className="flex justify-between text-sm"><span className="font-medium text-slate-700">Your progress</span><span className="font-semibold text-brand-950">{done.size} / {total} done</span></div>
       <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} /></div>
     </div>
   );

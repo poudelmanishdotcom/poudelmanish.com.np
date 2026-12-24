@@ -51,7 +51,7 @@ export default async function LivePage() {
           )}
         </div>
         <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
-          <NextClass classes={classes} />
+          <NextClass at={new Date().toISOString()} classes={classes} />
           <div className="card p-5 text-sm text-slate-600">
             <p className="font-semibold text-brand-900">Want a seat in a regular batch?</p>
             <p className="mt-1">See class fees, or book a one-to-one session at a time that suits you.</p>

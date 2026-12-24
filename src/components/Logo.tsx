@@ -18,7 +18,7 @@ export default function Logo({ name, tagline }: { name: string; tagline?: string
       <LogoMark />
       <span className="leading-tight">
         <span className="block font-display text-[1.07rem] font-semibold text-brand-900">{name}</span>
-        {tagline ? <span className="block text-[0.7rem] font-medium tracking-wide text-slate-500">{tagline}</span> : null}
+        {tagline ? <span className="block text-[0.7rem] font-medium tracking-wide text-slate-500 lg:hidden xl:block">{tagline}</span> : null}
       </span>
     </Link>
   );

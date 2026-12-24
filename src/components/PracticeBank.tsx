@@ -109,7 +109,7 @@ export default function PracticeBank({ questions, chapters }: { questions: Quest
 
       {/* Score */}
       {mcqs.length > 0 && (
-        <div className="sticky top-[76px] z-20 mt-5 flex items-center justify-between gap-4 rounded-2xl border border-accent-200 bg-accent-50/95 px-5 py-3 backdrop-blur">
+        <div className="sticky top-[76px] z-20 mt-5 flex items-center justify-between gap-4 rounded-xl border border-accent-200 bg-accent-50/95 px-5 py-3 backdrop-blur">
           <p className="text-sm text-brand-900" aria-live="polite">
             <span className="font-semibold">MCQ score: {correct.length} / {mcqs.length}</span>
             <span className="ml-2 text-slate-600">({answered.length} answered{loggedIn ? ', saved to your account' : ''})</span>
@@ -189,7 +189,7 @@ export default function PracticeBank({ questions, chapters }: { questions: Quest
               )}
 
               {open && q.solution && (
-                <div className="mt-5 rounded-2xl border border-brand-100 bg-brand-50/50 p-5">
+                <div className="mt-5 rounded-xl border border-brand-100 bg-brand-50/50 p-5">
                   {isMcq && (
                     <p className={`mb-2 text-sm font-semibold ${picked === q.correct_index ? 'text-emerald-700' : 'text-red-700'}`}>
                       {picked === q.correct_index ? 'Correct!' : `Not quite. The answer is ${String.fromCharCode(65 + (q.correct_index ?? 0))}.`}

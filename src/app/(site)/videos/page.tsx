@@ -33,7 +33,7 @@ export default async function VideosPage({ searchParams }: { searchParams: Promi
       </PageHeader>
       <section className="container-x py-10">
         {anyLocked && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-accent-200 bg-accent-50 px-5 py-4">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-accent-200 bg-accent-50 px-5 py-4">
             <p className="text-sm text-accent-700"><Crown className="mr-1.5 inline h-4 w-4" />Some lessons are for premium students. {user ? '' : 'Already enrolled? Log in to watch.'}</p>
             <div className="flex gap-2">
               {!user && <Link href="/login?next=/videos" className="btn-outline py-2">Log in</Link>}

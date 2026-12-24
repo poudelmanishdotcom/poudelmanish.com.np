@@ -74,7 +74,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
               <h2 id="formulas" className="text-2xl font-semibold">Important formulas</h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {note.formulas.map((f) => (
-                  <div key={f.name} className="min-w-0 rounded-2xl border border-brand-100 bg-brand-50/40 p-5">
+                  <div key={f.name} className="min-w-0 rounded-xl border border-brand-100 bg-brand-50/40 p-5">
                     <p className="text-sm font-semibold text-brand-900">{f.name}</p>
                     <div className="mt-3 overflow-x-auto py-1 text-brand-950"><Tex block>{f.latex}</Tex></div>
                     {f.explanation ? <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.explanation}</p> : null}

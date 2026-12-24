@@ -3464,7 +3464,13 @@
     "payment_note": "After paying, upload a screenshot of the payment. Your booking is confirmed once the payment is checked (usually within a few hours).",
     "teacher_name": "Manish Poudel",
     "motto": "Physics for All",
-    "booking_times": "Morning: 7:30 AM, 8:30 AM, 9:30 AM\nEvening: 4:00 PM, 6:00 PM, 8:00 PM"
+    "booking_times": "Morning: 7:30 AM, 8:30 AM, 9:30 AM\nEvening: 4:00 PM, 6:00 PM, 8:00 PM",
+    "teacher_qualifications": "",
+    "teacher_experience": "",
+    "teacher_institutions": "",
+    "teaching_approach": "",
+    "intro_video_url": "",
+    "testimonials": ""
   },
   "plans": [
     {

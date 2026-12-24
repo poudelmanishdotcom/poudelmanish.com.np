@@ -107,7 +107,7 @@ export default function VideoLibrary({ videos, chapters, initialChapter = '' }: 
               <h2 className="font-sans text-lg font-semibold text-white">{playing.title}</h2>
               <button type="button" onClick={() => setPlaying(null)} aria-label="Close video" className="rounded-full p-2 hover:bg-white/10"><X className="h-6 w-6" /></button>
             </div>
-            <div className="aspect-video overflow-hidden rounded-2xl bg-black shadow-2xl">
+            <div className="aspect-video overflow-hidden rounded-xl bg-black shadow-2xl">
               <iframe src={`https://www.youtube-nocookie.com/embed/${playId}?autoplay=1&rel=0&modestbranding=1`} title={playing.title} className="h-full w-full"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
             </div>

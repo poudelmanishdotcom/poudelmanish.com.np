@@ -14,14 +14,14 @@ export const MENU: { label: string; href?: string; items?: Item[] }[] = [
     { href: '/courses/neb-11', label: 'NEB Grade 11' }, { href: '/courses/neb-12', label: 'NEB Grade 12' },
     { href: '/courses/a-level', label: 'AS & A Level' }, { href: '/courses/ctevt', label: 'CTEVT Diploma' },
     { href: '/courses/technical', label: 'Technical 11 & 12' }, { href: '/courses', label: 'All courses' }] },
-  { label: 'Learn', items: [
-    { href: '/notes', label: 'Notes' }, { href: '/videos', label: 'Video lessons' },
-    { href: '/lab', label: 'V-Lab simulations' }, { href: '/formulas', label: 'Formula sheet' }, { href: '/downloads', label: 'PDF downloads' }] },
-  { label: 'Practice', items: [
-    { href: '/mock-tests', label: 'Mock tests & papers' }, { href: '/practice', label: 'Practice questions' }, { href: '/old-is-gold', label: 'Old is Gold' }] },
+  { label: 'Resources', items: [
+    { href: '/notes', label: 'Chapter notes' }, { href: '/videos', label: 'Video lessons' },
+    { href: '/practice', label: 'Practice questions' }, { href: '/mock-tests', label: 'Mock tests & papers' },
+    { href: '/old-is-gold', label: 'Old is Gold' }, { href: '/formulas', label: 'Formula sheet' },
+    { href: '/downloads', label: 'PDF downloads' }, { href: '/blog', label: 'Study tips (blog)' }] },
+  { label: 'V-Lab', href: '/lab' },
   { label: 'Classes', items: [
     { href: '/live', label: 'Live class timetable' }, { href: '/classes', label: 'One-to-one & prices' }] },
-  { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
 ];
 
@@ -64,8 +64,8 @@ export default function SiteHeader({ name, tagline }: { name: string; tagline: s
     <Link href="/account" className="btn-primary col-span-2"><LayoutDashboard className="h-4 w-4" />My dashboard</Link>
   ) : (
     <>
-      <Link href="/login" className="btn-ghost">Log in</Link>
-      <Link href="/signup" className="btn-accent">Sign up free</Link>
+      <Link href="/login" className="btn-ghost whitespace-nowrap">Log in</Link>
+      <Link href="/signup" className="btn-accent whitespace-nowrap">Sign up free</Link>
     </>
   );
 
@@ -78,7 +78,7 @@ export default function SiteHeader({ name, tagline }: { name: string; tagline: s
         <nav ref={navRef} aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
           {MENU.map((g) => {
             const on = groupActive(g);
-            const cls = `relative flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition ${on ? 'text-brand-700' : 'text-slate-600 hover:text-brand-700'}`;
+            const cls = `relative flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 xl:px-3 py-2 text-sm font-medium transition ${on ? 'text-brand-700' : 'text-slate-600 hover:text-brand-700'}`;
             const bar = on && <span className="absolute inset-x-3 -bottom-[15px] h-0.5 rounded-full bg-accent-500" />;
             if (g.href) return <Link key={g.label} href={g.href} aria-current={on ? 'page' : undefined} className={cls}>{g.label}{bar}</Link>;
             const isOpen = menu === g.label;

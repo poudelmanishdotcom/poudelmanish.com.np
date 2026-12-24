@@ -23,7 +23,8 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   if (!c) notFound();
   const [notes, classes, tests] = await Promise.all([getNotes(), getLiveClasses(), getMockTests()]);
   const covered = new Set(notes.flatMap((n) => n.topics ?? []));
-  const total = c.groups.reduce((a, g) => a + g.units.reduce((b, u) => b + u[1].length, 0), 0);
+  const total = new Set(c.groups.flatMap((g) => g.units.flatMap((u) => u[1]))).size;
+  const ready = [...new Set(c.groups.flatMap((g) => g.units.flatMap((u) => u[1])))].filter((ch) => covered.has(ch)).length;
   const myTests = tests.filter((t) => (t.course ?? (t.grade === 11 ? 'neb-11' : 'neb-12')) === c.id);
 
   return (
@@ -59,8 +60,15 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
           ))}
         </div>
         <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
-          <div className="card p-5"><ProgressBar total={total} /></div>
-          <NextClass classes={classes} course={c.id} compact />
+          <div className="card space-y-5 p-5">
+            <div>
+              <div className="flex justify-between text-sm"><span className="font-medium text-slate-700">Notes ready</span><span className="font-semibold text-brand-950">{ready} / {total} chapters</span></div>
+              <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-brand-600" style={{ width: `${(ready / total) * 100}%` }} /></div>
+              <p className="hint">Chapters without notes say “Coming soon”. New notes are added regularly.</p>
+            </div>
+            <ProgressBar total={total} />
+          </div>
+          <NextClass at={new Date().toISOString()} classes={classes} course={c.id} compact />
           <div className="card p-5"><MarksBars paper={c.paper} title={`Exam format · ${c.format}`} /></div>
           {myTests.length > 0 && (
             <div className="card p-5">

@@ -24,7 +24,7 @@ export default function BohrSim() {
   return (
     <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
       <div className="space-y-5">
-        <div className="rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-brand-50/60 p-2">
+        <div className="rounded-xl border border-slate-200 bg-gradient-to-b from-white to-brand-50/60 p-2">
           <svg viewBox="0 0 520 260" className="h-auto w-full" role="img" aria-label={`Electron jumps from n=${upper} to n=${lower} and emits light of ${lambda.toFixed(0)} nanometres`}>
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <g key={n}>
@@ -79,7 +79,7 @@ export default function BohrSim() {
             ))}
           </div>
         </fieldset>
-        <div className="space-y-3 rounded-2xl bg-brand-900 p-4 text-white">
+        <div className="space-y-3 rounded-xl bg-brand-900 p-4 text-white">
           <Tex>{`\\Delta E = 13.6\\left(\\frac{1}{${lower}^2} - \\frac{1}{${upper}^2}\\right) = ${dE.toFixed(2)}\\ \\text{eV}`}</Tex>
           <Tex>{`\\lambda = \\frac{hc}{\\Delta E} = \\frac{1240}{${dE.toFixed(2)}} = ${lambda.toFixed(1)}\\ \\text{nm}`}</Tex>
         </div>

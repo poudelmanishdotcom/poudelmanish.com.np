@@ -10,7 +10,7 @@ export default function AskForm() {
 
   if (state?.ok) {
     return (
-      <div className="flex flex-col items-center rounded-2xl border border-emerald-200 bg-emerald-50 p-10 text-center" role="status">
+      <div className="flex flex-col items-center rounded-xl border border-emerald-200 bg-emerald-50 p-10 text-center" role="status">
         <CheckCircle2 className="h-12 w-12 text-emerald-600" />
         <p className="mt-4 text-lg font-semibold text-emerald-900">{state.message}</p>
       </div>

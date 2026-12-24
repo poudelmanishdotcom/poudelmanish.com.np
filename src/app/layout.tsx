@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/fraunces';
+import '@fontsource-variable/noto-sans-devanagari';
 import 'katex/dist/katex.min.css';
 import './globals.css';
 import { getSettings } from '@/lib/content';

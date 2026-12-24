@@ -34,7 +34,7 @@ export default function PhotoelectricSim() {
   return (
     <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
       <div className="space-y-5">
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-brand-50/60">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-b from-white to-brand-50/60">
           <svg viewBox="0 0 520 260" className="h-auto w-full" role="img" aria-label={`Light of ${lambda} nanometres falling on ${metal.name}. ${emits ? 'Electrons are emitted.' : 'No electrons are emitted.'}`}>
             {/* tube */}
             <rect x="110" y="40" width="330" height="180" rx="90" fill="#ffffff" stroke="#bfdbfe" strokeWidth="2" />
@@ -101,7 +101,7 @@ export default function PhotoelectricSim() {
         <Slider label="Light intensity" value={intensity} min={10} max={100} step={5} unit="%" onChange={setIntensity}
           hint="More intensity → more electrons, but NOT faster electrons." />
 
-        <div className="rounded-2xl border border-slate-200 p-4">
+        <div className="rounded-xl border border-slate-200 p-4">
           <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">K<sub>max</sub> vs frequency</p>
           <svg viewBox="0 0 300 170" className="mt-2 w-full" aria-hidden="true">
             <line x1="30" y1="150" x2="290" y2="150" stroke="#94a3b8" />
@@ -116,7 +116,7 @@ export default function PhotoelectricSim() {
           <p className="mt-1 text-xs text-slate-500">Slope = h (same for every metal). The line starts at the threshold frequency ν₀.</p>
         </div>
 
-        <div className="rounded-2xl bg-brand-900 p-4 text-white">
+        <div className="rounded-xl bg-brand-900 p-4 text-white">
           <Tex>{`h\\nu = \\phi + eV_0 \\Rightarrow ${E.toFixed(2)} \\approx ${metal.phi.toFixed(2)} + ${emits ? kmax.toFixed(2) : '(\\text{no emission})'}`}</Tex>
         </div>
       </div>

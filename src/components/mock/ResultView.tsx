@@ -39,7 +39,7 @@ export default function ResultView({ r, demo = false }: { r: MockResult; demo?: 
               <span className="absolute inset-0 flex items-center justify-center font-display text-xl font-semibold">{pct}%</span>
             </div>
             {!demo && a.takers > 0 && (
-              <div className="flex items-center gap-3 rounded-2xl bg-white/10 px-5 py-3">
+              <div className="flex items-center gap-3 rounded-xl bg-white/10 px-5 py-3">
                 <Trophy className="h-7 w-7 text-accent-300" />
                 <div><p className="font-display text-2xl font-semibold">#{a.rank}</p><p className="text-xs text-brand-100">of {a.takers} students</p></div>
               </div>
